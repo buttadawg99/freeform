@@ -16,6 +16,8 @@
       this.ctx=canvas.getContext('2d',{alpha:!!alpha});
       if(!this.ctx)throw Error('Canvas 2D could not start');
       this.main=canvas.id==='world';
+      this.hd=this.main&&FF108Boot.sharp;
+      if(this.hd)this.lightPass=new FF108Boot.LiteLight();
       this.sceneMatrix=new T.Matrix4();
       this.transform=new T.Matrix4();
       this.instance=new T.Matrix4();
@@ -42,7 +44,7 @@
     setClearColor(value,opacity=1){this.bg.set(value);this.opacity=opacity;}
     setPixelRatio(value){this.ratio=value;}
     setSize(w,h,style=true) {
-      const scale=Math.min(this.ratio,Math.sqrt(156000/Math.max(1,w*h)));
+      const scale=Math.min(this.ratio,Math.sqrt((this.hd?518400:156000)/Math.max(1,w*h)));
       const width=Math.max(1,Math.round(w*scale)),height=Math.max(1,Math.round(h*scale));
       this.scale=scale;
       if(style){this.domElement.style.width=w+'px';this.domElement.style.height=h+'px';}
@@ -60,10 +62,13 @@
     }
     clear(){this.ctx.clearRect(0,0,this.width,this.height);}
     dispose(){this.pixels=this.depth=this.image=this.coords=null;}
-    render(scene,camera) {
+    render(scene,camera,actor) {
       this.info.reset();
       this.depth.fill(0);
-      if(this.main){
+      if(this.hd){
+        camera.updateWorldMatrix(true,false);
+        this.lightPass.sky(this,camera);
+      }else if(this.main){
         for(let y=0;y<this.height;y++){
           const t=Math.min(1,y/(.57*this.height));
           this.pixels.fill(rgb(80+109*t,150+67*t,215+24*t),y*this.width,(y+1)*this.width);
@@ -89,6 +94,7 @@
           }
         }else this.draw(node,node.matrixWorld,camera,-1);
       });
+      if(this.hd)this.lightPass.finish(this,camera,actor);
       this.ctx.putImageData(this.image,0,0);
     }
     draw(node,world,camera,instance) {
@@ -130,6 +136,7 @@
       if(mat.isShaderMaterial&&mat.transparent&&!mat.depthWrite)return;
       const p=this.coords, index=geo.index?.array, normal=geo.attributes.normal;
       const colors=mat.vertexColors&&geo.attributes.color;
+      const uv=geo.attributes.uv,printMap=this.hd&&uv&&mat.map&&this.lightPass.map(mat.map);
       const base=mat.color||this.white, tint=instance>=0&&node.instanceColor;
       let r=base.r,g=base.g,b=base.b;
       if(tint){r*=tint.getX(instance);g*=tint.getY(instance);b*=tint.getZ(instance);}
@@ -148,6 +155,18 @@
         if(normal&&!mat.isMeshBasicMaterial){
           const light=nx*normal.getX(i)+ny*normal.getY(i)+nz*normal.getZ(i);
           shade=.55+.59*Math.min(1,Math.max(0,light));
+        }
+        if(this.hd){
+          const falloff=Math.max(0,Math.min(1,((wa+wb+wc)/3-18)/145));
+          const light=shade*.91;
+          const sample=(k)=>this.lightPass.color(r*light*(colors?colors.getX(k):1),g*light*(colors?colors.getY(k):1),b*light*(colors?colors.getZ(k):1),falloff);
+          const color=sample(i);
+          if(wa<this.near||wb<this.near||wc<this.near)this.clip(a,d,e,color);
+          else if(printMap&&wa<75)this.lightPass.print(this,printMap,uv,a,d,e,color);
+          else if(colors&&wa<55&&Math.abs((bx/wb-ax/wa)*(cy/wc-ay/wa)-(cx/wc-ax/wa)*(by/wb-ay/wa))>.00024){
+            this.triangle(ax,ay,wa,bx,by,wb,cx,cy,wc,color,sample(d/3),sample(e/3));
+          }else this.triangle(ax,ay,wa,bx,by,wb,cx,cy,wc,color);
+          continue;
         }
         const fog=this.main?Math.max(0,Math.min(1,((wa+wb+wc)/3-32)/125)):0;
         const k=1-fog;
@@ -176,13 +195,13 @@
       }
       for(let i=3;i+5<n;i+=3)this.triangle(out[0],out[1],out[2],out[i],out[i+1],out[i+2],out[i+3],out[i+4],out[i+5],color);
     }
-    triangle(ax,ay,az,bx,by,bz,cx,cy,cz,color){
+    triangle(ax,ay,az,bx,by,bz,cx,cy,cz,color,colorB=color,colorC=color){
       az=1/az;bz=1/bz;cz=1/cz;
       ax=this.cx+ax*az*this.halfW;bx=this.cx+bx*bz*this.halfW;cx=this.cx+cx*cz*this.halfW;
       ay=this.cy-ay*az*this.halfH;by=this.cy-by*bz*this.halfH;cy=this.cy-cy*cz*this.halfH;
-      if(ay>by){let t=ax;ax=bx;bx=t;t=ay;ay=by;by=t;t=az;az=bz;bz=t;}
-      if(by>cy){let t=bx;bx=cx;cx=t;t=by;by=cy;cy=t;t=bz;bz=cz;cz=t;}
-      if(ay>by){let t=ax;ax=bx;bx=t;t=ay;ay=by;by=t;t=az;az=bz;bz=t;}
+      if(ay>by){let t=ax;ax=bx;bx=t;t=ay;ay=by;by=t;t=az;az=bz;bz=t;t=color;color=colorB;colorB=t;}
+      if(by>cy){let t=bx;bx=cx;cx=t;t=by;by=cy;cy=t;t=bz;bz=cz;cz=t;t=colorB;colorB=colorC;colorC=t;}
+      if(ay>by){let t=ax;ax=bx;bx=t;t=ay;ay=by;by=t;t=az;az=bz;bz=t;t=color;color=colorB;colorB=t;}
       const area=(bx-ax)*(cy-ay)-(by-ay)*(cx-ax);
       if(Math.abs(area)<.075)return;
       const start=Math.max(0,Math.ceil(ay-.5)),end=Math.min(this.height,Math.ceil(cy-.5));
@@ -190,6 +209,25 @@
       const dzdx=((bz-az)*(cy-ay)-(cz-az)*(by-ay))/area, dzdy=(cz-az)/(cy-ay)-dzdx*long;
       const depth=this.depth,pixels=this.pixels,width=this.width;
       this.info.render.triangles++;
+      // Interpolate the trail and snow vertex colors across larger faces.
+      if(color!==colorB||color!==colorC){
+        const r=color&255,g=color>>8&255,b=color>>16&255;
+        const dr=(colorB&255)-r,dg=(colorB>>8&255)-g,db=(colorB>>16&255)-b;
+        const er=(colorC&255)-r,eg=(colorC>>8&255)-g,eb=(colorC>>16&255)-b;
+        const ux=(cy-ay)/area,uy=(ax-cx)/area,vx=(ay-by)/area,vy=(bx-ax)/area;
+        const rx=ux*dr+vx*er,gx=ux*dg+vx*eg,blueX=ux*db+vx*eb;
+        for(let y=start;y<end;y++){
+          const dy=y+.5-ay;
+          const x1=ax+dy*long,x2=y+.5<by?ax+dy*top:bx+(y+.5-by)*bottom;
+          const left=Math.max(0,Math.ceil(Math.min(x1,x2)-.5)),right=Math.min(width,Math.ceil(Math.max(x1,x2)-.5));
+          const dx=left+.5-ax,u=dy*uy+dx*ux,v=dy*vy+dx*vx;
+          let cr=r+u*dr+v*er,cg=g+u*dg+v*eg,cb=b+u*db+v*eb,z=az+dy*dzdy+dx*dzdx;
+          for(let i=y*width+left,stop=y*width+right;i<stop;i++,z+=dzdx,cr+=rx,cg+=gx,cb+=blueX){
+            if(z>=depth[i]){depth[i]=z;pixels[i]=rgb(cr,cg,cb);}
+          }
+        }
+        return;
+      }
       for(let y=start;y<end;y++){
         const dy=y+.5-ay;
         const x1=ax+dy*long,x2=y+.5<by?ax+dy*top:bx+(y+.5-by)*bottom;
