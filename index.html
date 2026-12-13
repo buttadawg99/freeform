@@ -1175,6 +1175,20 @@ body.ff-controller-active #hud.ff108-hud,body.ff-controller-active.ff-tv-mode #h
     let actions=document.getElementById('ff108LoadingActions');if(!actions){actions=document.createElement('div');actions.id='ff108LoadingActions';actions.className='ff108-loading-actions';const retry=document.getElementById('loadingRetry');if(retry)actions.append(retry);const safe=document.createElement('button');safe.id='ff108LoadingSafe';safe.className='small';safe.type='button';safe.textContent='START LITE MODE';safe.hidden=true;safe.onclick=boot.lite;actions.append(safe);center.append(actions);}
     return {box,detail,retry:document.getElementById('loadingRetry'),safe:document.getElementById('ff108LoadingSafe')};
   }
+  // Use the same stick response in recovery and in game menus. No inertia:
+  // returning the stick to center or reversing direction takes effect immediately.
+  boot.cursorDelta=(axes,dt,deadzone=.22,speed=1)=>{
+    const x=Number(axes[0])||0,y=Number(axes[1])||0,r=Math.hypot(x,y);
+    const zone=Math.max(.22,deadzone);
+    if(r<=zone)return [0,0];
+    const t=(Math.min(r,1)-zone)/(1-zone);
+    const pixels=Math.min(innerWidth,innerHeight*1.8)*.40*speed*Math.min(dt,1/30);
+    const distance=pixels*t*(.15+.85*t);
+    // Filter small cross-axis noise while retaining diagonal travel.
+    const trim=v=>Math.sign(v)*Math.max(0,Math.abs(v)-.045);
+    const dx=trim(x),dy=trim(y),scale=distance/Math.hypot(dx,dy);
+    return [dx*scale,dy*scale];
+  };
   // The recovery menu can be displayed before the game controller exists.
   let padFrame=0,padIndex=-1,padHeld=false,navHeld=false,lastTime=0,bootPointer=null,x=0,y=0;
   function clearPointer(){
@@ -1203,9 +1217,9 @@ body.ff-controller-active #hud.ff108-hud,body.ff-controller-active.ff-tv-mode #h
         const next=buttons[(buttons.indexOf(document.activeElement)+1)%buttons.length];
         next.focus({preventScroll:true});place(next);
       }
-      const speed=innerWidth*dt*.55;
-      if(Math.abs(pad.axes[0])>.2)x=Math.max(1,Math.min(innerWidth-2,x+pad.axes[0]*speed));
-      if(Math.abs(pad.axes[1])>.2)y=Math.max(1,Math.min(innerHeight-2,y+pad.axes[1]*speed));
+      const [dx,dy]=boot.cursorDelta(pad.axes,dt);
+      x=Math.max(1,Math.min(innerWidth-2,x+dx));
+      y=Math.max(1,Math.min(innerHeight-2,y+dy));
       bootPointer.style.transform='translate3d('+x+'px,'+y+'px,0)';
       const target=document.elementFromPoint(x,y)?.closest('button');
       bootPointer.classList.toggle('aimed',buttons.includes(target));
@@ -38930,9 +38944,9 @@ function ff108PadStick(x,y,deadzone=.18,sensitivity=1){
   const amount=Math.min(1,(Math.min(1,length)-deadzone)/(1-deadzone)*sensitivity);return[x/length*amount,y/length*amount];
 }
 function ff108PadSettings(value={},xbox=false){
-  const base={version:1,deadzone:.18,sensitivity:1,triggerDeadzone:.06,invertY:false,tv:'auto',safeMargin:4,graphics:xbox?'performance':'desktop',dynamicResolution:true,targetFps:'auto',vibration:.45,onboarded:false,bindings:{...FF108_PAD_BINDINGS}};
+  const base={version:1,deadzone:.18,sensitivity:1,cursorSpeed:1,triggerDeadzone:.06,invertY:false,tv:'auto',safeMargin:4,graphics:xbox?'performance':'desktop',dynamicResolution:true,targetFps:'auto',vibration:.45,onboarded:false,bindings:{...FF108_PAD_BINDINGS}};
   if(!value||typeof value!=='object'||Array.isArray(value))return base;
-  for(const [key,lo,hi]of [['deadzone',.05,.4],['sensitivity',.5,1.75],['triggerDeadzone',0,.3],['safeMargin',2,8],['vibration',0,1]])if(Number.isFinite(value[key]))base[key]=ff108PadClamp(value[key],lo,hi);
+  for(const [key,lo,hi]of [['deadzone',.05,.4],['sensitivity',.5,1.75],['cursorSpeed',.35,1.75],['triggerDeadzone',0,.3],['safeMargin',2,8],['vibration',0,1]])if(Number.isFinite(value[key]))base[key]=ff108PadClamp(value[key],lo,hi);
   for(const key of ['invertY','dynamicResolution','onboarded'])if(typeof value[key]==='boolean')base[key]=value[key];
   if(['auto','on','off'].includes(value.tv))base.tv=value.tv;
   if(['desktop','performance','balanced','quality'].includes(value.graphics))base.graphics=value.graphics;
@@ -39063,7 +39077,7 @@ function ffInstallController108(game,hooks={}){
     snapTarget=node;freeAim=false;placePointer();
   }
   function targetAtPointer(){
-    const hit=document.elementFromPoint(px,py);
+    const hit=document.elementFromPoint(Math.round(px),Math.round(py));
     if(!hit||!root?.contains(hit))return null;
     const node=hit.closest(hitSelector)||hit.closest('label')?.control;
     return node&&root.contains(node)&&!node.matches(':disabled,[aria-disabled="true"]')&&visible(node)?node:null;
@@ -39087,15 +39101,13 @@ function ffInstallController108(game,hooks={}){
       const active=document.activeElement;
       snapTo(root.contains(active)&&active.matches(hitSelector)?active:candidates(root)[0]);
     }
-    const [x,y]=ff108PadStick(snapshot.axes[0],snapshot.axes[1],Math.max(.18,settings.deadzone),settings.sensitivity);
-    const speed=Math.min(innerWidth,innerHeight*1.8)*dt*(.16+.69*Math.min(1,Math.hypot(x,y)));
-    if(x||y){
+    const [dx,dy]=FF108Boot.cursorDelta(snapshot.axes,dt,settings.deadzone,settings.cursorSpeed);
+    if(dx||dy){
       freeAim=true;snapTarget=null;
-      px+=x*speed;py+=y*speed;
-      placePointer();
+      px+=dx;py+=dy;
       if(!dragRange){
-        if((py<20&&y<0)||(py>innerHeight-20&&y>0))scrollAtPointer(y*dt*innerHeight);
-        if((px<20&&x<0)||(px>innerWidth-20&&x>0))scrollAtPointer(x*dt*innerWidth,'x');
+        if((py<=1&&dy<0)||(py>=innerHeight-2&&dy>0))scrollAtPointer(dy);
+        if((px<=1&&dx<0)||(px>=innerWidth-2&&dx>0))scrollAtPointer(dx,'x');
       }
     }else if(!freeAim){
       const active=document.activeElement;
@@ -39191,14 +39203,14 @@ function ffInstallController108(game,hooks={}){
   const shell=panel.firstElementChild,settingsBody=make('div','ff-controller-settings'),bindingBody=make('div','ff-controller-bindings');shell.append(settingsBody);
   const status=make('p','ff-controller-status','Connect a controller, then press any button.');status.setAttribute('role','status');shell.insertBefore(status,settingsBody);
   const bindingStatus=make('p','ff-controller-status','Gameplay bindings. Menu navigation always uses standard Xbox controls.');
-  function writeSetting(key,value){settings[key]=value;save();applySettings();}
+  function writeSetting(key,value){settings[key]=value;save();if(key!=='cursorSpeed')applySettings();}
   const controls={};
   controls.tv=select([['auto','Automatic'],['on','TV mode on'],['off','Desktop layout']],settings.tv,v=>writeSetting('tv',v));settingsBody.append(controlLabel('Television layout',controls.tv));
   controls.safeMargin=range(2,8,.5,settings.safeMargin,v=>writeSetting('safeMargin',v));settingsBody.append(controlLabel('TV safe screen margins',controls.safeMargin));
   controls.graphics=select([['desktop','Keep desktop graphics'],['performance','Performance · responsive'],['balanced','Balanced'],['quality','Quality']],settings.graphics,v=>writeSetting('graphics',v));settingsBody.append(controlLabel('Console graphics preset',controls.graphics));
   controls.targetFps=select([['auto','Adaptive 60 / 30 FPS target'],['60','60 FPS target'],['30','30 FPS target']],settings.targetFps,v=>writeSetting('targetFps',v));settingsBody.append(controlLabel('Frame time target',controls.targetFps));
   controls.dynamicResolution=make('input');controls.dynamicResolution.type='checkbox';controls.dynamicResolution.checked=settings.dynamicResolution;controls.dynamicResolution.onchange=()=>writeSetting('dynamicResolution',controls.dynamicResolution.checked);settingsBody.append(controlLabel('Dynamic render resolution',controls.dynamicResolution));
-  for(const [key,label,min,max,step]of [['deadzone','Stick deadzone',.05,.4,.01],['sensitivity','Stick sensitivity',.5,1.75,.05],['triggerDeadzone','Trigger deadzone',0,.3,.01],['vibration','Vibration strength · 0 disables',0,1,.05]]){controls[key]=range(min,max,step,settings[key],v=>writeSetting(key,v));settingsBody.append(controlLabel(label,controls[key]));}
+  for(const [key,label,min,max,step]of [['deadzone','Stick deadzone',.05,.4,.01],['cursorSpeed','Menu cursor speed',.35,1.75,.05],['sensitivity','Riding sensitivity',.5,1.75,.05],['triggerDeadzone','Trigger deadzone',0,.3,.01],['vibration','Vibration strength · 0 disables',0,1,.05]]){controls[key]=range(min,max,step,settings[key],v=>writeSetting(key,v));settingsBody.append(controlLabel(label,controls[key]));}
   controls.invertY=make('input');controls.invertY.type='checkbox';controls.invertY.checked=settings.invertY;controls.invertY.onchange=()=>writeSetting('invertY',controls.invertY.checked);settingsBody.append(controlLabel('Invert aerial pitch',controls.invertY));
   const bindingDetails=make('details'),bindingSummary=make('summary','','GAMEPLAY BUTTONS');bindingDetails.append(bindingSummary,bindingStatus,bindingBody);shell.append(bindingDetails);
   const actionNames={jump:'Charge / release jump',bail:'Bail / recover',styleA:'Freestyle / swap',styleB:'Freestyle / spin swap',modifierA:'Grab bank / roll left',modifierB:'Grab bank / roll right',brake:'Brake / speed check',accelerate:'Pedal / tuck',reset:'Checkpoint reset',pause:'Pause'};
@@ -39438,8 +39450,14 @@ function ffInstallController108(game,hooks={}){
   const guideEntry=button('CONTROLLER GUIDE',()=>openGuide(false),'ff-front-tool ff-controller-entry');if(toolParent){toolParent.append(guideEntry);owned.push(guideEntry);}
   listen(window,'gamepadconnected',()=>{neutral=true;});listen(window,'gamepaddisconnected',e=>{if(e.gamepad?.index===padIndex){disconnects++;pad=null;padIndex=-1;resetInput(true);notify('CONTROLLER DISCONNECTED / Gameplay paused.');}});
   listen(window,'blur',()=>{focused=false;focusLosses++;resetInput(true);});listen(window,'focus',()=>{focused=true;lastUpdate=0;neutral=true;});listen(document,'visibilitychange',()=>{if(document.hidden){focused=false;focusLosses++;resetInput(true);}else{focused=true;lastUpdate=0;neutral=true;}});
-  listen(document,'pointerdown',e=>{if(e.isTrusted){setMethod('keyboard');unlockAudio();}},true);
-  listen(document,'keydown',e=>{if(e.isTrusted){setMethod('keyboard');unlockAudio();}if(e.key==='Escape'&&(visible(panel)||visible(guide)||visible(diagnosticsPanel)||visible(textPanel))){e.preventDefault();e.stopImmediatePropagation();syncRoot();closeRoot();}},true);
+  // Edge can echo pad actions as keyboard or mouse events. Switching methods
+  // hides the pointer and re-centers it on the next gamepad frame.
+  function trustedInput(){
+    if(!(xbox&&pad&&method==='controller'))setMethod('keyboard');
+    unlockAudio();
+  }
+  listen(document,'pointerdown',e=>{if(e.isTrusted)trustedInput();},true);
+  listen(document,'keydown',e=>{if(e.isTrusted)trustedInput();if(e.key==='Escape'&&(visible(panel)||visible(guide)||visible(diagnosticsPanel)||visible(textPanel))){e.preventDefault();e.stopImmediatePropagation();syncRoot();closeRoot();}},true);
   listen(document,'focusin',e=>{if(method==='controller'&&root?.contains(e.target)){focusNode?.classList.remove('ff-pad-focused');focusNode=e.target;focusNode.classList.add('ff-pad-focused');focusMemory.set(root,focusNode);}});
   listen(document,'contextmenu',e=>{if(method==='controller'&&e.target?.closest?.('#world,#menu,.ff-controller-overlay'))e.preventDefault();});
   listen(window,'beforeunload',()=>{resetInput();});
