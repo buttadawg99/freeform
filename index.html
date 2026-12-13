@@ -32949,122 +32949,170 @@ function ffArtInstallControls(P){const style=document.getElementById('ffArtStyle
 /* freeform. Winter Resort — seven authored destinations, shared by both sports.
    Coordinates are [east, downhill, elevation], metres. Each destination has a
    different trail network; no layout is generated from a random downhill seed. */
-/* FREEFORM. / BLACKOUT RIDGE / authored course revision 1.
-   z is downhill, x is cross-slope, all dimensions are metres. No random terrain seed. */
+/* FREEFORM. / BLACKOUT RIDGE / enclosed authored descent, revision 2.
+   One continuous route. z increases downhill; x is cross-slope; units are metres.
+   Scenery variation is separate from these fixed route and feature definitions. */
 const FF_BLACKOUT_ID='winter-blackout-ridge';
 const FF_BR_LENGTH=7600, FF_BR_SECTOR=128;
 const FF_BR_ZONES=[
- {name:'THE SUMMIT',z:0,end:850,y:1860,exit:1640,width:20,terrain:'packed',density:.13,main:[0,-16,27,55,16,-43,-19,0],technical:[0,-42,-65,-34,-50,-29,-56,0],freestyle:[0,38,44,36,68,39,48,0],jumps:[[150,2.6,22,55],[465,4.3,32,72],[710,3.3,24,66]],rail:[['log',320,22],['rainbow',590,29]]},
- {name:'NEEDLEWOOD FOREST',z:850,end:1800,y:1640,exit:1460,width:15,terrain:'tracked',density:1,main:[0,-48,30,-42,44,-38,35,0],technical:[0,-29,-45,-42,-35,-37,-42,0],freestyle:[0,36,50,34,46,32,46,0],jumps:[[190,1.8,16,36],[395,2.2,19,44],[715,2.1,20,44]],rail:[['log',155,20],['log',365,22],['box',520,26],['rainbow',690,25],['log',810,18]]},
- {name:'AVALANCHE PASS',z:1800,end:2700,y:1460,exit:1190,width:18,terrain:'ice',density:.22,main:[0,35,55,-27,-52,-18,32,0],technical:[0,-42,-48,-53,-38,-55,-36,0],freestyle:[0,35,50,38,62,42,38,0],jumps:[[200,3.6,30,65],[480,4.8,34,82],[715,3.1,25,65]],rail:[['down',405,32],['log',645,20]]},
- {name:'IRONWOOD RAIL NETWORK',z:2700,end:3600,y:1190,exit:1030,width:24,terrain:'packed',density:.35,main:[0,-23,-10,21,35,18,-21,0],technical:[0,-40,-49,-46,-40,-46,-32,0],freestyle:[0,44,47,48,50,44,40,0],jumps:[[120,2,16,40],[410,2.6,22,52],[700,3.2,24,62]],rail:[['straight',90,35],['up',146,24],['rainbow',195,31],['s',251,39],['double-kink',313,34],['triple-kink',375,36],['flat-down-flat',440,42],['stair',505,29],['curve',562,37],['box',621,33],['parallel',680,35],['transfer',746,48],['log',825,25]]},
- {name:'OLDSTONE VILLAGE',z:3600,end:4540,y:1030,exit:855,width:16,terrain:'packed',density:.25,main:[0,-27,-35,15,37,9,-24,0],technical:[0,-42,-46,-42,-39,-44,-40,0],freestyle:[0,40,46,40,46,39,40,0],jumps:[[140,2,18,39],[426,2.6,22,48],[710,2.7,22,52]],rail:[['stair',120,24],['box',180,23],['double-kink',325,26],['down',470,29],['curve',615,31],['transfer',760,47]]},
- {name:'THE SWITCHBACKS',z:4540,end:5540,y:855,exit:650,width:18,terrain:'ice',density:.58,main:[0,68,-70,72,-64,76,-58,0],technical:[0,-38,-40,-42,-38,-39,-42,0],freestyle:[0,43,42,44,38,42,36,0],jumps:[[175,2.1,19,42],[425,2.5,20,52],[735,2.4,22,50]],rail:[['log',280,21],['curve',590,34],['box',790,23]]},
- {name:'NEON DISTRICT',z:5540,end:6540,y:650,exit:475,width:18,terrain:'packed',density:.16,main:[0,26,18,-28,-36,21,32,0],technical:[0,-42,-48,-40,-51,-38,-38,0],freestyle:[0,44,49,42,45,47,40,0],jumps:[[160,2.6,22,50],[420,3.1,25,60],[760,3.8,28,72]],rail:[['stair',95,27],['s',166,38],['flat-down-flat',240,40],['transfer',330,54],['parallel',435,38],['double-kink',545,36],['curve',630,43],['box',745,30],['down',855,38]]},
- {name:'THE FINAL DESCENT',z:6540,end:7600,y:475,exit:300,width:24,terrain:'packed',density:.4,main:[0,-25,48,-35,-5,45,-24,0],technical:[0,-45,-52,-45,-47,-38,-43,0],freestyle:[0,44,52,44,52,48,42,0],jumps:[[165,3.8,27,65],[430,5,35,82],[775,3.8,30,73],[925,2.2,24,52]],rail:[['rainbow',150,35],['transfer',300,51],['triple-kink',540,38],['down',650,34],['parallel',810,36]]}
+ {name:'THE SUMMIT',z:0,end:850,y:1860,exit:1640,width:12.8,terrain:'packed',density:1,theme:'fir-corridor',main:[0,10,29,4,-28,-40,-10,25,37,8,-23,-36,-8,24,15,-8,0],rise:[0,5,-8,-9,13,6,-10,-5,12,4,-12,-3,12,3,-9,2,0],jumpSpecs:[[102,2.0,13,42,'natural'],[225,2.9,17,49,'tabletop'],[350,2.5,15,48,'step-down'],[476,3.2,18,54,'double'],[600,2.2,14,44,'hip'],[724,3.1,18,56,'tabletop']]},
+ {name:'NEEDLEWOOD FOREST',z:850,end:1800,y:1640,exit:1460,width:10.6,terrain:'tracked',density:1,theme:'forest',main:[0,-16,-35,-9,25,39,9,-25,-38,-6,27,39,10,-27,-39,-8,25,15,0],rise:[0,5,-10,-9,14,5,-12,-7,15,3,-10,-4,13,5,-11,-5,12,3,0],jumpSpecs:[[98,1.7,11,35,'natural'],[214,2.3,14,44,'wood-kicker'],[450,2.0,12,39,'natural'],[572,2.5,15,47,'step-up'],[694,2.1,12,42,'hip'],[818,2.7,16,50,'tabletop']]},
+ {name:'AVALANCHE PASS',z:1800,end:2700,y:1460,exit:1190,width:11.6,terrain:'packed',density:1,theme:'rock-chute',main:[0,20,44,26,-18,-41,-20,18,40,20,-23,-43,-14,28,39,15,0],rise:[0,6,-10,-12,14,6,-11,-6,13,5,-12,-5,14,7,-10,3,0],jumpSpecs:[[102,2.4,14,45,'rock-drop'],[229,3.3,18,53,'step-down'],[356,3.8,21,60,'double'],[484,2.7,17,49,'hip'],[611,3.5,20,58,'tabletop'],[744,3.0,18,55,'step-down']]},
+ {name:'IRONWOOD RAIL NETWORK',z:2700,end:3600,y:1190,exit:1030,width:13.4,terrain:'packed',density:1,theme:'timber-structures',main:[0,-12,-24,4,26,35,9,-21,-35,-12,16,34,12,-20,-27,-8,0],rise:[0,4,-9,-6,12,3,-11,-4,12,3,-10,-3,12,4,-8,2,0],jumpSpecs:[[105,2.3,15,46,'wood-kicker'],[238,2.8,17,51,'tabletop'],[370,2.5,16,50,'step-up'],[580,2.8,16,49,'wood-kicker'],[714,3.3,19,58,'double'],[830,1.6,10,35,'natural']]},
+ {name:'OLDSTONE VILLAGE',z:3600,end:4540,y:1030,exit:855,width:10.4,terrain:'packed',density:1,theme:'village',main:[0,13,29,12,-20,-32,-6,23,35,11,-19,-32,-8,25,35,10,-10,0],rise:[0,4,-8,-5,10,3,-9,-3,11,2,-8,-3,11,4,-9,2,0,0],jumpSpecs:[[106,2.2,14,44,'step-down'],[238,2.6,16,49,'tabletop'],[500,2.4,15,46,'wood-kicker'],[627,3.0,18,54,'step-up'],[752,2.5,16,48,'hip'],[865,1.7,11,37,'natural']]},
+ {name:'THE SWITCHBACKS',z:4540,end:5540,y:855,exit:650,width:11.8,terrain:'tracked',density:1,theme:'technical-forest',main:[0,21,47,18,-29,-49,-20,24,50,21,-26,-48,-22,27,49,19,-25,-17,0],rise:[0,6,-11,-8,14,5,-11,-5,13,4,-12,-5,15,5,-10,-4,11,3,0],jumpSpecs:[[100,1.9,12,39,'natural'],[266,2.5,15,46,'rock-drop'],[529,2.4,15,47,'hip'],[667,2.8,17,51,'step-down'],[805,2.6,16,48,'tabletop'],[930,1.6,10,35,'natural']]},
+ {name:'NEON DISTRICT',z:5540,end:6540,y:650,exit:475,width:11.5,terrain:'packed',density:1,theme:'covered-village',main:[0,-13,-30,-9,24,35,12,-21,-35,-11,20,37,15,-20,-36,-13,19,13,0],rise:[0,4,-9,-6,12,4,-11,-5,11,3,-10,-3,12,5,-10,-3,11,2,0],jumpSpecs:[[108,2.8,17,51,'tabletop'],[248,2.5,16,47,'hip'],[388,3.2,19,55,'step-up'],[640,3.5,20,60,'double'],[782,2.9,17,53,'wood-kicker'],[922,1.8,11,38,'natural']]},
+ {name:'THE FINAL DESCENT',z:6540,end:7600,y:475,exit:300,width:14.2,terrain:'packed',density:1,theme:'jump-line',main:[0,18,32,10,-23,-37,-12,24,39,14,-24,-39,-14,21,35,11,-16,-9,0],rise:[0,5,-11,-7,13,5,-10,-4,13,4,-11,-5,13,5,-9,-3,9,2,0],jumpSpecs:[[106,3.3,20,58,'tabletop'],[240,3.8,22,62,'double'],[374,3.2,19,58,'hip'],[508,4.1,23,65,'step-down'],[642,3.3,20,58,'step-up'],[776,3.9,22,63,'double'],[918,3.1,19,58,'tabletop']]}
+];
+const FF_BR_STRUCTURES=[
+ {type:'covered',start:1180,end:1224},
+ {type:'bridge',start:3150,end:3208},
+ {type:'arch',start:3990,end:4010},
+ {type:'snowshed',start:4925,end:4960},
+ {type:'covered',start:6040,end:6072}
 ];
 function ffBrClamp(v,a=0,b=1){return Math.max(a,Math.min(b,v));}
 function ffBrEase(v){v=ffBrClamp(v);return v*v*(3-2*v);}
-function ffBrZone(z){return FF_BR_ZONES.find(q=>z<q.end)||FF_BR_ZONES.at(-1);}
 function ffBrMix(a,b,t){return a+(b-a)*t;}
-function ffBrRoutePoints(q,style){
- const count=q.main.length-1,points=[];
- for(let i=0;i<=count;i++){
-  const u=i/count,z=ffBrMix(q.z,q.end,u),main=q.main[i],offset=style==='speed'?0:q[style][i];
-  const bank=style==='technical'?.9:style==='freestyle'?1.1:0;
-  // A continuous common elevation datum, authored local roll-in grades, and reconnection at each zone boundary.
-  const wave=q.name==='AVALANCHE PASS'?4:q.name==='THE SWITCHBACKS'?2.8:2;
-  const y=ffBrMix(q.y,q.exit,u)+Math.sin(u*Math.PI*4)*wave+bank*Math.sin(Math.PI*u);
-  points.push([main+offset,z,y]);
- }
- return points;
-}
+function ffBrZone(z){return FF_BR_ZONES.find(q=>z<q.end)||FF_BR_ZONES.at(-1);}
 function ffBrCurveAt(points,z){
- let i=0;while(i<points.length-2&&z>points[i+1][1])i++;
- const a=points[i],b=points[i+1],p=points[Math.max(0,i-1)],n=points[Math.min(points.length-1,i+2)],d=b[1]-a[1],u=ffBrClamp((z-a[1])/d),u2=u*u,u3=u2*u;
- const interp=k=>{const slope0=i===0?(b[k]-a[k])/d:(b[k]-p[k])/(b[1]-p[1]);const slope1=i===points.length-2?(b[k]-a[k])/d:(n[k]-a[k])/(n[1]-a[1]);return (2*u3-3*u2+1)*a[k]+(u3-2*u2+u)*d*slope0+(-2*u3+3*u2)*b[k]+(u3-u2)*d*slope1;};
- return {x:interp(0),y:interp(2),z};
+ let lo=0,hi=points.length-2;
+ while(lo<hi){const m=(lo+hi)>>1;if(z>points[m+1][1])lo=m+1;else hi=m;}
+ const i=lo,a=points[i],b=points[i+1],p=points[Math.max(0,i-1)],n=points[Math.min(points.length-1,i+2)],d=b[1]-a[1],u=ffBrClamp((z-a[1])/d),u2=u*u,u3=u2*u;
+ const interp=k=>{const m0=i===0?(b[k]-a[k])/d:(b[k]-p[k])/(b[1]-p[1]),m1=i===points.length-2?(b[k]-a[k])/d:(n[k]-a[k])/(n[1]-a[1]);return (2*u3-3*u2+1)*a[k]+(u3-2*u2+u)*d*m0+(-2*u3+3*u2)*b[k]+(u3-u2)*d*m1;};
+ return{x:interp(0),y:interp(2),z};
 }
-function ffBrMainAt(z){const q=ffBrZone(z);return ffBrCurveAt(ffBrRoutePoints(q,'speed'),z);}
-function ffBlackoutDefinition(){
- const main=[],routes=[],features=[],spawns=[],jumpProgression=[],surfaceZones=[],roofLines=[],pipes=[];
- const mkRoute=(id,name,points,width,tier,bank)=>({id,name,points,width,jumps:[],desc:name,tier,bank,optional:id!=='blackout-speed'});
- for(const [i,q] of FF_BR_ZONES.entries()){
-  const pts=ffBrRoutePoints(q,'speed');main.push(...(i?pts.slice(1):pts));
-  const a=ffBrRoutePoints(q,'technical'),b=ffBrRoutePoints(q,'freestyle');
-  routes.push(mkRoute('blackout-tech-'+i,q.name+' / TECHNICAL',a,i===1?11:13,.98,.35),mkRoute('blackout-free-'+i,q.name+' / FREESTYLE',b,19,.88,.22));
-  const at=q.z+(i?12:4),p=ffBrCurveAt(pts,at),p2=ffBrCurveAt(pts,at+2);spawns.push(['blackout-zone-'+(i+1),String(i+1).padStart(2,'0')+' / '+q.name,p.x,at,Math.atan2(p2.x-p.x,2)]);
-
-  for(const [j,[kind,offset,len]] of q.rail.entries()){
-   const count=kind==='parallel'?2:kind==='transfer'?2:1;
-   for(let k=0;k<count;k++){
-    const z=q.z+offset+(kind==='transfer'?k*(len/2+2):0),length=kind==='transfer'?len/2-2:len,shift=kind==='parallel'?(k?2.1:-2.1):kind==='transfer'?(k?1.25:-1.25):0;
-    const start=ffBrCurveAt(b,z),end=ffBrCurveAt(b,z+length),type=kind==='box'?'box':kind==='log'?'log':'rail';
-    features.push({id:'blackout-'+i+'-rail-'+j+'-'+k,name:kind.toUpperCase()+' / '+q.name,type,kind:type,profile:kind,start:[start.x+shift,start.z],end:[end.x+shift,end.z],width:type==='box'?2.4:type==='log'?.58:.28,height:type==='box'?.44:type==='log'?.58:.68,approach:10,exit:9,transfer:kind==='transfer',zone:i,shift});
-   }
-  }
-  for(const [j,[offset,h,up,down]] of q.jumps.entries())jumpProgression.push({id:'blackout-jump-'+i+'-'+j,name:q.name+' / SIDE HIT '+(j+1),at:q.z+offset,height:h,takeoffMetres:up,landingMetres:down,width:q.width,suggestedSpeed:[14,30]});
-  if(i===2||i===5){for(const f of [.31,.66]){const at=q.z+(q.end-q.z)*f,p=ffBrCurveAt(pts,at);surfaceZones.push({x:p.x,z:at,rx:q.width*.52,rz:36,type:'ice'});}}
-  if(i===4||i===6){const p=ffBrCurveAt(b,q.z+520);roofLines.push({id:'blackout-roof-'+i,route:routes.at(-1).id,start:300,end:480,lift:4.5,lead:36});}
-  if(i===3||i===6||i===7){const at=q.z+(i===7?710:570),p=ffBrCurveAt(b,at);pipes.push({id:'blackout-pipe-'+i,x:p.x,z:at,dx:0,dz:1,length:72,width:19,height:i===7?4.2:3.2,quarter:i!==7,wallRide:i===6,grade:(q.y-q.exit)/(q.end-q.z),startY:p.y});}
+let ffBrCourseCache=null;
+function ffBrCourseData(){
+ if(ffBrCourseCache)return ffBrCourseCache;
+ const controls=[],jumps=[],rollers=[];
+ for(const [zone,q] of FF_BR_ZONES.entries()){
+  const count=q.main.length-1;
+  for(let i=0;i<=count;i++){if(zone&&i===0)continue;const u=i/count;controls.push([q.main[i],ffBrMix(q.z,q.end,u),ffBrMix(q.y,q.exit,u)+(q.rise[i]||0)]);}
+  q.jumps=q.jumpSpecs.map(([offset,height,up,down,profile],j)=>({id:'blackout-jump-'+zone+'-'+j,name:q.name+' / '+profile.toUpperCase().replaceAll('-',' ')+' '+(j+1),zone,offset,at:q.z+offset,height,up,down,takeoffMetres:up,landingMetres:down,profile,width:q.width*.88,suggestedSpeed:profile==='natural'?[14,24]:profile==='rock-drop'?[15,25]:[18,28]}));
+  jumps.push(...q.jumps);
  }
- const mainRoute=mkRoute('blackout-speed','SPEED LINE',main,24,.95,.32);routes.unshift(mainRoute);const samples=ffParkSamples(main,4),length=Math.round(samples.at(-1)[3]);
- // Existing contest validation consumes route jumps in along-route coordinates.
- for(const j of jumpProgression){const p=samples.reduce((a,b)=>Math.abs(b[1]-j.at)<Math.abs(a[1]-j.at)?b:a,samples[0]);mainRoute.jumps.push([p[3],j.height,j.takeoffMetres,j.landingMetres]);}
- return {id:FF_BLACKOUT_ID,name:'BLACKOUT RIDGE',sport:'winter',kind:'snow',blackout:true,environment:'alpine',timeOfDay:'sunset',biome:'EXTREME ALPINE',style:'FREEFORM. WINTER RESORT',desc:'Eight interconnected zones, two villages and three braided lines. Steep alpine chutes, technical forest, long rail sequences, rooftops and neon streets. Extreme+ / 8–12 minute design target.',size:[360,7750],base:[1860,.205,40],colors:['#becfdf','#eff6ff','#8299b3'],routes,decks:[],bowls:[],ponds:[],rocks:[],spawns,navigationPoints:spawns.slice(),snow:{mainRoute:mainRoute.id,mainSpawn:spawns[0][0],description:'The ultimate technical descent.',index:8,accent:'#ff799b',darkAccent:'#722c69',difficultyCode:'extreme-plus',difficulty:'EXTREME+',mapPosition:[.73,-.9,.83],jumpDifficulty:5,technicality:5,railDensity:5,terrainType:'8 ZONES / MIXED',surface:'packed',length,drop:1560,finish:{x:0,z:FF_BR_LENGTH,radius:24},preview:{x:-5,z:38,yaw:Math.PI},lodge:{x:-52,z:8},finishHut:{x:42,z:FF_BR_LENGTH-20},waypoints:FF_BR_ZONES.map(q=>q.name),recommendedSpeed:[11,26],features,featureLanes:[],laneDefs:[],pipes,roofLines,surfaceZones,landmarks:[],jumpProgression,challenges:[{id:'finish',type:'complete',target:1,name:'CONQUER THE RIDGE',credits:1000},{id:'score',type:'score',target:2500000,name:'BLACKOUT SCORE',credits:1000},{id:'rail-line',type:'railMeters',target:220,name:'IRONWOOD MASTER',credits:800},{id:'clean-run',type:'noCrashes',target:1,name:'NO SECOND CHANCES',credits:1500},{id:'style',type:'railCombo',target:4,name:'LINK THE DISTRICTS',credits:800}]}};
+ const n=FF_BR_LENGTH+1,x=new Float64Array(n),y=new Float64Array(n),width=new Float64Array(n);
+ for(let z=0;z<n;z++){const p=ffBrCurveAt(controls,z);x[z]=p.x;y[z]=p.y;const q=ffBrZone(z),i=FF_BR_ZONES.indexOf(q),t=z-q.z;let w=q.width;if(i&&t<32)w=ffBrMix(FF_BR_ZONES[i-1].width,q.width,ffBrEase(t/32));if(z<48)w=ffBrMix(16,w,ffBrEase(z/48));if(z>FF_BR_LENGTH-70)w=ffBrMix(w,18,ffBrEase((z-FF_BR_LENGTH+70)/70));width[z]=w;}
+ // A major takeoff and its landing share one tangent. These explicit protected
+ // flight corridors keep a trick's ballistic path inside the winding trail.
+ for(const j of jumps){
+  if(j.zone===7){j.chainGroup=j.offset<450?'FINAL TRIPLE / A':j.offset<850?'FINAL TRIPLE / B':'FINISH TABLETOP';}
+  const protect=j.profile==='natural'?Math.max(57,j.down):Math.max(72,j.down),a=Math.max(0,Math.floor(j.at-j.up-16)),b=Math.min(FF_BR_LENGTH,Math.ceil(j.at+protect+17));
+  const pa=ffBrCurveAt(controls,a),pb=ffBrCurveAt(controls,b),mx=(pb.x-pa.x)/(b-a),my=(pb.y-pa.y)/(b-a);
+  j.clearStart=a;j.clearEnd=b;j.landingStart=j.at+(j.profile==='double'?17:j.profile==='step-up'?12:6);j.landingEnd=j.at+j.down;j.flightEnd=j.at+protect;
+  // Preserve the authored launch geometry and record its local approach grade.
+  j.grade=my;
+  for(let z=a;z<=b;z++){const blend=ffBrEase((z-a)/16)*ffBrEase((b-z)/17),lx=pa.x+(z-a)*mx,ly=pa.y+(z-a)*my;x[z]=ffBrMix(x[z],lx,blend);y[z]=ffBrMix(y[z],ly,blend);}
+ }
+ // Filter only the datum, never the sculpted jump lips. This removes short
+ // curvature spikes at flight-corridor joins while keeping their middle linear.
+ const smooth=(v,r)=>{const out=new Float64Array(v.length);for(let i=0;i<v.length;i++){let s=0,w=0;for(let k=-r;k<=r;k++){const at=i+k,a=ffBrClamp(at,0,v.length-1),weight=r+1-Math.abs(k),value=at<0?v[0]+at*(v[1]-v[0]):at>=v.length?v[v.length-1]+(at-v.length+1)*(v[v.length-1]-v[v.length-2]):v[a];s+=value*weight;w+=weight;}out[i]=s/w;}return out;};
+ const sx=smooth(x,18),sy=smooth(y,38),dx=new Float64Array(n),grade=new Float64Array(n),curvature=new Float64Array(n),bank=new Float64Array(n);
+ // Explicit broad pump rollers occupy spaces between jumps, never landings,
+ // bridges, spawn aprons, or a rail entry. Each group is placed once.
+ for(const [zi,q] of FF_BR_ZONES.entries()){
+  for(const offset of [42,168,300,434,566,700,836,972]){
+   const at=q.z+offset;if(at>q.end-40||jumps.some(j=>at>j.clearStart-13&&at<j.clearEnd+13)||FF_BR_STRUCTURES.some(s=>at>s.start-22&&at<s.end+22))continue;
+   rollers.push({at,width:18,height:zi===5?.30:.38,zone:zi});
+  }
+ }
+ for(let z=0;z<n;z++)for(const r of rollers){const d=Math.abs(z-r.at)/r.width;if(d<1)sy[z]+=r.height*.5*(1+Math.cos(Math.PI*d));}
+ for(let z=0;z<n;z++){const a=Math.max(0,z-2),b=Math.min(FF_BR_LENGTH,z+2);dx[z]=(sx[b]-sx[a])/(b-a||1);grade[z]=(sy[b]-sy[a])/(b-a||1);const k=Math.min(FF_BR_LENGTH-1,Math.max(1,z));curvature[z]=(sx[k+1]-2*sx[k]+sx[k-1])/Math.pow(1+dx[z]*dx[z],1.5);bank[z]=ffBrClamp(curvature[z]*9,-.17,.17);}
+ // Fade the banking to zero within the protected takeoff / landing windows.
+ for(const j of jumps)for(let z=Math.max(0,j.at-j.up-7);z<=Math.min(FF_BR_LENGTH,j.flightEnd+7);z++){const f=ffBrEase((z-(j.at-j.up-7))/7)*ffBrEase((j.flightEnd+7-z)/7);bank[z]*=1-f;}
+ ffBrCourseCache={controls,jumps,rollers,x:sx,y:sy,width,dx,grade,curvature,bank};return ffBrCourseCache;
 }
-
+function ffBrMainAt(z){
+ const data=ffBrCourseData(),clamped=ffBrClamp(z,0,FF_BR_LENGTH),i=Math.min(FF_BR_LENGTH-1,Math.floor(clamped)),f=clamped-i,at=k=>ffBrMix(data[k][i],data[k][i+1],f);
+ const p={x:at('x'),y:at('y'),z,width:at('width'),dx:at('dx'),grade:at('grade'),curvature:at('curvature'),bank:at('bank')};
+ if(z<0){p.x=data.x[0];p.y=data.y[0]-z*.08;p.dx=0;p.grade=-.08;}
+ if(z>FF_BR_LENGTH){p.x=0;p.y=data.y[FF_BR_LENGTH]-(z-FF_BR_LENGTH)*.025;p.dx=0;p.grade=-.025;}
+ return p;
+}
+function ffBrRoutePoints(q,style='speed'){
+ const points=[];for(let z=q.z;z<q.end;z+=6){const p=ffBrMainAt(z);points.push([p.x,z,p.y]);}const p=ffBrMainAt(q.end);points.push([p.x,q.end,p.y]);return points;
+}
+function ffBrJumpRise(j,z){
+ const d=z-j.at,h=j.height,up=j.up,down=j.down;if(d< -up||d>down)return 0;
+ if(d<0){const u=1+d/up;return h*u*u;}
+ const fade=1-ffBrEase(d/down);
+ if(j.profile==='double'){
+  const trough=1.7*Math.sin(Math.PI*ffBrClamp(d/27))**2*(1-ffBrEase((d-24)/10));
+  const landing=.7*Math.sin(Math.PI*ffBrClamp((d-19)/(down-19)))**2;
+  return h*fade-trough+landing;
+ }
+ if(j.profile==='step-down'||j.profile==='rock-drop')return h*fade-1.6*Math.sin(Math.PI*d/down)**2;
+ if(j.profile==='step-up')return h*fade+1.25*Math.sin(Math.PI*ffBrClamp(d/(down*.88)))**2;
+ if(j.profile==='tabletop'||j.profile==='wood-kicker')return d<7?h:h*(1-ffBrEase((d-7)/(down-7)));
+ return h*fade;
+}
+function ffBlackoutDefinition(){
+ const data=ffBrCourseData(),main=[],spawns=[],features=[];
+ for(const [i,q] of FF_BR_ZONES.entries()){
+  const pts=ffBrRoutePoints(q);main.push(...(i?pts.slice(1):pts));
+  const at=q.z+(i?12:4),p=ffBrMainAt(at);spawns.push(['blackout-zone-'+(i+1),String(i+1).padStart(2,'0')+' / '+q.name,p.x,at,Math.atan(p.dx)]);
+ }
+ const clear=(start,end,margin=0)=>!data.jumps.some(j=>end+margin>j.at-j.up-5&&start-margin<j.at+j.down+5)&&!FF_BR_STRUCTURES.some(s=>end+margin>s.start-10&&start-margin<s.end+10);
+ // Rails stay at a shoulder inside the ONE route, leaving the entire central
+ // snow line available. Short groups alternate sides; no parallel world lanes.
+ const railKinds=['log','box','rainbow','straight','double-kink','curve','down','s','flat-down-flat','triple-kink'];
+ let serial=0;
+ for(const [zone,q] of FF_BR_ZONES.entries()){
+  const candidates=[];for(let at=q.z+48;at<q.end-36;at+=7){const len=zone===3||zone===6?23:18;if(!clear(at-7,at+len+7,2)||candidates.some(v=>at<v+len+28))continue;candidates.push(at);const profile=railKinds[(serial+zone)%railKinds.length],side=serial%2?1:-1,p=ffBrMainAt(at),end=ffBrMainAt(at+len),type=profile==='box'?'box':profile==='log'?'log':'rail',shift=side*Math.min(3.8,p.width*.30);features.push({id:'blackout-'+zone+'-rail-'+serial,name:profile.toUpperCase()+' / '+q.name,type,kind:type,profile,start:[p.x+shift*Math.hypot(1,p.dx),at],end:[end.x+shift*Math.hypot(1,end.dx),at+len],width:type==='box'?1.5:type==='log'?.58:.28,height:type==='box'?.28:type==='log'?.38:.48,approach:6,exit:6,zone,shift});serial++;}
+ }
+ const samples=ffParkSamples(main,4),length=Math.round(samples.at(-1)[3]);
+ const route={id:'blackout-speed',name:'ONE TRAIL',points:main,width:12,jumps:[],desc:'One authored corridor from the summit to the finish.',tier:.94,bank:.17,optional:false};
+ for(const j of data.jumps){let i=0;while(i<samples.length-1&&samples[i][1]<j.at)i++;route.jumps.push([samples[i][3],j.height,j.up,j.down]);}
+ return{id:FF_BLACKOUT_ID,name:'BLACKOUT RIDGE',sport:'winter',kind:'snow',blackout:true,environment:'alpine',timeOfDay:'sunset',biome:'ENCLOSED ALPINE',style:'ONE TRAIL / EIGHT SECTIONS',desc:'One enclosed descent through deep forest, rock chutes, timber bridges and tightly packed villages. Frequent rolling grades, banked turns and connected jump sequences.',size:[360,7750],base:[1860,.205,40],colors:['#becfdf','#eff6ff','#8299b3'],routes:[route],decks:[],bowls:[],ponds:[],rocks:[],spawns,navigationPoints:spawns.slice(),snow:{mainRoute:route.id,mainSpawn:spawns[0][0],description:'One trail. Eight sections. Stay in the flow.',index:8,accent:'#ff799b',darkAccent:'#722c69',difficultyCode:'extreme-plus',difficulty:'EXTREME+',mapPosition:[.73,-.9,.83],jumpDifficulty:5,technicality:5,railDensity:4,terrainType:'ENCLOSED / SCULPTED',surface:'packed',length,drop:1560,finish:{x:0,z:FF_BR_LENGTH,radius:24},preview:{x:-5,z:38,yaw:Math.PI},lodge:{x:-24,z:8},finishHut:{x:26,z:FF_BR_LENGTH-20},waypoints:FF_BR_ZONES.map(q=>q.name),recommendedSpeed:[14,28],features,featureLanes:[],laneDefs:[],pipes:[],roofLines:[],surfaceZones:[],landmarks:[],jumpProgression:data.jumps.map(j=>({...j})),challenges:[{id:'finish',type:'complete',target:1,name:'CONQUER THE RIDGE',credits:1000},{id:'score',type:'score',target:2500000,name:'BLACKOUT SCORE',credits:1000},{id:'rail-line',type:'railMeters',target:220,name:'IRONWOOD MASTER',credits:800},{id:'clean-run',type:'noCrashes',target:1,name:'NO SECOND CHANCES',credits:1500},{id:'style',type:'railCombo',target:4,name:'LINK THE DISTRICTS',credits:800}]}};
+}
 class FFBlackoutTerrain{
  constructor(park,spawnId){
-  this.park=park;this.isPark=true;this.isBlackout=true;this.config={mode:'park',parkId:park.id,parkLine:spawnId,environment:park.environment,timeOfDay:park.timeOfDay,seed:'authored-blackout-ridge-v1'};this.minX=-180;this.maxX=180;this.minZ=-72;this.maxZ=7680;this.step=1;this.decks=[];this.colliders=[];this.cells=new Map;this.paths=park.routes.map(route=>({route,pts:ffParkSamples(route.points,3)}));this.ffSnowPrepared=true;this.zoneIndex=-1;this.lastGate=0;this.fullRun=true;this.scoreClaims=new Map;this.highWater=0;
-  this.routeRows=[];this.featuresBySector=new Map;this.objectsBySector=new Map;this.railsByCell=new Map;this.ffSnowFeatures=[];this.snowFeatures=this.ffSnowFeatures;this.ffSnowRoofDecks=[];this.ffSnowSurfacePatches=[];
-  // Precompute only 1-D course splines; no multi-million-cell startup heightmap.
-  for(let i=0;i<FF_BR_ZONES.length;i++){
-   const q=FF_BR_ZONES[i],len=q.end-q.z,lines=['speed','technical','freestyle'].map(style=>{const pts=ffBrRoutePoints(q,style),x=new Float32Array(len+1),y=new Float32Array(len+1);for(let z=0;z<=len;z++){const a=ffBrCurveAt(pts,q.z+z);x[z]=a.x;y[z]=a.y;}return{x,y,width:style==='speed'?q.width:style==='technical'?(i===1?11:13):19,style};});this.routeRows.push(lines);
-  }
+  this.park=park;this.isPark=true;this.isBlackout=true;this.config={mode:'park',parkId:park.id,parkLine:spawnId,environment:park.environment,timeOfDay:park.timeOfDay,seed:'authored-blackout-enclosed-v2'};
+  this.minX=-180;this.maxX=180;this.minZ=-72;this.maxZ=7680;this.step=1;this.decks=[];this.colliders=[];this.cameraObjects=[];this.cells=new Map;this.paths=park.routes.map(route=>({route,pts:ffParkSamples(route.points,3)}));this.ffSnowPrepared=true;this.zoneIndex=-1;this.lastGate=0;this.fullRun=true;this.scoreClaims=new Map;this.highWater=0;
+  this.course=ffBrCourseData();this.structureSpans=FF_BR_STRUCTURES;this.featuresBySector=new Map;this.objectsBySector=new Map;this.railsByCell=new Map;this.ffSnowFeatures=[];this.snowFeatures=this.ffSnowFeatures;this.ffSnowRoofDecks=[];this.ffSnowSurfacePatches=[];
+  this.jumpsBySector=new Map;for(const j of this.course.jumps){for(let k=Math.floor((j.at-j.up)/FF_BR_SECTOR);k<=Math.floor((j.at+j.down)/FF_BR_SECTOR);k++){if(!this.jumpsBySector.has(k))this.jumpsBySector.set(k,[]);this.jumpsBySector.get(k).push(j);}}
   this.buildFeatures();this.buildObjects();ffParkInstallCollision(this);this.registerSolids();
  }
  zone(z){return ffBrZone(z);}
- row(z){const q=this.zone(z),i=FF_BR_ZONES.indexOf(q),u=ffBrClamp(z-q.z,0,q.end-q.z-.00001),j=Math.floor(u),f=u-j;return {q,i,lines:this.routeRows[i],j,f};}
- center(z,style='speed'){const r=this.row(z),l=r.lines[['speed','technical','freestyle'].indexOf(style)],x=ffBrMix(l.x[r.j],l.x[r.j+1],r.f),y=ffBrMix(l.y[r.j],l.y[r.j+1],r.f);return {x,y,z,width:l.width};}
- routeAt(x,z){const r=this.row(z);let best=null;for(const l of r.lines){const cx=ffBrMix(l.x[r.j],l.x[r.j+1],r.f),cy=ffBrMix(l.y[r.j],l.y[r.j+1],r.f),dist=Math.abs(x-cx),norm=dist/(l.width*.5);if(!best||norm<best.norm)best={cx,cy,dist,norm,width:l.width,style:l.style,q:r.q};}return best;}
+ center(z,style='speed'){return ffBrMainAt(z);}
+ row(z){const q=this.zone(z);return{q,i:FF_BR_ZONES.indexOf(q),j:Math.floor(ffBrClamp(z-q.z,0,q.end-q.z)),f:z-Math.floor(z)};}
+ routeAt(x,z){const p=this.center(z),side=(x-p.x)/Math.hypot(1,p.dx),dist=Math.abs(side);return{cx:p.x,cy:p.y,dist,norm:dist/(p.width*.5),width:p.width,side,style:'speed',q:this.zone(z),dx:p.dx,grade:p.grade,curvature:p.curvature,bank:p.bank};}
  inside(x,z){return x>this.minX+2&&x<this.maxX-2&&z>this.minZ+2&&z<this.maxZ-2;}
  trail(z){return this.center(z).x;}
  lineDistance(x,z){return this.routeAt(x,z).dist;}
- onTrail(x,z){if(this.routeAt(x,z).norm<1.13)return true;for(const item of this.decksForRoute||[])if(item.deck&&z>=item.z-28&&z<=item.z+item.span+28){const c=this.center(z,item.type==='bridge'?'technical':'freestyle');if(Math.abs(x-c.x-(item.type==='roofline'?10.5:0))<item.width/2+1)return true;}return false;}
+ onTrail(x,z){return this.routeAt(x,z).norm<1.16;}
+ jumpAt(z,margin=0){return this.course.jumps.find(j=>z>=j.at-j.up-margin&&z<=j.at+j.down+margin)||null;}
+ isFeatureClear(startZ,endZ,margin=8){return !this.course.jumps.some(j=>endZ+margin>j.at-j.up&&startZ-margin<j.at+j.down)&&!this.park.snow.features.some(f=>endZ+margin>f.start[1]&&startZ-margin<f.end[1])&&!this.park.spawns.some(s=>s[3]>startZ-margin&&s[3]<endZ+margin);}
  height(x,z){
-  const r=this.row(z),q=r.q,t=z-q.z,base=this.center(z).y;
-  const wild=base+5.2*Math.sin(x*.037+z*.014)+3.7*Math.sin(z*.023-x*.051)+Math.pow(Math.max(0,Math.abs(x)-110)/66,2)*24;
-  let sum=0,weight=0,coverage=0;
-  for(const l of r.lines){const cx=ffBrMix(l.x[r.j],l.x[r.j+1],r.f),cy=ffBrMix(l.y[r.j],l.y[r.j+1],r.f),side=(x-cx)/(l.width*.5),norm=Math.abs(side),w=1-ffBrEase((norm-.72)/1.12);if(!w)continue;let y=cy+.26*Math.min(1,norm)**3;
-   if(l.style!=='technical')for(const [at,h,up,down] of q.jumps){const d=t-at+(l.style==='freestyle'?17:0);if(d>=-up&&d<=down)y+=(d<0?h*(1+d/up)**2:h*(1-ffBrEase(d/down)))*(1-ffBrEase((norm-.65)/.55));}
-   const seam=ffBrEase(t/30)*ffBrEase((q.end-z)/30);
-   if(l.style==='technical')y+=seam*(.44*Math.sin(t*.083)+.22*Math.sin(t*.197)+(q.name==='NEEDLEWOOD FOREST'?.5*Math.sin(t*.046)**4:0));
-   if(l.style==='speed'&&q.name==='THE SWITCHBACKS')y+=seam*Math.min(1.1,norm**3*.95);
-   if(q.name==='THE FINAL DESCENT'&&l.style==='freestyle'){const d=t-430;if(d>4&&d<59)y-=8*Math.sin(Math.PI*(d-4)/55)**2*(1-ffBrEase((norm-.66)/.55));}
-   sum+=y*w*w;weight+=w*w;coverage=Math.max(coverage,w);
-  }
-  let y=weight?ffBrMix(wild,sum/weight,coverage):wild;
-  for(const p of this.park.snow.pipes){const dz=z-p.z,dx=x-p.x;if(dz>0&&dz<p.length&&Math.abs(dx)<p.width*.5+5){const fade=ffBrEase(dz/14)*ffBrEase((p.length-dz)/14)*(1-ffBrEase((Math.abs(dx)-p.width*.5)/5));y+=ffSnowPipeProfile(p,dx).rise*fade;}}
-  const seam=ffBrEase(Math.min(Math.max(0,t),Math.max(0,q.end-z))/24),apron=ffBrMix(wild,base,1-ffBrEase((Math.abs(x)-10)/18));y=ffBrMix(apron,y,seam);
-  if(z<0)y+=Math.min(12,-z*.05);if(z>FF_BR_LENGTH)y-=Math.min(8,(z-FF_BR_LENGTH)*.015);
+  const p=this.center(z),side=(x-p.x)/Math.hypot(1,p.dx),dist=Math.abs(side),half=p.width*.5,q=this.zone(z),edge=dist-half;
+  // Signed banking lifts the outside of each corner. The inner riding ribbon
+  // remains smooth; steeper vegetated shoulders form a continuous enclosed cut.
+  let y=p.y-p.bank*side+.055*Math.min(1,dist/half)**4;
+  const fade=1-ffBrEase((dist-half*.79)/(half*.28));
+  for(const j of this.jumpsBySector.get(Math.floor(z/FF_BR_SECTOR))||[]){const rise=ffBrJumpRise(j,z);y+=rise*fade;if(j.profile==='hip')y+=.035*side*(rise/j.height)*fade;}
+  if(edge>0){const target=q.theme==='rock-chute'?6.8:q.theme==='village'||q.theme==='covered-village'?2.8:4.5,shoulder=target*(1-Math.exp(-Math.max(0,edge-.12)*.145));y+=shoulder+.025*Math.max(0,edge-6)**1.35;const wild=(.44*Math.sin(x*.12+z*.044)+.25*Math.sin(z*.085-x*.07))*ffBrEase(edge/6);y+=wild;}
   return y;
  }
- snowSurfaceAt(x,z,ref){const a=this.routeAt(x,z);if(Number.isFinite(ref)&&ref>this.height(x,z)+.65){const deck=(this.decksForRoute||[]).find(o=>z>=o.z-28&&z<=o.z+o.span+28&&Math.abs(x-this.center(z,o.type==='bridge'?'technical':'freestyle').x-(o.type==='roofline'?10.5:0))<=o.width*.5+.3);if(deck&&this.surface(x,z,ref)-this.height(x,z)>.6)return{type:deck.type==='bridge'?'wood':'concrete',depth:0};}if(a.norm>1.05)return {type:'powder',depth:.38};for(const q of this.park.snow.surfaceZones)if(((x-q.x)/q.rx)**2+((z-q.z)/q.rz)**2<1)return{type:'ice',depth:0};return {type:a.style==='technical'?'tracked':a.q.terrain==='ice'?'packed':a.q.terrain,depth:a.style==='technical'?.12:0};}
- ffSnowPipeAt(x,z){for(const p of this.park.snow.pipes){const along=z-p.z,lateral=x-p.x;if(along<14||along>p.length-14||Math.abs(lateral)>p.width*.5+2)continue;const q=ffSnowPipeProfile(p,lateral),n=Math.hypot(q.slope,1,p.grade);return{...p,along,lateral,wallSlope:q.slope,halfWidth:p.width*.5,centerX:p.x,centerZ:p.z,normal:[-q.slope/n,1/n,p.grade/n]};}return null;}
- courseMetrics(){return{openWorld:true,authored:true,sharedWinterEnvironment:true,area:360*7750,lines:17,zones:8,structures:this.objectsBySector.size,takeoffs:this.park.snow.jumpProgression.length,grindFeatures:this.ffSnowFeatures.length,pipes:this.park.snow.pipes.length};}
- waterAt(){return null;} watersIn(){return [];} deckAt(x,z,ref=Infinity){const surface=this.surface(x,z,ref);return surface>this.height(x,z)+.05?surface:null;}
+ snowSurfaceAt(x,z,ref){
+  const a=this.routeAt(x,z);if(this.brDeckAt){const deck=this.brDeckAt(x,z);if(deck&&(!Number.isFinite(ref)||ref>=deck.y-.7))return{type:'wood',depth:0};}
+  if(a.norm>1.04)return{type:'powder',depth:.32};return{type:a.q.terrain,depth:a.q.terrain==='tracked'?.075:0};
+ }
+ ffSnowPipeAt(){return null;}
+ courseMetrics(){if(this._courseMetrics)return this._courseMetrics;const objects=this.brSceneryObjects||[...this.objectsBySector.values()].flat();return this._courseMetrics={openWorld:false,authored:true,sharedWinterEnvironment:true,enclosed:true,revision:2,area:360*7750,lines:1,zones:8,routeLength:this.park.snow.length,minClearWidth:10.4,maxClearWidth:18,structures:objects.filter(o=>!['tree','rock','marker','shrub','grass'].includes(o.type)).length,sceneryObjects:objects.length,takeoffs:this.course.jumps.length,rollerGroups:this.course.rollers.length,grindFeatures:this.ffSnowFeatures.length,pipes:0};}
+ waterAt(){return null;}watersIn(){return[];}
+ deckAt(x,z,ref=Infinity){const s=this.surface(x,z,ref);return s>this.height(x,z)+.05?s:null;}
  spawn(id){const s=this.park.spawns.find(a=>a[0]===id)||this.park.spawns[0];return{id:s[0],name:s[1],x:s[2],z:s[3],y:this.height(s[2],s[3])+.035,yaw:s[4]};}
  checkpointAt(z){let p=this.park.spawns[0];for(const s of this.park.spawns){if(s[3]>z+2)break;p=s;}return this.spawn(p[0]);}
- checkpointFor(z){const gate=Math.max(0,Math.min(this.lastGate,7));const s=this.park.spawns[gate];return this.spawn(s[0]);}
- progress(x,z,previousZ){const i=FF_BR_ZONES.findIndex(q=>q.end>z);const here=i<0?7:i;if(here===this.lastGate+1&&this.onTrail(x,z)&&Number.isFinite(previousZ)&&previousZ<FF_BR_ZONES[here].z+6&&z>=FF_BR_ZONES[here].z&&z-previousZ<18)this.lastGate=here;return this.lastGate;}
+ checkpointFor(z){return this.spawn(this.park.spawns[Math.max(0,Math.min(this.lastGate,7))][0]);}
+ progress(x,z,previousZ){const i=FF_BR_ZONES.findIndex(q=>q.end>z),here=i<0?7:i;if(here===this.lastGate+1&&this.onTrail(x,z)&&Number.isFinite(previousZ)&&previousZ<FF_BR_ZONES[here].z+6&&z>=FF_BR_ZONES[here].z&&z-previousZ<18)this.lastGate=here;return this.lastGate;}
  claim(points,start,end){if(points<=0)return 0;const lo=Math.min(start,end),hi=Math.max(start,end);if(hi-lo<1.4)return 0;const first=Math.floor(lo/12),last=Math.floor(hi/12);let fresh=0;for(let i=first;i<=last;i++){if((this.scoreClaims.get(i)||0)===0)fresh++;this.scoreClaims.set(i,1);}return fresh?Math.round(points*fresh/(last-first+1)):0;}
  _addSector(map,z,item){const i=Math.floor(z/FF_BR_SECTOR);if(!map.has(i))map.set(i,[]);map.get(i).push(item);}
  _cells(map,x0,z0,x1,z1,value){for(let iz=Math.floor(z0/16);iz<=Math.floor(z1/16);iz++)for(let ix=Math.floor(x0/16);ix<=Math.floor(x1/16);ix++){const k=ix+','+iz;if(!map.has(k))map.set(k,[]);map.get(k).push(value);}}
  buildFeatures(){
   for(const f of this.park.snow.features){const [x0,z0]=f.start,[x1,z1]=f.end,len=z1-z0,n=Math.max(5,Math.ceil(len/1.3)),nodes=[];
-   const profile=u=>f.profile==='rainbow'?1.5*Math.sin(Math.PI*u):f.profile==='up'?1.45*u:f.profile==='down'||f.profile==='stair'?1.4*(1-u):f.profile==='double-kink'?1.25*Math.min(u/.28,1,(1-u)/.3):f.profile==='triple-kink'?1.2*Math.max(0,1-Math.abs(u-.48)*2)+.32*Math.sin(Math.PI*u*3):f.profile==='flat-down-flat'?1.3*(1-ffBrEase((u-.24)/.52)):0;
-   let s=0;for(let i=0;i<=n;i++){const u=i/n,z=z0+len*u,b=this.center(z,'freestyle'),lateral=f.profile==='s'?2.1*Math.sin(u*Math.PI*2):f.profile==='curve'?3.0*Math.sin(Math.PI*u):0,x=b.x+(f.shift||0)+lateral,y=this.height(x,z)+f.height+profile(u);if(i)s+=Math.hypot(x-nodes.at(-1).x,z-nodes.at(-1).z);nodes.push({x,y,z,s});}
+   const profile=u=>f.profile==='rainbow'?.7*Math.sin(Math.PI*u):f.profile==='up'?.65*u:f.profile==='down'||f.profile==='stair'?.65*(1-u):f.profile==='double-kink'?1.25*Math.min(u/.28,1,(1-u)/.3):f.profile==='triple-kink'?1.2*Math.max(0,1-Math.abs(u-.48)*2)+.32*Math.sin(Math.PI*u*3):f.profile==='flat-down-flat'?1.3*(1-ffBrEase((u-.24)/.52)):0;
+   let s=0;for(let i=0;i<=n;i++){const u=i/n,z=z0+len*u,b=this.center(z,'freestyle'),lateral=f.profile==='s'?.48*Math.sin(u*Math.PI*2):f.profile==='curve'?.7*Math.sin(Math.PI*u):0,x=b.x+((f.shift||0)+lateral)*Math.hypot(1,b.dx),y=this.height(x,z)+f.height+profile(u);if(i)s+=Math.hypot(x-nodes.at(-1).x,z-nodes.at(-1).z);nodes.push({x,y,z,s});}
    const start=nodes[0],end=nodes.at(-1),length=nodes.at(-1).s,dx=(end.x-start.x)/length,dz=(end.z-start.z)/length;
    const feature={...f,path:nodes,start,end,a:[start.x,start.y,start.z],b:[end.x,end.y,end.z],length,halfWidth:f.width*.5,dx,dz,yaw:Math.atan2(dx,dz),slope:(end.y-start.y)/length,contactOffset:0};
    feature.sample=distance=>{distance=ffBrClamp(distance,0,length);let j=Math.min(n-1,Math.floor(distance/length*n));while(j>0&&nodes[j].s>distance)j--;while(j<n-1&&nodes[j+1].s<distance)j++;const a=nodes[j],b=nodes[j+1],seg=b.s-a.s||1,u=(distance-a.s)/seg;return{x:ffBrMix(a.x,b.x,u),y:ffBrMix(a.y,b.y,u),z:ffBrMix(a.z,b.z,u),s:distance,dx:(b.x-a.x)/seg,dz:(b.z-a.z)/seg,slope:(b.y-a.y)/seg};};
@@ -33074,78 +33122,286 @@ class FFBlackoutTerrain{
  }
  surface(x,z,ref=Infinity){let y=this.height(x,z);const nearest=new Map;for(const segment of this.railsByCell.get(Math.floor(x/16)+','+Math.floor(z/16))||[]){const {a,b,r,id}=segment,dx=b.x-a.x,dz=b.z-a.z,u=ffBrClamp(((x-a.x)*dx+(z-a.z)*dz)/(dx*dx+dz*dz||1)),h=ffBrMix(a.y,b.y,u),d=Math.hypot(x-a.x-u*dx,z-a.z-u*dz);if(d<r&&d<(nearest.get(id)?.d??Infinity))nearest.set(id,{d,h});}for(const {h} of nearest.values())if(h<=ref+.45)y=Math.max(y,h);return y;}
  _object(o){this._addSector(this.objectsBySector,o.z,o);if(o.collision==='tree'||o.collision==='rock')this.colliders.push({id:o.id,x:o.x,y:o.y,z:o.z,r:o.r,h:o.h,kind:o.collision==='tree'?'pine':'rock'});return o;}
+
+  // Scenery shares a single riding ribbon. All offsets are measured from its normal.
+ _brFrame(z,side=0,offset=0){
+  const c=this.center(z),dx=Number.isFinite(c.dx)?c.dx:(this.center(z+.5).x-this.center(z-.5).x),n=Math.hypot(1,dx),yaw=Math.atan2(dx,1);
+  return {x:c.x+side*offset/n,z:z-side*offset*dx/n,y:c.y,width:c.width,yaw,dx,n};
+ }
+ _brShapeData(shape){
+  this._brShapes??={};if(this._brShapes[shape])return this._brShapes[shape];
+  if(shape==='gable')return this._brShapes[shape]={positions:[-.5,0,-.5,.5,0,-.5,.5,0,.5,-.5,0,.5,0,1,-.5,0,1,.5],indices:[0,5,4,0,3,5,4,2,1,4,5,2,0,4,1,3,2,5,0,2,3,0,1,2]};
+  if(shape==='rock'){
+   const a=(1+Math.sqrt(5))/2,n=Math.sqrt(1+a*a),v=[-1,a,0,1,a,0,-1,-a,0,1,-a,0,0,-1,a,0,1,a,0,-1,-a,0,1,-a,a,0,-1,a,0,1,-a,0,-1,-a,0,1];
+   return this._brShapes[shape]={positions:v.map(x=>x/n),indices:[0,11,5,0,5,1,0,1,7,0,7,10,0,10,11,1,5,9,5,11,4,11,10,2,10,7,6,7,1,8,3,9,4,3,4,2,3,2,6,3,6,8,3,8,9,4,9,5,2,4,11,6,2,10,8,6,7,9,8,1]};
+  }
+  return this._brShapes[shape]={positions:[-.5,-.5,-.5,.5,-.5,-.5,.5,-.5,.5,-.5,-.5,.5,-.5,.5,-.5,.5,.5,-.5,.5,.5,.5,-.5,.5,.5],indices:[0,1,2,0,2,3,4,6,5,4,7,6,0,5,1,0,4,5,1,6,2,1,5,6,2,7,3,2,6,7,3,4,0,3,7,4]};
+ }
+ _brPartData(p){
+  const data=this._brShapeData(p.shape||'box'),out=[],pitch=p.pitch||0,yaw=p.yaw||0,cp=Math.cos(pitch),sp=Math.sin(pitch),cy=Math.cos(yaw),sy=Math.sin(yaw);
+  for(let i=0;i<data.positions.length;i+=3){let x=data.positions[i]*(p.w??1),y=data.positions[i+1]*(p.h??1),z=data.positions[i+2]*(p.d??1);const yy=y*cp-z*sp,zz=y*sp+z*cp;out.push(p.x+x*cy+zz*sy,p.y+yy,p.z-x*sy+zz*cy);}
+  return {positions:out,indices:data.indices};
+ }
  buildObjects(){
-  let id=0;const add=o=>this._object({...o,id:'blackout-object-'+(++id)}),noise=(a,b)=>{let n=Math.imul(a+53,73856093)^Math.imul(b+117,19349663);n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295;};
-  for(const [i,q] of FF_BR_ZONES.entries()){
-   // Fixed staggered rows along all route shoulders. The hash only varies scenery, not the course layout.
-   const step=i===1?12:i===5?20:36;for(let z=q.z+40;z<q.end-25;z+=step){for(const side of [-1,1])for(const band of [0,1,2]){
-    if(noise(z|0,side*9+band)>q.density)continue;const c=this.center(z,band===0?'technical':band===1?'freestyle':'speed'),x=c.x+side*(c.width*.5+4+band*14+noise(z|0,band+9)*5),y=this.height(x,z),r=1.6+noise(z|0,band+19)*1.3,h=6+noise(z|0,band+29)*5;
-    if(this.routeAt(x,z).norm<1.22||Math.abs(x)>158)continue;add({type:'tree',x,y,z,h,r,collision:'tree'});
-   }}
-   // Authored natural obstacles; approach clearance is checked against every route.
-   if([0,1,2,5,7].includes(i))for(let n=0;n<9;n++){const z=q.z+90+n*(q.end-q.z-180)/9,c=this.center(z,'technical'),side=n%2?-1:1,x=c.x+side*(c.width*.5+4),r=1.5+(n%3)*.8;if(this.routeAt(x,z).norm>1.25)add({type:'rock',x,y:this.height(x,z),z,r,h:r*1.65,collision:'rock'});}
-   // Route markers are kept outside the playable ribbon; no solid object at a checkpoint.
-   for(let z=q.z+28;z<q.end-25;z+=90){const c=this.center(z),x=c.x-c.width*.5-2;add({type:'marker',x,y:this.height(x,z),z,r:.22,h:2.4,zone:i});}
-   if(i===4||i===6){
-    for(let n=0;n<17;n++){const z=q.z+73+n*44;for(const side of [-1,1]){const c=this.center(z,side<0?'technical':'freestyle'),x=c.x+side*(c.width*.5+7+(n%2)*3),w=7+(n%3)*2,d=12+(n%2)*4,h=5+(n%4)*1.1;if(this.routeAt(x,z).norm<1.7)continue;const y=this.height(x,z)-.25;add({type:i===4?'chalet':'resort',x,y,z,w,d,h,collision:'building',zone:i});}}
-    // Freestyle elevated roof routes. Their approach, top and exit are a single visible collision mesh.
-    for(const offset of [245,515]){const z=q.z+offset,span=72,c=this.center(z,'freestyle');add({type:'roofline',x:c.x,y:c.y,z,span,width:8,lift:4.2,zone:i});}
-    // Cross-path bridge: an elevated rideable span with open underpass.
-    const z=q.z+700,c=this.center(z,'technical');add({type:'bridge',x:c.x,y:c.y,z,span:53,width:6,lift:3.1,zone:i});
+  this.cameraObjects=[];this.decksForRoute=[];this.brEnclosure={trees:0,buildings:0,rocks:0,fenceSections:0,coveredPassages:0,bridges:0,woodKickers:0,rockDrops:0,shrubs:0,signs:0};
+  let id=0;const objects=[],occupied=new Map(),noise=(a,b)=>{let n=Math.imul((a|0)+71,73856093)^Math.imul((b|0)+131,19349663);n=Math.imul(n^(n>>>13),1274126177);return((n^(n>>>16))>>>0)/4294967295;};
+  const add=o=>{o.id='blackout-enclosed-'+(++id);this._object(o);objects.push(o);return o;};
+  const reserve=(o,r)=>{for(let iz=Math.floor((o.z-r)/24);iz<=Math.floor((o.z+r)/24);iz++){if(!occupied.has(iz))occupied.set(iz,[]);occupied.get(iz).push({...o,reserveRadius:r});}};
+  const clear=(x,z,r)=>!(occupied.get(Math.floor(z/24))||[]).some(o=>Math.hypot(x-o.x,z-o.z)<r+o.reserveRadius);
+  const box=(o,material,x,y,z,w,h,d,yaw=0,solid=true)=>{const p={shape:'box',material,x,y,z,w,h,d,yaw,solid,rideable:solid};(o.parts??=[]).push(p);return p;};
+  const local=(o,lx,ly,lz)=>({x:o.x+Math.cos(o.yaw||0)*lx+Math.sin(o.yaw||0)*lz,y:ly,z:o.z-Math.sin(o.yaw||0)*lx+Math.cos(o.yaw||0)*lz});
+  const lbox=(o,material,lx,ly,lz,w,h,d,solid=true)=>{const p=local(o,lx,ly,lz);return box(o,material,p.x,p.y,p.z,w,h,d,o.yaw||0,solid);};
+  const footing=(f,w,d)=>{let lo=Infinity,hi=-Infinity;const points=[];for(const xx of [-.5,0,.5])for(const zz of [-.5,0,.5]){const x=f.x+Math.cos(f.yaw)*xx*w+Math.sin(f.yaw)*zz*d,z=f.z-Math.sin(f.yaw)*xx*w+Math.cos(f.yaw)*zz*d,h=this.height(x,z);lo=Math.min(lo,h);hi=Math.max(hi,h);points.push({x,z,h});}return{lo,hi,points};};
+  // Houses flank the trail instead of forming detached settlements. Their
+  // stepped foundations extend to the lowest corner of the actual terrain.
+  for(let zone=0;zone<FF_BR_ZONES.length;zone++){
+   const q=FF_BR_ZONES[zone],village=zone===4||zone===6,interval=village?29:zone===3?92:168;
+   for(let anchor=q.z+54,n=0;anchor<q.end-35;anchor+=interval,n++)for(const side of [-1,1]){
+    if(!village&&(side<0?n%2===0:n%2!==0))continue;
+    const z=anchor+(side>0?interval*.39:0),c=this.center(z),w=(village?7:5.4)+noise(n+zone*17,side*9)*3.5,d=(village?10:8)+noise(n+zone*11,side*5)*5.5,h=4.7+noise(n+zone*31,side*2)*5.3;
+    let f=this._brFrame(z,side,c.width*.5+w*.5+(village?1.9:3.8));let foot=footing(f,w,d),attempt=0;
+    while(foot.points.some(p=>this.routeAt(p.x,p.z).dist<this.routeAt(p.x,p.z).width*.5+1.45)&&attempt++<4){f=this._brFrame(z,side,c.width*.5+w*.5+(village?1.9:3.8)+attempt*1.5);foot=footing(f,w,d);}
+    if(foot.hi-foot.lo>7.5||!clear(f.x,f.z,Math.hypot(w,d)*.43)||foot.points.some(p=>this.routeAt(p.x,p.z).dist<this.routeAt(p.x,p.z).width*.5+1.35))continue;
+    const o=add({type:zone===6?'resort':'chalet',x:f.x,z:f.z,y:foot.lo-.8,groundY:foot.hi+.16,yaw:f.yaw,w,d,h,side,zone,variant:n%4,parts:[]}),gy=o.groundY,base=gy-o.y;
+    box(o,'stone',o.x,o.y+base*.5,o.z,w+.25,base,d+.25,o.yaw);
+    lbox(o,zone===6?(n%3===0?'plaster':'brick'):(n%3===0?'plaster':'wood'),0,gy+h*.5,0,w,h,d);
+    lbox(o,'darkwood',0,gy+.45,0,w+.13,.18,d+.13,false);
+    if(zone!==6||n%3===0){
+     o.parts.push({shape:'gable',material:'roof',x:o.x,y:gy+h,z:o.z,w:w+1.1,h:2.2+w*.075,d:d+1.0,yaw:o.yaw,solid:true,rideable:true});
+     for(const sign of [-1,1])lbox(o,'darkwood',sign*(w*.5+.26),gy+h-.1,0,.21,.28,d+1.0,false);
+     lbox(o,'stone',w*.26,gy+h+1.5,-d*.23,.8,2.1,.9,true);
+     lbox(o,'cap',w*.26,gy+h+2.6,-d*.23,1.0,.18,1.1,false);
+    }else{
+     lbox(o,'roof',0,gy+h+.26,0,w+.55,.52,d+.6,true);
+     for(const sign of [-1,1])lbox(o,sign===side?'neon':'cyan',sign*(w*.5+.045),gy+h-.52,0,.085,.13,d*.88,false);
+     if(n%4===1)lbox(o,'roof',0,gy+h+.75,0,w*.65,.55,d*.5,true);
+    }
+    // Tall windows, frames, eaves and doors read at riding speed. Glass is
+    // opaque tinted geometry, avoiding a full map of transparent draw calls.
+    for(const wallSide of [-1,1])for(let zz=-d*.31;zz<=d*.32;zz+=3.2){
+     lbox(o,'darkwood',wallSide*(w*.5+.035),gy+h*.58,zz,.11,1.85,1.55,false);
+     lbox(o,(zone===6&&n%3===1)?'cyan':(n+Math.round(zz))%4===0?'glass':'warm',wallSide*(w*.5+.105),gy+h*.58,zz,.08,1.55,1.28,false);
+     if(h>7)lbox(o,'glass',wallSide*(w*.5+.105),gy+h*.83,zz,.08,.85,1.2,false);
+    }
+    lbox(o,'darkwood',-side*(w*.5+.06),gy+1.25,0,.12,2.5,1.4,false);
+    lbox(o,'glass',-side*(w*.5+.14),gy+1.45,0,.06,1.15,.86,false);
+    if(village){lbox(o,'cap',-side*(w*.5+.63),gy+2.75,0,1.35,.18,3.8,true);lbox(o,zone===6?'neon':'flag',-side*(w*.5+.15),gy+h-.6,0,.12,.6,Math.min(4.3,d*.6),false);}
+    reserve(o,Math.hypot(w,d)*.57);this.brEnclosure.buildings++;
    }
   }
-  const finish=this.center(FF_BR_LENGTH);add({type:'finish',x:finish.x,y:finish.y,z:FF_BR_LENGTH,width:24,h:6});
-  const start=this.center(6);add({type:'start',x:start.x,y:start.y,z:6,width:21,h:5});
+  // Carefully spaced covered sections; they never intersect a takeoff,
+  // landing, rail approach, or the initial camera/spawn envelope.
+  const wanted=[{zone:1,at:1180,length:26,kind:'canopy'},{zone:3,at:3150,length:56,kind:'bridge'},{zone:4,at:3990,length:18,kind:'canopy'},{zone:5,at:4925,length:26,kind:'shed'},{zone:6,at:6040,length:24,kind:'canopy'},{zone:7,at:6970,length:48,kind:'bridge'}];
+  for(const plan of wanted){
+   const q=FF_BR_ZONES[plan.zone];let chosen=null;
+   for(let radius=0;radius<=160&&!chosen;radius+=8)for(const offset of radius?[radius,-radius]:[0]){
+    const a=plan.at+offset,b=a+plan.length;if(a<q.z+45||b>q.end-38)continue;
+    if(this.isFeatureClear?!this.isFeatureClear(a,b,8):[a,b,(a+b)/2].some(z=>this.jumpAt?.(z,15)))continue;
+    const c=this.center((a+b)*.5);if(Math.abs(c.dx||0)>.65)continue;chosen={a,b,c};break;
+   }
+   if(!chosen)continue;const {a,b,c}=chosen,o=add({type:plan.kind,x:c.x,z:(a+b)*.5,y:c.y,a,b,span:b-a,width:c.width+1.3,zone:plan.zone,parts:[]});
+   if(plan.kind==='bridge'){
+    const p=[],ix=[],edge=[],lead=14,lift=1.25;
+    for(let j=0;j<=Math.ceil(b-a);j++){const z=Math.min(b,a+j),cc=this.center(z),n=Math.hypot(1,cc.dx||0),rise=lift*ffBrEase((z-a)/lead)*ffBrEase((b-z)/lead),half=(cc.width*.5+.55)*n,row=[];
+     for(const s of [-1,1]){const x=cc.x+s*half,y=this.height(x,z)+rise+.025;p.push(x,y,z);row.push({x,y,z});}
+     edge.push(row);if(j){const k=j*2;ix.push(k-2,k,k-1,k-1,k,k+1);}
+    }
+    o.deck={positions:p,indices:ix};o.width=c.width+1.1;o.lift=lift;o.lead=lead;o.deckStart=a;o.deckEnd=b;this.decksForRoute.push(o);
+    for(let j=0;j<edge.length;j+=5)for(const side of [0,1]){const v=edge[j][side],base=this.height(v.x,v.z)-.12,h=Math.max(.12,v.y-base);box(o,'darkwood',v.x,base+h*.5,v.z,.38,h,.38,0,true);}
+    for(let j=1;j<edge.length;j+=3)for(const side of [0,1]){const aa=edge[j-1][side],bb=edge[Math.min(edge.length-1,j+2)][side],dx=bb.x-aa.x,dy=bb.y-aa.y,dz=bb.z-aa.z,len=Math.hypot(dx,dy,dz);if(len<.01)continue;o.parts.push({shape:'box',material:'darkwood',x:(aa.x+bb.x)/2,y:(aa.y+bb.y)/2-.12,z:(aa.z+bb.z)/2,w:.22,h:len,d:.22,pitch:Math.acos(dy/len),yaw:Math.atan2(dx,dz),solid:true,rideable:false});}
+    this.brEnclosure.bridges++;
+   }else{
+    const roofClearance=6.6;
+    for(let z=a+2;z<=b-1;z+=5){const cc=this.center(z),n=Math.hypot(1,cc.dx||0),half=cc.width*.5+1.25,gy=this.height(cc.x,z),f=this._brFrame(z);const roofY=Math.max(...[-3,0,3].map(d=>this.height(this.center(z+d).x,z+d)))+roofClearance;
+     for(const side of [-1,1]){const p=this._brFrame(z,side,half),foot=this.height(p.x,p.z)-.18,h=Math.max(2,roofY-foot),material=plan.kind==='shed'?'stone':'darkwood';box(o,material,p.x,foot+h*.5,p.z,plan.kind==='shed'?1.0:.32,h,plan.kind==='shed'?4.8:.32,f.yaw,true);}
+     o.parts.push({shape:plan.kind==='shed'?'box':'gable',material:'roof',x:cc.x,y:roofY+(plan.kind==='shed'?.25:0),z,w:(half*2+1.1),h:plan.kind==='shed'?.5:1.8,d:5.35*n,yaw:f.yaw,pitch:-Math.atan((cc.grade||0)/n),solid:true,rideable:false});
+     box(o,plan.zone===6?'cyan':'warm',cc.x,roofY-.24,z,.16,.09,3.3,f.yaw,false);
+    }
+    this.brEnclosure.coveredPassages++;
+   }
+   reserve(o,plan.kind==='bridge'?0:8);
+  }
+  // Timber takes the exact analytic ramp profile, so its visible lip and
+  // the contact surface agree without changing jump physics.
+  for(const jump of this.course?.jumps||[]){
+   if(jump.profile==='wood-kicker'){
+    const a=jump.at-jump.up,b=jump.at,c=this.center((a+b)*.5),p=[],ix=[],edges=[],width=Math.min(jump.width||c.width*.88,c.width*.88),o=add({type:'wood-kicker',x:c.x,y:c.y,z:(a+b)*.5,deckStart:a,deckEnd:b,width,lift:0,lead:0,parts:[],ramp:true});
+    for(let j=0;j<=Math.ceil((b-a)*2);j++){const z=Math.min(b,a+j*.5),cc=this.center(z),n=Math.hypot(1,cc.dx||0),row=[];for(const side of [-1,1]){const x=cc.x+side*width*.5*n,y=this.height(x,z)+.018;p.push(x,y,z);row.push({x,y,z});}edges.push(row);if(j){const k=j*2;ix.push(k-2,k,k-1,k-1,k,k+1);}}
+    o.deck={positions:p,indices:ix};this.decksForRoute.push(o);
+    // A timber fascia sits below the edge, never above the ramp or in flight.
+    for(let j=1;j<edges.length;j+=4)for(const side of [0,1]){const aa=edges[j-1][side],bb=edges[Math.min(edges.length-1,j+3)][side],dx=bb.x-aa.x,dy=bb.y-aa.y,dz=bb.z-aa.z,len=Math.hypot(dx,dy,dz);o.parts.push({shape:'box',material:'darkwood',x:(aa.x+bb.x)*.5,y:(aa.y+bb.y)*.5-.09,z:(aa.z+bb.z)*.5,w:.13,h:len,d:.13,pitch:Math.acos(dy/len),yaw:Math.atan2(dx,dz),solid:false,rideable:false});}
+    this.brEnclosure.woodKickers++;
+   }
+   if(jump.profile==='rock-drop'){
+    for(const side of [-1,1]){const c=this.center(jump.at),r=1.5,p=this._brFrame(jump.at,side,c.width*.5+r+1.7);if(!clear(p.x,p.z,r))continue;const y=this.height(p.x,p.z),o=add({type:'rock',x:p.x,y,z:p.z,r,h:2.7,yaw:p.yaw,parts:[]});o.parts.push({shape:'rock',material:'rock',x:p.x,y:y+.6,z:p.z,w:r,h:1.5,d:2.1,yaw:p.yaw,solid:true,rideable:true});this.brEnclosure.rocks++;}
+    this.brEnclosure.rockDrops++;
+   }
+  }
+  // Short retaining walls define outside corners. Smooth banks remain the
+  // continuous boundary; these visible barriers never span the riding line.
+  for(let z=48,n=0;z<FF_BR_LENGTH-35;z+=33,n++){
+   const zone=FF_BR_ZONES.indexOf(this.zone(z)),c=this.center(z),village=zone===4||zone===6,steep=zone===2||zone===5;
+   if(!village&&!steep&&n%3!==0)continue;
+   const side=Math.abs(c.curvature||0)>.0008?Math.sign(c.curvature):(n%2?1:-1),span=village?14:19,start=z,ends=[];
+   for(const zz of [start,start+span]){const cc=this.center(zz),p=this._brFrame(zz,side,cc.width*.5+1.75);p.y=this.height(p.x,p.z);ends.push(p);}
+   if(!ends.every(p=>clear(p.x,p.z,.65)))continue;
+   const o=add({type:'fence',x:(ends[0].x+ends[1].x)*.5,z:(ends[0].z+ends[1].z)*.5,y:(ends[0].y+ends[1].y)*.5,parts:[]});
+   for(let j=0;j<=span;j+=3.5){const zz=start+j,cc=this.center(zz),p=this._brFrame(zz,side,cc.width*.5+1.75),gy=this.height(p.x,p.z);box(o,village?'steel':'darkwood',p.x,gy+.68,p.z,.13,1.36,.13,p.yaw,true);}
+   for(let j=0;j<span;j+=3.5){const aa=this._brFrame(start+j,side,this.center(start+j).width*.5+1.75),bb=this._brFrame(Math.min(start+span,start+j+3.5),side,this.center(Math.min(start+span,start+j+3.5)).width*.5+1.75);aa.y=this.height(aa.x,aa.z);bb.y=this.height(bb.x,bb.z);
+    for(const level of [.55,1.10]){const dx=bb.x-aa.x,dy=bb.y-aa.y,dz=bb.z-aa.z,len=Math.hypot(dx,dy,dz);o.parts.push({shape:'box',material:village?'steel':'wood',x:(aa.x+bb.x)*.5,y:(aa.y+bb.y)*.5+level,z:(aa.z+bb.z)*.5,w:.10,h:len,d:.10,pitch:Math.acos(dy/len),yaw:Math.atan2(dx,dz),solid:true,rideable:false});}
+   }
+   this.brEnclosure.fenceSections++;
+  }
+  // A dense near canopy and two staggered outer stands close sightlines.
+  // Hashes vary only asset dressing: every riding control point is authored.
+  for(let zone=0;zone<FF_BR_ZONES.length;zone++){
+   const q=FF_BR_ZONES[zone],village=zone===4||zone===6;
+   for(let anchor=q.z-18,n=0;anchor<q.end+12;anchor+=village?9.5:7.0,n++)for(const side of [-1,1])for(let band=0;band<3;band++){
+    if(village&&band===0&&n%3!==0)continue;if(band===2&&n%2)continue;
+    const z=anchor+(noise(n+zone*109,band+side*11)-.5)*4.1,c=this.center(z),r=2.0+noise(n+zone*53,band*7+side)*1.6,h=(band===0?10.3:12)+noise(n+zone*19,band*13+side)*7.0,offset=c.width*.5+(band===0?3.1:band===1?9.2:17.5)+noise(n+zone*41,band*5+side)*2.7,p=this._brFrame(z,side,offset);
+    if(p.z< -30||p.z>FF_BR_LENGTH+36||!clear(p.x,p.z,r*.7)||Math.abs(p.x)>this.maxX-10)continue;
+    const a=this.routeAt(p.x,p.z);if(a.dist<a.width*.5+r*.45+1.6)continue;
+    const trunk=.23+noise(n+zone*47,band*3+side)*.14,gy=this.height(p.x,p.z),o=add({type:'tree',x:p.x,y:gy-.14,z:p.z,h,r,trunk,yaw:noise(n,side+band*31)*Math.PI*2,species:(n+band)%3,band,zone,collision:'tree'});
+    // _object stores a cylindrical trunk collider; canopy is decorative.
+    const collider=this.colliders.at(-1);if(collider?.id===o.id){collider.r=trunk;collider.h=h*.78;}
+    if(band===0)this.cameraObjects.push({x:o.x,y:o.y+h*.30,z:o.z,r:r*.92,h:h*.65,kind:'canopy'});
+    this.brEnclosure.trees++;
+    if(band===0&&n%2===0){const rr=.55+noise(n,zone*23+side)*.75,sp=this._brFrame(z+3.8,side,c.width*.5+2.0);if(clear(sp.x,sp.z,rr)){
+     add({type:'shrub',x:sp.x,y:this.height(sp.x,sp.z)-.07,z:sp.z,r:rr,h:.55+rr*.6,yaw:noise(n,zone)*6.2,zone});this.brEnclosure.shrubs++;
+    }}
+   }
+   // Boulder faces and compact rock cuts tighten the technical sections.
+   for(let z=q.z+68,n=0;z<q.end-25;z+=(zone===2||zone===5?22:54),n++)for(const side of (n%3===0?[-1,1]:[n%2?-1:1])){
+    const c=this.center(z),r=(zone===2||zone===5?2.6:1.4)+noise(n+zone*7,side)*1.9,h=r*(1.35+noise(n+zone*19,side)*.55),p=this._brFrame(z,side,c.width*.5+r*.8+1.7);
+    if(!clear(p.x,p.z,r)||this.routeAt(p.x,p.z).dist<this.routeAt(p.x,p.z).width*.5+r*.8+.9)continue;
+    const o=add({type:'rock',x:p.x,y:this.height(p.x,p.z)-h*.12,z:p.z,r,h,yaw:noise(n,zone+side)*6.2,zone,parts:[]});
+    o.parts.push({shape:'rock',material:'rock',x:o.x,y:o.y+h*.36,z:o.z,w:r,h:h*.65,d:r*.85,yaw:o.yaw,solid:true,rideable:true});
+    this.brEnclosure.rocks++;
+   }
+  }
+  // Small signs are readable directional silhouettes; poles stay outside
+  // the clearance envelope and use no per-sign textures or lights.
+  for(let z=32,n=0;z<FF_BR_LENGTH-24;z+=64,n++){
+   const c=this.center(z),side=n%2?-1:1,p=this._brFrame(z,side,c.width*.5+1.05),o=add({type:'marker',x:p.x,y:this.height(p.x,p.z),z:p.z,yaw:p.yaw,zone:FF_BR_ZONES.indexOf(this.zone(z)),side,h:1.8,parts:[]});
+   box(o,'steel',o.x,o.y+.85,o.z,.07,1.7,.07,o.yaw,true);box(o,n%4===0?'cyan':'flag',o.x,o.y+1.55,o.z,.46,.24,.075,o.yaw,false);this.brEnclosure.signs++;
+  }
+  for(const [type,z] of [['start',8],['finish',FF_BR_LENGTH]]){
+   const c=this.center(z),o=add({type,x:c.x,y:c.y,z,width:c.width+2.1,h:6.4,parts:[]}),half=c.width*.5+1.05;
+   for(const side of [-1,1]){const p=this._brFrame(z,side,half),base=this.height(p.x,p.z);box(o,'steel',p.x,base+3.2,p.z,.28,6.4,.28,p.yaw,true);box(o,'flag',p.x,base+5.4,p.z,.65,1.3,.1,p.yaw,false);}
+   box(o,'flag',c.x,this.height(c.x,z)+6.35,z,half*2+.7,.5,.30,Math.atan(c.dx||0),true).rideable=false;
+  }
+  this.brSceneryObjects=objects;
  }
+ brDeckAt(x,z){const o=(this.decksForRoute||[]).find(o=>z>=o.deckStart&&z<=o.deckEnd&&this.routeAt(x,z).dist<(o.ramp?o.width*.5:this.center(z).width*.5+.5));if(!o)return null;const rise=o.ramp?.018:o.lift*ffBrEase((z-o.deckStart)/o.lead)*ffBrEase((o.deckEnd-z)/o.lead)+.025;return{...o,y:this.height(x,z)+rise};}
  registerSolids(){
-  const boxData=(x,y,z,w,h,d)=>{const a=x-w/2,b=x+w/2,c=y,e=y+h,f=z-d/2,g=z+d/2;return {positions:[a,c,f,b,c,f,b,c,g,a,c,g,a,e,f,b,e,f,b,e,g,a,e,g],indices:[0,2,1,0,3,2,4,5,6,4,6,7,0,1,5,0,5,4,1,2,6,1,6,5,2,3,7,2,7,6,3,0,4,3,4,7]};};
-  for(const f of this.ffSnowFeatures)if(f.profile==='stair')for(let j=0;j<f.path.length;j+=2){const a=f.path[j],x=a.x+2;this.addCollisionMesh(boxData(x,this.height(x,a.z),a.z,2.6,.32,2.4),{id:f.id+'-step-'+j,solid:true,rideable:true,twoSidedRideable:true});}
+  // The same transformed part data drives artwork and collision triangles.
+  // Window panes, snow caps and trims are decorative; structural masses,
+  // all posts, fencing and covered roofs remain physically solid.
   for(const items of this.objectsBySector.values())for(const o of items){
-   if(o.collision==='building'){
-    this.addCollisionMesh(boxData(o.x,o.y,o.z,o.w,o.h,o.d),{id:o.id,solid:true,rideable:true,twoSidedRideable:true});
-    if(o.type==='chalet'){const x=o.x,z=o.z,y=o.y+o.h,w=o.w/2,d=o.d/2,r=2.2;o.roof={positions:[x-w,y,z-d,x+w,y,z-d,x+w,y,z+d,x-w,y,z+d,x,y+r,z-d,x,y+r,z+d],indices:[0,4,5,0,5,3,4,1,2,4,2,5,0,1,4,3,5,2]};this.addCollisionMesh(o.roof,{id:o.id+'-roof',solid:true,rideable:true,twoSidedRideable:true});}
-    else this.addCollisionMesh(boxData(o.x,o.y+o.h,o.z,o.w+.6,.48,o.d+.6),{id:o.id+'-roof',solid:true,rideable:true,twoSidedRideable:true});
-   }
-   if(o.type==='roofline'||o.type==='bridge'){
-    const points=[],indices=[],lead=28,style=o.type==='roofline'?'freestyle':'technical',total=o.span+lead*2;
-    for(let j=0;j<=Math.ceil(total/2);j++){const d=Math.min(total,j*2),z=o.z-lead+d,p=this.center(z,style),w=ffBrEase(d/lead)*ffBrEase((total-d)/lead);for(const side of [-1,1]){const shift=o.type==='roofline'?10.5:0,x=p.x+shift+side*o.width/2;points.push(x,this.height(x,z)+o.lift*w,z);}if(j){const a=j*2;indices.push(a-2,a,a-1,a-1,a,a+1);}}
-    o.deck={positions:points,indices};(this.decksForRoute??=[]).push(o);this.addCollisionMesh(o.deck,{id:o.id,solid:false,rideable:true,twoSidedRideable:true});
-    for(let j=0;j<o.span;j+=8){const z=o.z+j,p=this.center(z,style),top=this.height(p.x,z)+o.lift;for(const s of [-1,1]){const x=p.x+(o.type==='roofline'?10.5:0)+s*(o.width*.5+.25),base=this.height(x,z),h=Math.max(.2,top-base-.18);this.colliders.push({x,z,y:base,r:.19,h,kind:'support'});}}
+   if(o.deck)this.addCollisionMesh(o.deck,{id:o.id+'-deck',solid:false,rideable:true,twoSidedRideable:true});
+   for(let i=0;i<(o.parts||[]).length;i++){
+    const p=o.parts[i];if(!p.solid)continue;
+    this.addCollisionMesh(this._brPartData(p),{id:o.id+'-part-'+i,solid:true,rideable:!!p.rideable,twoSidedRideable:!!p.rideable});
    }
   }
  }
+
 }
 
+
 class FFBlackoutWorld{
- constructor(T,P,terrain,callback){this.T=T;this.P=P;this.terrain=terrain;this.onColliders=callback;this.group=new T.Group();this.group.name='BLACKOUT RIDGE / STREAMED';P.scene.add(this.group);this.quality=P.preset??1;this.tiles=new Map;this.geos=new Set;this.mats=new Set;this.generated=0;this.visible=0;this.disposed=false;
-  this.baseBox=new T.BoxGeometry(1,1,1);this.cone=new T.ConeGeometry(1,1,7);this.cylinder=new T.CylinderGeometry(.5,.5,1,7);this.rock=new T.IcosahedronGeometry(1,1);[this.baseBox,this.cone,this.cylinder,this.rock].forEach(g=>this.geos.add(g));
-  this.materials={snow:ffSnowGroundMaterial(this),tree:ffSnowFoliageMaterial(this),cap:this.mat({color:0xe7f3ff,roughness:.92}),trunk:this.mat({color:0x4a3c35,roughness:.94}),rock:ffEnvMaterial(this,'rock',{color:'#788597',roughness:.91}),wood:ffEnvMaterial(this,'deckwood',{color:'#715b4c',roughness:.87}),steel:this.mat({color:0x77899a,metalness:.6,roughness:.4}),stone:ffEnvMaterial(this,'rock',{color:'#8a939d',roughness:.94}),roof:this.mat({color:0xdfeaf4,roughness:.83,side:T.DoubleSide}),glass:this.mat({color:0x243b55,roughness:.39,metalness:.28}),warm:this.mat({color:0xe6bb81,emissive:0xba632f,emissiveIntensity:.75}),neon:this.mat({color:0xc386fa,emissive:0x943aff,emissiveIntensity:1.15}),cyan:this.mat({color:0x75e5ff,emissive:0x33acec,emissiveIntensity:.9}),flag:this.mat({color:0xe34c83,roughness:.78})};
-  callback?.(terrain.colliders);const spawn=terrain.spawn(terrain.config.parkLine);this._refresh(spawn.z,true);}
+ constructor(T,P,terrain,callback){
+  this.T=T;this.P=P;this.terrain=terrain;this.onColliders=callback;this.group=new T.Group();this.group.name='BLACKOUT RIDGE / ENCLOSED TRAIL';P.scene.add(this.group);this.quality=P.preset??1;this.tiles=new Map;this.geos=new Set;this.mats=new Set;this.generated=0;this.visible=0;this.disposed=false;this._streamCenter=null;
+  this.baseBox=new T.BoxGeometry(1,1,1);this.cylinder=new T.CylinderGeometry(1,1,1,7);this.treeNear=this._treeGeometry(false);this.treeFar=this._treeGeometry(true);
+  this.gable=this._geometry(terrain._brShapeData('gable'));this.rock=this._geometry(terrain._brShapeData('rock'));[this.baseBox,this.cylinder,this.treeNear,this.treeFar,this.gable,this.rock].forEach(g=>this.geos.add(g));
+  this.materials={snow:ffSnowGroundMaterial(this),tree:ffSnowFoliageMaterial(this),cap:this.mat({color:0xe7f0f9,roughness:.93}),trunk:ffEnvMaterial(this,'bark',{color:0x51423b,roughness:.96}),rock:ffEnvMaterial(this,'rock',{color:'#697b8a',roughness:.95}),wood:ffEnvMaterial(this,'deckwood',{color:'#72594a',roughness:.9}),darkwood:ffEnvMaterial(this,'deckwood',{color:'#3f3a35',roughness:.94}),steel:this.mat({color:0x6d8293,metalness:.52,roughness:.49}),stone:ffEnvMaterial(this,'rock',{color:'#8c96a0',roughness:.96}),brick:ffEnvMaterial(this,'rock',{color:'#7e6e6b',roughness:.93}),plaster:this.mat({color:0xd9d3c3,roughness:.94}),roof:this.mat({color:0xdce9f3,roughness:.88,side:T.DoubleSide}),glass:this.mat({color:0x294353,roughness:.35,metalness:.32}),warm:this.mat({color:0xe1bb82,emissive:0x9d5627,emissiveIntensity:.32}),neon:this.mat({color:0xbd86dc,emissive:0x7433a8,emissiveIntensity:.80}),cyan:this.mat({color:0x8ad5e2,emissive:0x328fa3,emissiveIntensity:.58}),flag:this.mat({color:0xdc6287,roughness:.78})};
+  callback?.(terrain.colliders);const spawn=terrain.spawn(terrain.config.parkLine);this._refresh(spawn.z,true);
+ }
  mat(options){const m=new this.T.MeshStandardMaterial(options);this.P.patchMaterial?.(m,false,.5);this.mats.add(m);return m;}
- _mesh(data,material,group){const T=this.T,g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(data.positions,3));g.setIndex(data.indices);if(data.colors)g.setAttribute('color',new T.Float32BufferAttribute(data.colors,3));if(data.uv)g.setAttribute('ffSnowUV',new T.Float32BufferAttribute(data.uv,3));g.setAttribute('uv',new T.Float32BufferAttribute(data.positions.filter((_,i)=>i%3!==1).map(v=>v*.1),2));g.computeVertexNormals();g.computeBoundingSphere();ffEnvEnsureSurfaceAttributes(T,g,material);const m=new T.Mesh(g,material);m.receiveShadow=true;group.add(m);return m;}
- _ground(index,detail,group){const t=this.terrain,T=this.T,z0=index*FF_BR_SECTOR,z1=z0+FF_BR_SECTOR,step=detail?(this.quality===0?3:2):(this.quality===0?8:6),cols=Math.ceil(360/step),rows=Math.ceil(FF_BR_SECTOR/step),p=[],uv=[],color=[],ix=[];const powder=new T.Color(0xbccede),groom=new T.Color(0xf0f6ff),dark=new T.Color(0x7f95ae),c=new T.Color();
-  for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){const x=-180+i/cols*360,z=z0+j/rows*FF_BR_SECTOR,y=t.height(x,z),a=t.routeAt(x,z),blend=1-ffBrEase((a.norm-.7)/.6),zone=a.q.name==='NEON DISTRICT';c.copy(powder).lerp(groom,blend*.85);if(a.norm>1.35)c.lerp(dark,.18+.09*Math.sin(x*.07+z*.05));if(zone)c.multiplyScalar(.74).lerp(new T.Color(0x98a4d8),.22);c.multiplyScalar(.96+.035*Math.sin(x*.11+z*.13));p.push(x,y,z);color.push(c.r,c.g,c.b);uv.push(x-a.cx,z,t.snowSurfaceAt(x,z).type==='ice'?-1:blend);if(j&&i){const a=(j-1)*(cols+1)+i-1,b=a+cols+1;ix.push(a,b,a+1,a+1,b,b+1);}}
-  return this._mesh({positions:p,indices:ix,colors:color,uv},this.materials.snow,group);}
- _tile(index,detail){const T=this.T,t=this.terrain,group=new T.Group();group.name='BLACKOUT / SECTOR '+index;this.group.add(group);this._ground(index,detail,group);const batches=new Map(),dummy=new T.Object3D(),axis=new T.Vector3(0,1,0);const add=(geo,mat,x,y,z,sx,sy,sz,quat=null)=>{const key=geo.uuid+'|'+mat.uuid;if(!batches.has(key))batches.set(key,{geo,mat,items:[]});batches.get(key).items.push({x,y,z,sx,sy,sz,quat});};const box=(mat,x,y,z,w,h,d)=>add(this.baseBox,mat,x,y,z,w,h,d);const beam=(a,b,w,h,mat,round=false)=>{const v=new T.Vector3(b.x-a.x,b.y-a.y,b.z-a.z),l=v.length();if(l<.001)return;const rot=new T.Quaternion().setFromUnitVectors(axis,v.normalize());add(round?this.cylinder:this.baseBox,mat,(a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2,w,l,h,rot);};const m=this.materials;
-  for(const o of t.objectsBySector.get(index)||[]){const {x,y,z,h,r}=o;
-   if(o.type==='tree'){add(this.cylinder,m.trunk,x,y+h*.35,z,.38,h*.7,.38);const levels=detail&&this.quality>0?3:1;for(let k=0;k<levels;k++){const u=k/(levels||1),rr=r*(1-u*.5),hh=h*(detail?.45:.92),cy=y+h*(.35+u*.42);add(this.cone,m.tree,x,cy,z,rr,hh,rr);if(detail&&this.quality>0)add(this.cone,m.cap,x,cy+.17*hh,z,rr*.7,hh*.58,rr*.7);}}
-   else if(o.type==='rock')add(this.rock,m.rock,x,y+h*.40,z,r,h*.55,r*.84);
-   else if(o.type==='marker'){box(m.steel,x,y+.7,z,.12,1.4,.12);box(o.zone===6?m.cyan:m.flag,x,y+1.6,z,.52,.32,.1);}
-   else if(o.type==='chalet'||o.type==='resort'){const neo=o.type==='resort',w=o.w,d=o.d;box(neo?m.stone:m.wood,x,y+h/2,z,w,h,d);if(!neo){this._mesh(o.roof,m.roof,group);}else{box(m.roof,x,y+h+.24,z,w+.6,.48,d+.6);box(m.neon,x,y+h-.45,z-d*.5-.04,w,.12,.12);}
-    if(detail){for(let zz=-d*.34;zz<=d*.35;zz+=3.4){box(neo?m.cyan:m.warm,x-w*.501,y+h*.55,z+zz,.07,1.4,1.6);box(neo?m.warm:m.warm,x+w*.501,y+h*.55,z+zz,.07,1.4,1.6);}box(m.warm,x,y+h*.55,z-d*.501,w*.6,1.45,.06);}}
-   else if(o.deck){this._mesh(o.deck,o.type==='bridge'?m.wood:m.roof,group);const style=o.type==='bridge'?'technical':'freestyle';for(let d=0;d<o.span;d+=8){const z=o.z+d,p=t.center(z,style),top=t.height(p.x,z)+o.lift;for(const sign of [-1,1]){const x=p.x+(o.type==='roofline'?10.5:0)+sign*(o.width*.5+.25),base=t.height(x,z);box(m.wood,x,(top+base)*.5-.1,z,.32,Math.max(.2,top-base-.2),.32);}}}
-   else if(o.type==='start'||o.type==='finish'){for(const sign of [-1,1]){const xx=x+sign*o.width*.5,gy=t.height(xx,z);box(m.steel,xx,gy+h*.5,z,.6,h,.65);box(m.flag,xx,gy+h-.95,z,1.5,1.3,.14);}box(m.flag,x,y+h,z,o.width+.8,.55,.5);}
+ _geometry(data){const T=this.T,g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(data.positions,3));g.setIndex(data.indices);if(data.colors)g.setAttribute('color',new T.Float32BufferAttribute(data.colors,3));if(data.uv)g.setAttribute('ffSnowUV',new T.Float32BufferAttribute(data.uv,3));const uv=[];for(let i=0;i<data.positions.length;i+=3)uv.push(data.positions[i]*.12,data.positions[i+2]*.12);g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.computeVertexNormals();g.computeBoundingSphere();return g;}
+ _treeGeometry(far){
+  const p=[],ix=[],levels=far?[[.26,.74,1]]:[[.27,.48,1],[.45,.40,.80],[.66,.34,.56]],sides=far?6:8;
+  for(let tier=0;tier<levels.length;tier++){
+   const [base,h,r]=levels[tier],start=p.length/3,turn=tier*.49;
+   for(let i=0;i<sides;i++){const a=i/sides*Math.PI*2+turn,variation=1+.08*Math.sin(i*2.73+tier*1.7);p.push(Math.cos(a)*r*variation,base+(i%2)*.025,Math.sin(a)*r*variation);}
+   p.push(.018*Math.sin(tier*4),base+h,.018*Math.cos(tier*3));for(let i=0;i<sides;i++)ix.push(start+i,start+sides,start+(i+1)%sides);
   }
-  for(const f of t.featuresBySector.get(index)||[]){const mat=f.type==='log'?m.wood:f.type==='box'?m.stone:m.steel;for(let i=1;i<f.path.length;i++){const a=f.path[i-1],b=f.path[i],depth=f.type==='log'?.34:f.type==='box'?.32:.14;beam({...a,y:a.y-depth*.5},{...b,y:b.y-depth*.5},f.width,depth,mat,false);}for(let i=0;i<f.path.length;i+=4){const a=f.path[i],ground=t.height(a.x,a.z);beam({x:a.x,y:ground,z:a.z},{x:a.x,y:a.y-.08,z:a.z},.12,.12,m.steel,true);}if(f.profile==='stair'){for(let j=0;j<f.path.length;j+=2){const p=f.path[j],x=p.x+2.0,gy=t.height(x,p.z);box(m.stone,x,gy+.16,p.z,2.6,.32,2.4);}}}
-  for(const {geo,mat,items} of batches.values()){ffEnvEnsureSurfaceAttributes(T,geo,mat);const mesh=new T.InstancedMesh(geo,mat,items.length);for(let i=0;i<items.length;i++){const a=items[i];dummy.position.set(a.x,a.y,a.z);dummy.scale.set(a.sx,a.sy,a.sz);dummy.quaternion.copy(a.quat||new T.Quaternion());dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);}mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere?.();mesh.castShadow=detail&&this.quality>0;mesh.receiveShadow=true;group.add(mesh);}
-  this.generated++;return {index,detail,group};}
+  return this._geometry({positions:p,indices:ix});
+ }
+ _mesh(data,material,group){const g=this._geometry(data);ffEnvEnsureSurfaceAttributes(this.T,g,material);const mesh=new this.T.Mesh(g,material);mesh.receiveShadow=true;mesh.castShadow=false;group.add(mesh);return mesh;}
+ _ground(index,detail,group){
+  const t=this.terrain,T=this.T,z0=index*FF_BR_SECTOR,z1=z0+FF_BR_SECTOR;
+  // Vertex density follows the trail: extra narrow columns resolve the
+  // rounded jump shoulders, with 1m downhill sampling near the rider.
+  const step=detail?1:3,rows=Math.ceil(FF_BR_SECTOR/step),p=[],uv=[],color=[],ix=[],powder=new T.Color(0xc6d5e2),groom=new T.Color(0xeef5fb),shade=new T.Color(0x7b96ad),city=new T.Color(0xaab9d0),c=new T.Color();
+  const bands=[-55,-40,-29,-21,-15,-10,-7,-4.4,-2.6,-1.25,-.6,0,.6,1.25,2.6,4.4,7,10,15,21,29,40,55];
+  const left=bands.filter(v=>v<0),right=bands.filter(v=>v>0);
+  const laneFractions=[...new Set([...Array.from({length:21},(_,i)=>(i-10)/10),...[-1,1].flatMap(sign=>[.825,.85,.875,.925,.95,.975].map(v=>v*sign))])].sort((a,b)=>a-b);
+  const columns=left.length+laneFractions.length+right.length;
+  for(let j=0;j<=rows;j++){
+   const z=z0+j/rows*FF_BR_SECTOR,cc=t.center(z),n=Math.hypot(1,cc.dx||0),half=cc.width*.5,offsets=[...left.map(d=>-half+d),...laneFractions.map(f=>f*half),...right.map(d=>half+d)];
+   for(let i=0;i<offsets.length;i++){
+    const lateral=offsets[i],x=cc.x+lateral*n,y=t.height(x,z),a=t.routeAt(x,z),blend=1-ffBrEase((a.norm-.76)/.48),zone=a.q.name==='NEON DISTRICT';
+    c.copy(powder).lerp(groom,blend*.91);if(a.norm>1)c.lerp(shade,Math.min(.35,(a.norm-1)*.055)+.045*Math.sin(x*.11+z*.09));if(zone)c.lerp(city,.08);c.multiplyScalar(.975+.025*Math.sin(x*.15+z*.18));
+    p.push(x,y,z);color.push(c.r,c.g,c.b);uv.push(lateral,z,t.snowSurfaceAt(x,z).type==='ice'?-1:blend);
+    if(j&&i){const aa=(j-1)*columns+i-1,bb=aa+columns;ix.push(aa,bb,aa+1,aa+1,bb,bb+1);}
+   }
+  }
+  const mesh=this._mesh({positions:p,indices:ix,colors:color,uv},this.materials.snow,group);mesh.name='SNOW / CONTINUOUS ENCLOSED RIBBON';return mesh;
+ }
+ _tile(index,detail){
+  const T=this.T,t=this.terrain,group=new T.Group();group.name='BLACKOUT / CORRIDOR '+index;this.group.add(group);const ground=this._ground(index,detail,group),batches=new Map(),dummy=new T.Object3D(),m=this.materials;let instanceCount=0;
+  const add=(geo,mat,x,y,z,sx,sy,sz,yaw=0,pitch=0,tint=null)=>{const key=geo.uuid+'|'+mat.uuid;if(!batches.has(key))batches.set(key,{geo,mat,items:[]});batches.get(key).items.push({x,y,z,sx,sy,sz,yaw,pitch,tint});};
+  const part=p=>{if(!detail&&!p.solid&&['glass','warm','neon','cyan','darkwood'].includes(p.material))return;const geo=p.shape==='gable'?this.gable:p.shape==='rock'?this.rock:this.baseBox;add(geo,m[p.material]||m.wood,p.x,p.y,p.z,p.w,p.h,p.d,p.yaw||0,p.pitch||0);};
+  const beam=(a,b,w,d,mat,round=false)=>{const dx=b.x-a.x,dy=b.y-a.y,dz=b.z-a.z,len=Math.hypot(dx,dy,dz);if(len<.001)return;add(round?this.cylinder:this.baseBox,mat,(a.x+b.x)*.5,(a.y+b.y)*.5,(a.z+b.z)*.5,w,len,d,Math.atan2(dx,dz),Math.acos(dy/len));};
+  for(const o of t.objectsBySector.get(index)||[]){
+   const {x,y,z,h,r}=o;
+   if(o.type==='tree'){
+    if(!detail&&o.band===2&&(o.species===1))continue;
+    add(detail?this.treeNear:this.treeFar,m.tree,x,y,z,r,h,r*(o.species===1?.85:1),o.yaw||0,0);
+    if(detail||o.band===0)add(this.cylinder,m.trunk,x,y+h*.38,z,o.trunk,h*.76,o.trunk,o.yaw||0);
+   }else if(o.type==='shrub'){
+    if(detail&&this.quality>0){add(this.rock,m.tree,x,y+h*.38,z,r,h*.55,r*.68,o.yaw);add(this.rock,m.cap,x+.03,y+h*.68,z,r*.84,h*.26,r*.62,o.yaw);}
+   }
+   for(const p of o.parts||[])part(p);
+   if(o.deck){const mesh=this._mesh(o.deck,m.wood,group);mesh.name=o.ramp?'RIDEABLE TIMBER KICKER':'RIDEABLE TIMBER BRIDGE';mesh.receiveShadow=true;}
+  }
+  for(const f of t.featuresBySector.get(index)||[]){
+   const material=f.type==='log'?m.wood:f.type==='box'?m.stone:m.steel;
+   for(let i=1;i<f.path.length;i++){const a=f.path[i-1],b=f.path[i],depth=f.type==='log'?.32:f.type==='box'?.30:.13;beam({...a,y:a.y-depth*.5},{...b,y:b.y-depth*.5},f.width,depth,material);}
+   for(let i=0;i<f.path.length;i+=detail?4:7){const a=f.path[i],gy=t.height(a.x,a.z);beam({x:a.x,y:gy,z:a.z},{x:a.x,y:a.y-.07,z:a.z},.06,.06,m.steel,true);}
+  }
+  for(const {geo,mat,items} of batches.values()){
+   ffEnvEnsureSurfaceAttributes(T,geo,mat);const mesh=new T.InstancedMesh(geo,mat,items.length);mesh.name='BATCH / '+(mat.name||'ENVIRONMENT');
+   for(let i=0;i<items.length;i++){const a=items[i];dummy.position.set(a.x,a.y,a.z);dummy.scale.set(a.sx,a.sy,a.sz);dummy.rotation.set(a.pitch,a.yaw,0,'YXZ');dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);if(a.tint!==null)mesh.setColorAt(i,new T.Color(a.tint));}
+   mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere?.();mesh.castShadow=detail&&this.quality>0;mesh.receiveShadow=true;group.add(mesh);instanceCount+=items.length;
+  }
+  this.generated++;return{index,detail,group,ground,instances:instanceCount,batches:batches.size};
+ }
  _remove(index){const tile=this.tiles.get(index);if(!tile)return;tile.group.removeFromParent();tile.group.traverse(o=>{if(o.isInstancedMesh)o.dispose?.();else if(o.isMesh&&!this.geos.has(o.geometry))o.geometry.dispose();});tile.group.clear();this.tiles.delete(index);}
- _refresh(z,force=false){const i=Math.floor(z/FF_BR_SECTOR),near=this.quality===0?1:2,far=this.quality===0?2:3,lo=Math.max(-1,i-near),hi=Math.min(Math.ceil(7680/FF_BR_SECTOR),i+far+1);for(const k of [...this.tiles.keys()])if(k<lo||k>hi)this._remove(k);const desired=[];for(let k=lo;k<=hi;k++)desired.push(k);desired.sort((a,b)=>Math.abs(a-i)-Math.abs(b-i));for(const k of desired){const detail=Math.abs(k-i)<=near;if(this.tiles.has(k)&&this.tiles.get(k).detail===detail)continue;if(!force&&Math.abs(k-i)>1&&this._builtThisFrame)continue;this._remove(k);this.tiles.set(k,this._tile(k,detail));this._builtThisFrame=true;}this.visible=this.tiles.size;}
- setQuality(q){this.quality=Math.max(0,Math.min(3,q||0));}setOrigin(){}pin(){}unpin(){}ensure(z){if(!this.initialEnsured){this.initialEnsured=true;z=this.terrain.spawn(this.terrain.config.parkLine).z;}this._builtThisFrame=false;this._refresh(z,true);return Promise.resolve(true);}readyAt(z){return this.tiles.has(Math.floor(z/FF_BR_SECTOR));}
+ _refresh(z,force=false){
+  if(this.disposed)return;const i=Math.floor(z/FF_BR_SECTOR),behind=this.quality===0?1:2,ahead=this.quality===0?3:4,lo=Math.max(-1,i-behind),hi=Math.min(Math.ceil((FF_BR_LENGTH+64)/FF_BR_SECTOR),i+ahead);
+  for(const k of [...this.tiles.keys()])if(k<lo||k>hi)this._remove(k);
+  const desired=[];for(let k=lo;k<=hi;k++)desired.push(k);desired.sort((a,b)=>Math.abs(a-i)-Math.abs(b-i));
+  for(const k of desired){
+   const detail=k>=i-1&&k<=i+1;
+   if(this.tiles.has(k)&&this.tiles.get(k).detail===detail)continue;
+   // At most one nonessential sector is built in a frame. The adjacent
+   // collision/landing corridor is ready before a rider reaches its edge.
+   if(!force&&this._builtThisFrame&&Math.abs(k-i)>0)continue;
+   this._remove(k);this.tiles.set(k,this._tile(k,detail));this._builtThisFrame=true;
+  }
+  this._streamCenter=i;this.visible=this.tiles.size;
+ }
+ setQuality(q){const value=Math.max(0,Math.min(3,q||0));if(value===this.quality)return;this.quality=value;for(const tile of this.tiles.values())tile.detail=null;}
+ setOrigin(){}pin(){}unpin(){}
+ ensure(z){if(!this.initialEnsured){this.initialEnsured=true;z=this.terrain.spawn(this.terrain.config.parkLine).z;}this._builtThisFrame=false;this._refresh(z,true);return Promise.resolve(true);}
+ readyAt(z){return this.tiles.has(Math.floor(z/FF_BR_SECTOR));}
  update(pos){this._builtThisFrame=false;this._refresh(pos.z);}
- stats(){return {resident:this.tiles.size,visible:this.visible,generated:this.generated,authored:true,colliders:this.terrain.colliders.length,streamed:true};}
+ stats(){let instances=0,drawBatches=0,groundVertices=0;for(const tile of this.tiles.values()){instances+=tile.instances;drawBatches+=tile.batches+1;groundVertices+=tile.ground.geometry.attributes.position.count;}return{resident:this.tiles.size,visible:this.visible,generated:this.generated,authored:true,colliders:this.terrain.colliders.length,streamed:true,enclosed:true,instances,drawBatches,groundVertices,scenery:this.terrain.brEnclosure};}
  dispose(){if(this.disposed)return;this.disposed=true;for(const i of [...this.tiles.keys()])this._remove(i);this.group.removeFromParent();for(const g of this.geos)g.dispose();for(const m of this.mats)if(!m.userData?.ffSharedEnvironment)m.dispose();this.group.clear();}
 }
+
 
 const FF_SNOW_PARKS=(()=>{
  const r=(id,name,points,width,jumps=[],desc='',tier=.4,bank=.10)=>ffParkRoute(id,name,points,width,jumps,desc,tier,bank);
@@ -35409,6 +35665,89 @@ function ffSnowStyleGuide(sport) {
   return `<h3>TRICKBOOK / ${list.length} TRICKS</h3><p class="ff-snow-style-intro">Pop first, form the pose and hold it for 0.25 seconds. Grabs score when the correct hand reaches the equipment. Release before landing. Mix grabs with completed spins, flips, corks, bios and flatspins.</p>${banks.map((label,bank)=>`<h4 class="ff-snow-trick-bank">0${bank+1} / ${label}</h4><div class="ff-snow-style-grid">${list.filter(def=>def.bank===bank).map(def=>`<div data-snow-trick-id="${def.id}"><kbd>${ffSnowTrickKey(def)}</kbd><span><strong>${def.name}</strong><small>${def.description}</small></span></div>`).join('')}</div>`).join('')}<p class="ff-snow-style-intro">Controller: point the right stick for set 1; hold LB for set 2, RB for set 3, or LB + RB for ski freestyle. Release the right stick for LB/RB aerial rolls. Touch: tap GRABS to change sets, then hold a named move. Shop and Locker include a preview selector for every move.</p><h4 class="ff-snow-trick-bank">ROTATION & RAILS</h4><p class="ff-snow-style-intro">A/D spins, W frontflips, S backflips, and Q/E rolls. Combine spin with backward pitch for a cork or forward pitch for a bio; a flatter shoulder-led rotation reads as a flatspin. Enter a rail with your equipment centred, use A/D to balance, and pop to exit. Both sports can link nose/tail presses into 180/360 butters and switch reverts. Q/E rotates 90° on a rail; add X for 180°, Shift for 270°, or X + Shift for 360°. SPACE pops off; SPACE + left/right arrow hops to an adjacent rail. Controller rails: X 90°, Y 180°, LB + X 270°, RB + Y 360°; right stick chooses the side. A + right stick sideways transfers; right stick up/down presses the nose/tail. Ground presses need movement to score. Packed snow grips strongly, powder softens landings, and ice keeps a controlled slide.</p>`;
 }
 
+/* Blackout Ridge: keep the chase camera inside the enclosed riding corridor.
+   This affects framing only; athlete movement and the shared snow controls stay intact. */
+function ffBrClipCamera(terrain, anchor, desired, radius = .26) {
+  if (!terrain?.isBlackout) return desired.slice();
+  let index = terrain.ffBrCameraIndex;
+  const sourceCount = (terrain.colliders?.length || 0) + (terrain.cameraObjects?.length || 0);
+  if (!index || index.count !== sourceCount) {
+    index = {count: sourceCount, cells: new Map(), size: 20};
+    const objects = [...(terrain.colliders || []), ...(terrain.cameraObjects || [])];
+    for (const object of objects) {
+      if (![object.x, object.y, object.z, object.r, object.h].every(Number.isFinite)) continue;
+      if (object.r <= 0 || object.h <= 0) continue;
+      const r = object.r + .5;
+      for (let z = Math.floor((object.z-r)/index.size); z <= Math.floor((object.z+r)/index.size); z++) {
+        for (let x = Math.floor((object.x-r)/index.size); x <= Math.floor((object.x+r)/index.size); x++) {
+          const key = x+','+z;
+          if (!index.cells.has(key)) index.cells.set(key, []);
+          index.cells.get(key).push(object);
+        }
+      }
+    }
+    terrain.ffBrCameraIndex = index;
+  }
+  const delta = desired.map((value, i) => value-anchor[i]);
+  const length = Math.hypot(...delta);
+  if (length < .001) return desired.slice();
+  let limit = 1;
+  const hit = terrain.parkCollision?.sweepSphere(anchor, desired, radius, {ignoreUpwardFloors: true});
+  if (hit && Number.isFinite(hit.t)) limit = Math.min(limit, Math.max(0, hit.t));
+  const seen = new Set();
+  const minX = Math.floor((Math.min(anchor[0], desired[0])-radius)/index.size);
+  const maxX = Math.floor((Math.max(anchor[0], desired[0])+radius)/index.size);
+  const minZ = Math.floor((Math.min(anchor[2], desired[2])-radius)/index.size);
+  const maxZ = Math.floor((Math.max(anchor[2], desired[2])+radius)/index.size);
+  const aa = delta[0]*delta[0]+delta[2]*delta[2];
+  for (let z = minZ; z <= maxZ; z++) for (let x = minX; x <= maxX; x++) {
+    for (const object of index.cells.get(x+','+z) || []) {
+      if (seen.has(object)) continue;
+      seen.add(object);
+      const ox=anchor[0]-object.x, oz=anchor[2]-object.z, rr=object.r+radius;
+      const bb=2*(ox*delta[0]+oz*delta[2]), cc=ox*ox+oz*oz-rr*rr;
+      let entry=0, exit=1;
+      if (aa < 1e-8) { if (cc > 0) continue; }
+      else {
+        const discriminant=bb*bb-4*aa*cc;
+        if (discriminant < 0) continue;
+        const root=Math.sqrt(discriminant);
+        entry=Math.max(0,(-bb-root)/(2*aa));
+        exit=Math.min(1,(-bb+root)/(2*aa));
+      }
+      const low=object.y-radius, high=object.y+object.h+radius;
+      if (Math.abs(delta[1]) < 1e-8) {
+        if (anchor[1] < low || anchor[1] > high) continue;
+      } else {
+        const ya=(low-anchor[1])/delta[1], yb=(high-anchor[1])/delta[1];
+        entry=Math.max(entry,Math.min(ya,yb));
+        exit=Math.min(exit,Math.max(ya,yb));
+      }
+      if (entry <= exit && exit >= 0 && entry <= 1) limit=Math.min(limit,Math.max(0,entry));
+    }
+  }
+  // A heightfield is not part of the structural triangle index. Clip the camera
+  // arm at the bank instead of lifting the view above the enclosing forest.
+  const clearance = t => {
+    const x=anchor[0]+delta[0]*t, y=anchor[1]+delta[1]*t, z=anchor[2]+delta[2]*t;
+    return y-terrain.height(x,z)-radius;
+  };
+  const steps=Math.max(8,Math.ceil(length/.45));
+  let previous=0;
+  for (let i=1;i<=steps;i++) {
+    const t=Math.min(limit,i/steps);
+    if (clearance(t) < 0) {
+      let lo=previous, hi=t;
+      for (let j=0;j<7;j++) { const mid=(lo+hi)*.5; if(clearance(mid)>=0)lo=mid;else hi=mid; }
+      limit=Math.min(limit,lo);break;
+    }
+    previous=t;if(t>=limit)break;
+  }
+  const safe=Math.max(0,limit-(limit<1?.08/length:0));
+  return anchor.map((value,i)=>value+delta[i]*safe);
+}
+
+
 function ffSnowChaseCamera(P,A,B) {
   const rt=P.ffSnowRuntime, terrain=rt.game.modes.terrain;
   const pose=A.snowPose||rt.pose||{}, now=performance.now()*.001;
@@ -35443,13 +35782,13 @@ function ffSnowChaseCamera(P,A,B) {
     !(pose.gas||pose.push||pose.brake||Math.abs(pose.steer||0)>.1);
   cam.finishAge=finish?cam.finishAge+step:0;
   const orbit=cam.finishAge>1.6;
-  const distance=[4.75,6.4,10.1][mode]+Math.min(1.2,speed*.032)+cam.air*.62+crashBlend*1.8;
+  const distance=(terrain.isBlackout?[4.75,6.1,7.4]:[4.75,6.4,10.1])[mode]+Math.min(1.2,speed*.032)+cam.air*.62+crashBlend*1.8;
   const angle=orbit?cam.heading+(cam.finishAge-1.6)*.13:cam.heading;
   const sx=Math.sin(angle),cz=Math.cos(angle);
   const side=board&&!crash&&!orbit?(rt.stance==='goofy'?-.28:.28):0;
   const lead=orbit?0:(1.65+Math.min(1.4,speed*.05))*(1-crashBlend)+.25*crashBlend;
   const target=[x+Math.sin(cam.heading)*lead,y,z+Math.cos(cam.heading)*lead];
-  const eye=[A.x-sx*distance+cz*side,A.y+[2.65,2.6,7.7][mode]+cam.air*.5+crashBlend,A.z-cz*distance-sx*side];
+  const eye=[A.x-sx*distance+cz*side,A.y+(terrain.isBlackout?[2.65,2.6,4.8]:[2.65,2.6,7.7])[mode]+cam.air*.5+crashBlend,A.z-cz*distance-sx*side];
   if(orbit){eye[0]=x-sx*distance;eye[2]=z-cz*distance;eye[1]=y+2.4;}
   // Small vertical follow-through communicates impact without obscuring the run.
   const impact=(pose.landingBend||0)*.075;
@@ -35458,19 +35797,21 @@ function ffSnowChaseCamera(P,A,B) {
     const h=terrain.winterInfinite?terrain.surface(gx,gz,Infinity):terrain.height(gx,gz);
     return Number.isFinite(h)?h:-10000;
   };
-  // Raise the camera over snow ridges; do not change the athlete or collision path.
-  for(let i=1;i<=7;i++){
+  // Enclosed trails shorten the camera arm at banks; other mountains retain their existing framing.
+  if(!terrain.isBlackout)for(let i=1;i<=7;i++){
     const t=i/7,gx=target[0]+(eye[0]-target[0])*t,gz=target[2]+(eye[2]-target[2])*t;
     eye[1]+=Math.max(0,ground(gx,gz)+.65-(target[1]+(eye[1]-target[1])*t))/t;
   }
+  if(terrain.isBlackout){const safe=ffBrClipCamera(terrain,[x,y,z],eye,.26);for(let i=0;i<3;i++)eye[i]=safe[i];}
   const sweep=terrain.winterInfinite?terrain.sweepSphere:terrain.parkCollision?.sweepSphere;
-  if(sweep){
+  if(sweep&&!terrain.isBlackout){
     const hit=sweep.call(terrain.parkCollision||terrain,target,eye,.19,{ignoreUpwardFloors:true});
     if(hit&&hit.t>.08&&hit.t<1){const t=Math.max(.12,hit.t-.045);for(let i=0;i<3;i++)eye[i]=target[i]+(eye[i]-target[i])*t;}
   }
   const blend=newShot?1:factor(crash?5.5:10);
   for(let i=0;i<3;i++){cam.eye[i]+=(eye[i]-cam.eye[i])*blend;cam.target[i]+=(target[i]-cam.target[i])*(newShot?1:factor(13));}
-  cam.eye[1]=Math.max(cam.eye[1],ground(cam.eye[0],cam.eye[2])+1.1);
+  if(terrain.isBlackout){const anchor=[x,y,z];cam.eye=ffBrClipCamera(terrain,anchor,cam.eye,.26);cam.target=ffBrClipCamera(terrain,anchor,cam.target,.12);}
+  else cam.eye[1]=Math.max(cam.eye[1],ground(cam.eye[0],cam.eye[2])+1.1);
   if(terrain.winterInfinite&&terrain.clipCameraLocal){const anchor=[x,y,z];cam.eye=terrain.clipCameraLocal(anchor,cam.eye,.24);cam.target=terrain.clipCameraLocal(anchor,cam.target,.12);}
   const fov=[64,69,56][mode]+Math.min(10,speed*.34)+cam.air*2+crashBlend*2;
   cam.fov+=(fov-cam.fov)*(newShot?1:factor(5.5));
@@ -37063,7 +37404,7 @@ function ffInstallMultiplayer(game, hooks = {}) {
   const version = 'freeform-1.0.0';
   const maps = game.modes.parks.map(park => ({
     id: park.id, name: park.name, group: park.sport === 'winter' ? 'winter' : 'bike',
-    seed: 'authored-' + park.id, revision: version
+    seed: 'authored-' + park.id, revision: park.blackout ? 'freeform-blackout-1.3.0' : version
   })).sort((a, b) => a.id.localeCompare(b.id));
   const prefKey = 'freeform.multiplayer.preferences.v1';
   let prefs = {};
@@ -37385,8 +37726,8 @@ function ffInstallMultiplayer(game, hooks = {}) {
   game.multiplayer=api;game.renderer.ffMultiplayer=api;
   const oldDestroy=game.destroy.bind(game);game.destroy=()=>{api.dispose();oldDestroy();};
   for(const versionLabel of document.querySelectorAll('.version')){
-    versionLabel.textContent='V1 / 1.2.0';
-    versionLabel.title='Freeform v1.2.0 / BLACKOUT RIDGE';
+    versionLabel.textContent='V1 / 1.3.0';
+    versionLabel.title='Freeform v1.3.0 / BLACKOUT RIDGE — ENCLOSED TRAIL';
   }
   if(!network)notice('Online module unavailable. Refresh the page to retry.');
   // Capture before auth callbacks can clean a URL, then present the invite only
@@ -37975,7 +38316,7 @@ function ffInstallContestUI(game,hooks={}) {
   const parks=game.modes.parks.filter(p=>p.sport==='winter');
   const courses=parks.map((p,index)=>{
     const main=p.routes.find(r=>r.id===p.snow.mainRoute)||p.routes[0],start=main.points[0],jumps=p.snow.jumpProgression?.length?p.snow.jumpProgression:main.jumps||[],rails=(p.snow.features||[]).filter(f=>/rail|box/i.test(f.type||f.kind||''));
-    return {id:p.id,mapId:p.id,name:p.name,group:'winter',revision:'freeform-1.0.0',courseVersion:Network.COURSE_VERSION,scoringVersion:Network.SCORING_VERSION,validation:Network.buildCourseValidation(p,p.blackout?points=>ffParkSamples(points,12):typeof ffParkSamples==='function'?ffParkSamples:undefined),seed:'authored-'+p.id,start:{x:start[0],y:start[2],z:start[1],yaw:0},finish:{...p.snow.finish,y:main.points.at(-1)[2]},spawnId:p.snow.mainSpawn,
+    return {id:p.id,mapId:p.id,name:p.name,group:'winter',revision:p.blackout?'freeform-blackout-1.3.0':'freeform-1.0.0',courseVersion:Network.COURSE_VERSION,scoringVersion:Network.SCORING_VERSION,validation:Network.buildCourseValidation(p,p.blackout?points=>ffParkSamples(points,12):typeof ffParkSamples==='function'?ffParkSamples:undefined),seed:'authored-'+p.id,start:{x:start[0],y:start[2],z:start[1],yaw:0},finish:{...p.snow.finish,y:main.points.at(-1)[2]},spawnId:p.snow.mainSpawn,
       length:p.snow.length,difficulty:ffWinterDifficulty(p).label,technicality:(p.snow.technicality||1)+' / 5',drop:p.snow.drop,jumpSize:jumps.length?Math.max(...jumps.map(j=>Number(j.height||j.h||j[1])||0)):0,jumpDifficulty:(p.snow.jumpDifficulty||1)+' / 5',railCount:rails.length,railDensity:rails.length/(p.snow.length/1000),estimatedSeconds:Math.round(p.snow.length/(p.blackout?13:index===0?15:index===6?24:20)),description:main.desc||p.desc||''};
   });
   const controller=new Network.ContestController({transport,courses});
@@ -38921,8 +39262,8 @@ function ff108InstallPresentation(game) {
   for(const [canvas,slider]of [['riderPreview','previewAngle'],['ffShopPreview','ffShopAngle']])cleanup.push(ff108BindPreviewDrag(game,$(canvas),$(slider)));
   const settings=$('settings')?.querySelector('.panel');
   if(settings){const label=document.createElement('label');label.textContent='Background riders';const select=document.createElement('select');select.id='ff108AmbientRiders';select.setAttribute('aria-label','Background riders');for(const [value,name]of [['auto','Auto · adapt to performance'],['low','Few riders'],['off','Off']]){const option=document.createElement('option');option.value=value;option.textContent=name;select.append(option);}let saved='auto';try{saved=game.profiles.storage()?.getItem('freeform.ambientRiders.v1')||'auto';}catch{}select.value=['auto','low','off'].includes(saved)?saved:'auto';label.append(select);settings.insertBefore(label,$('settingsClose'));const apply=()=>{game.animation?.setAmbient?.(select.value);try{game.profiles.storage()?.setItem('freeform.ambientRiders.v1',select.value);}catch{}};select.addEventListener('change',apply);apply();cleanup.push(()=>label.remove());}
-  for(const element of document.querySelectorAll('.version')){element.textContent='v1.2.0';element.title='v1.2.0 / BLACKOUT RIDGE';}
-  const api={get diagnostics(){return {version:'1.1.3',profileTabs:4,context:game.renderer.ff108Context||null,hudRegions:['route and status','session and radio','trick chain','speed and progress'],ambient:game.animation?.ambient?.()||null};},dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(scheduled);clearTimeout(game.renderer.ff108Context?.timer);globalThis.FF108Boot?.clear();for(const off of cleanup)off();}};
+  for(const element of document.querySelectorAll('.version')){element.textContent='v1.3.0';element.title='v1.3.0 / BLACKOUT RIDGE — ENCLOSED TRAIL';}
+  const api={get diagnostics(){return {version:'1.3.0',profileTabs:4,context:game.renderer.ff108Context||null,hudRegions:['route and status','session and radio','trick chain','speed and progress'],ambient:game.animation?.ambient?.()||null};},dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(scheduled);clearTimeout(game.renderer.ff108Context?.timer);globalThis.FF108Boot?.clear();for(const off of cleanup)off();}};
   game.presentation=api;const destroy=game.destroy.bind(game);game.destroy=()=>{api.dispose();destroy();};return api;
 }
 
