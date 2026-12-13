@@ -30097,7 +30097,9 @@ class CareerEconomy{
  credit(points,sport='bike'){let delta=integer(points);if(!delta)return 0;const old=this.earned;if(sport==='ski'||sport==='snowboard'){const sum=delta+(this.data.winterRemainder||0);delta=Math.floor(sum/10);this.data.winterRemainder=sum%10;}this.data.totalScore=integer(this.totalScore+delta);this.save();return this.earned-old;}
  complete(){this.data.sessions=integer(this.data.sessions+1);this.save();}
  owns(field,value){const id=`${field}/${value}`;return !byId.has(id)||this.data.owned.includes(id);}
- purchase(id){const item=byId.get(id);if(!item)return false;if(this.data.owned.includes(id))return true;if(item.price>this.balance)return false;this.data.spent+=item.price;this.data.owned.push(id);this.save();return true;}
+ purchase(id){const item=byId.get(id);if(!item)return false;if(this.data.owned.includes(id))return true;if(item.price>this.balance)return false;this.data.spent+=item.price;this.data.owned.push(id);this.save();
+   globalThis.freeform?.socialUI?.notify('PURCHASE COMPLETE',item.name,'purchase');
+   return true;}
  snapshot(){return {...this.data,owned:[...this.data.owned],balance:this.balance,earned:this.earned};}
 }
 function installCareerUI(economy,wardrobe){
@@ -35216,7 +35218,7 @@ function ffCreateSocialWidgets(game, hooks={}) {
     const {title,detail,kind,actions}=activeNotice=noticeQueue.shift();
     const reward=['achievement','record','milestone','victory'].includes(kind),duration=kind==='invite'?10500:reward?4600:3000;
     const labels={achievement:'ACHIEVEMENT UNLOCKED',record:'PERSONAL BEST',milestone:'MILESTONE REACHED',victory:'VICTORY'};
-    const icons={achievement:'trophy',record:'bolt',milestone:'flag',victory:'trophy'};
+    const icons={achievement:'trophy',record:'bolt',milestone:'flag',victory:'trophy',purchase:'cart',invite:'friends',social:'friends'};
     const inner=node('div','ff-reward-inner'),icon=node('div','ff-reward-icon');icon.setAttribute('aria-hidden','true');icon.innerHTML=ffIcon(icons[kind]||'star');
     const copy=node('div','ff-reward-copy');if(reward)copy.append(node('div','ff-reward-kicker',labels[kind]));copy.append(node('strong','',title));if(detail)copy.append(node('div','ff-reward-detail',detail));
     const timer=node('div','ff-reward-timer'),sweep=node('div','ff-reward-sweep');timer.setAttribute('aria-hidden','true');sweep.setAttribute('aria-hidden','true');inner.append(icon,copy,sweep,timer);
@@ -37324,7 +37326,7 @@ function ffInstallSocial(game,hooks) {
       const active=(document.activeElement instanceof HTMLButtonElement)?document.activeElement:null;
       if(active)active.disabled=true;
       busy=true;status.textContent='';
-      try{await task();}catch(error){status.textContent=error.message;}
+      try{await task();}catch(error){if(dialog.opened)status.textContent=error.message;else ui.notify('FRIENDS',error.message,'social');}
       finally{busy=false;if(active)active.disabled=false;}
     });
   }
