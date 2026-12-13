@@ -1084,6 +1084,18 @@ body.ff-tv-mode #menu .ff-main-nav .ff-front-utility{grid-template-columns:repea
 body.ff-tv-mode #menu .ff-main-nav .ff-front-utility>button{grid-column:span 2;overflow-wrap:normal;justify-content:center;padding-inline:2px!important;gap:3px!important;letter-spacing:0!important;font-size:clamp(13px,1vw,18px)!important}
 body.ff-tv-mode #menu .ff-main-nav .ff-front-utility>button:is(.ff-controller-entry,.ff-tv-entry){grid-column:span 3}
 @media(max-width:1450px){body.ff-tv-mode #menu .ff-main-nav .ff-front-utility>button>svg{display:none}}
+/* Controller pointer is screen-space and never receives DOM hit tests. */
+#ffGamePointer{position:fixed;left:0;top:0;width:clamp(21px,2vw,38px);aspect-ratio:1;z-index:2147483647;pointer-events:none;will-change:transform;filter:drop-shadow(0 2px 3px #061018)}
+#ffGamePointer::before,#ffGamePointer::after{content:"";position:absolute;left:0;top:0;transform:translate(-50%,-50%);border-radius:50%}
+#ffGamePointer::before{width:100%;height:100%;box-sizing:border-box;border:3px solid white;box-shadow:0 0 0 1.5px #091721,inset 0 0 0 1px #091721}
+#ffGamePointer::after{width:5px;height:5px;background:white;box-shadow:0 0 2px #091721}
+#ffGamePointer.aimed::before{border-color:var(--ff-pad-accent,#c5ed7a);background:#09172136}
+body.ff-has-pad .ff-onboarding-navigation,body.ff-console .ff-onboarding-navigation{display:none!important}
+body.ff-aiming :is(.ff-pad-focused,:focus-visible):not(.ff-pointer-over){box-shadow:none!important;outline:none!important}
+body.ff-aiming .ff-pointer-over{outline:3px solid var(--ff-pad-accent,#c5ed7a)!important;outline-offset:2px}
+body:is(.ff-controller-active,.ff-has-pad,.ff-console) #touch,#ffControllerHint{display:none!important;pointer-events:none!important}
+body:is(.ff-has-pad,.ff-console,.ff-controller-active):has(#hud:not([hidden])) :is(#radioDock,#radioRestore){display:none!important}
+body.ff-controller-active #hud.ff108-hud,body.ff-controller-active.ff-tv-mode #hud.ff108-hud{bottom:var(--ff-tv-safe,16px)}
 </style></head><body><div id="sky"></div><canvas id="world" aria-label="MTB game"></canvas><div id="menu" hidden><div class="veil"></div><div class="top"><span class="brand"><svg class="ff-wordmark" viewBox="-12 0 8779 1550" role="img" aria-label="freeform." xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M658.94 608 485.0 1500H205.0L378.94 608H220.94L257.99 418H415.99L438.025 305Q466.69 158 558.535 87.0Q650.38 16 809.38 16Q888.38 16 984.26 32L948.965 213Q909.72 204 868.72 204Q796.72 204 761.6625 232.5Q726.605 261 712.565 333L695.99 418H908.99L871.94 608Z M815.0 1500 976.46 672Q993.815 583 1002.9175 523.5Q1012.02 464 1017.99 418H1285.99Q1285.48 436 1272.6375 527.5Q1259.795 619 1253.945 649H1257.945Q1321.175 535 1362.2424999999998 488.5Q1403.31 442 1451.6975 419.5Q1500.085 397 1566.085 397Q1620.085 397 1650.1599999999999 412L1604.335 647Q1539.26 632 1487.26 632Q1382.26 632 1307.185 717.0Q1232.1100000000001 802 1199.545 969L1096.0 1500Z M2029.1 1520Q1785.1 1520 1682.2775 1375.5Q1579.455 1231 1633.47 954Q1685.73 686 1846.81 542.0Q2007.8899999999999 398 2251.89 398Q2484.8900000000003 398 2577.7625000000003 552.5Q2670.635 707 2612.525 1005L2610.965 1013H1916.9650000000001Q1886.155 1171 1928.9575 1251.5Q1971.76 1332 2079.76 1332Q2228.76 1332 2292.915 1203L2553.4300000000003 1226Q2381.1 1520 2029.1 1520ZM2213.375 575Q2114.375 575 2047.42 644.0Q1980.4650000000001 713 1953.2849999999999 837H2373.285Q2390.83 706 2348.6025 640.5Q2306.375 575 2213.375 575Z M3146.1 1520Q2902.1 1520 2799.2775 1375.5Q2696.455 1231 2750.47 954Q2802.73 686 2963.81 542.0Q3124.89 398 3368.89 398Q3601.8900000000003 398 3694.7625000000003 552.5Q3787.635 707 3729.525 1005L3727.965 1013H3033.965Q3003.1549999999997 1171 3045.9575 1251.5Q3088.76 1332 3196.76 1332Q3345.76 1332 3409.915 1203L3670.4300000000003 1226Q3498.1 1520 3146.1 1520ZM3330.375 575Q3231.375 575 3164.42 644.0Q3097.465 713 3070.285 837H3490.285Q3507.83 706 3465.6025 640.5Q3423.375 575 3330.375 575Z M4327.9400000000005 608 4154.0 1500H3874.0L4047.94 608H3889.94L3926.99 418H4084.99L4107.025 305Q4135.69 158 4227.535 87.0Q4319.38 16 4478.38 16Q4557.38 16 4653.26 32L4617.965 213Q4578.72 204 4537.72 204Q4465.72 204 4430.6625 232.5Q4395.605 261 4381.5650000000005 333L4364.99 418H4577.99L4540.9400000000005 608Z M5617.6900000000005 958Q5566.405 1221 5391.2525000000005 1370.5Q5216.1 1520 4958.1 1520Q4705.1 1520 4590.35 1370.0Q4475.6 1220 4526.69 958Q4577.585 697 4750.7375 547.5Q4923.89 398 5182.89 398Q5447.89 398 5559.2125 542.5Q5670.535 687 5617.6900000000005 958ZM5323.6900000000005 958Q5361.325 765 5315.29 678.0Q5269.255 591 5149.255 591Q4893.255 591 4821.69 958Q4786.395 1139 4830.467500000001 1233.5Q4874.54 1328 4992.54 1328Q5251.54 1328 5323.6900000000005 958Z M5713.0 1500 5874.46 672Q5891.815 583 5900.9175 523.5Q5910.02 464 5915.99 418H6183.99Q6183.48 436 6170.6375 527.5Q6157.795 619 6151.945 649H6155.945Q6219.175 535 6260.2425 488.5Q6301.3099999999995 442 6349.6975 419.5Q6398.085 397 6464.085 397Q6518.085 397 6548.16 412L6502.335 647Q6437.26 632 6385.26 632Q6280.26 632 6205.1849999999995 717.0Q6130.11 802 6097.545 969L5994.0 1500Z M7125.0 1500 7243.365 893Q7298.9400000000005 608 7134.9400000000005 608Q7049.9400000000005 608 6979.475 695.0Q6909.01 782 6882.1 920L6769.0 1500H6488.0L6651.8 660Q6668.765 573 6677.0875 517.5Q6685.41 462 6690.99 418H6958.99Q6958.285 437 6947.1975 519.5Q6936.11 602 6930.0650000000005 633H6934.0650000000005Q7010.245 509 7098.665 453.0Q7187.085 397 7295.085 397Q7543.085 397 7550.0650000000005 633H7556.0650000000005Q7635.635 507 7723.360000000001 452.0Q7811.085 397 7930.085 397Q8088.085 397 8150.1224999999995 504.5Q8212.16 612 8172.965 813L8039.0 1500H7760.0L7878.365 893Q7933.9400000000005 608 7769.9400000000005 608Q7687.9400000000005 608 7619.9375 687.5Q7551.9349999999995 767 7519.635 907L7404.0 1500Z M8283.0 1500 8342.475 1195H8631.475L8572.0 1500Z"/></svg></span><span class="version">PRE-ALPHA / 0.21.0</span></div><main class="menu-content"><div class="eyebrow">GRAVITY SPORTS</div><h1><svg class="ff-wordmark" viewBox="-12 0 8779 1550" role="img" aria-label="freeform." xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M658.94 608 485.0 1500H205.0L378.94 608H220.94L257.99 418H415.99L438.025 305Q466.69 158 558.535 87.0Q650.38 16 809.38 16Q888.38 16 984.26 32L948.965 213Q909.72 204 868.72 204Q796.72 204 761.6625 232.5Q726.605 261 712.565 333L695.99 418H908.99L871.94 608Z M815.0 1500 976.46 672Q993.815 583 1002.9175 523.5Q1012.02 464 1017.99 418H1285.99Q1285.48 436 1272.6375 527.5Q1259.795 619 1253.945 649H1257.945Q1321.175 535 1362.2424999999998 488.5Q1403.31 442 1451.6975 419.5Q1500.085 397 1566.085 397Q1620.085 397 1650.1599999999999 412L1604.335 647Q1539.26 632 1487.26 632Q1382.26 632 1307.185 717.0Q1232.1100000000001 802 1199.545 969L1096.0 1500Z M2029.1 1520Q1785.1 1520 1682.2775 1375.5Q1579.455 1231 1633.47 954Q1685.73 686 1846.81 542.0Q2007.8899999999999 398 2251.89 398Q2484.8900000000003 398 2577.7625000000003 552.5Q2670.635 707 2612.525 1005L2610.965 1013H1916.9650000000001Q1886.155 1171 1928.9575 1251.5Q1971.76 1332 2079.76 1332Q2228.76 1332 2292.915 1203L2553.4300000000003 1226Q2381.1 1520 2029.1 1520ZM2213.375 575Q2114.375 575 2047.42 644.0Q1980.4650000000001 713 1953.2849999999999 837H2373.285Q2390.83 706 2348.6025 640.5Q2306.375 575 2213.375 575Z M3146.1 1520Q2902.1 1520 2799.2775 1375.5Q2696.455 1231 2750.47 954Q2802.73 686 2963.81 542.0Q3124.89 398 3368.89 398Q3601.8900000000003 398 3694.7625000000003 552.5Q3787.635 707 3729.525 1005L3727.965 1013H3033.965Q3003.1549999999997 1171 3045.9575 1251.5Q3088.76 1332 3196.76 1332Q3345.76 1332 3409.915 1203L3670.4300000000003 1226Q3498.1 1520 3146.1 1520ZM3330.375 575Q3231.375 575 3164.42 644.0Q3097.465 713 3070.285 837H3490.285Q3507.83 706 3465.6025 640.5Q3423.375 575 3330.375 575Z M4327.9400000000005 608 4154.0 1500H3874.0L4047.94 608H3889.94L3926.99 418H4084.99L4107.025 305Q4135.69 158 4227.535 87.0Q4319.38 16 4478.38 16Q4557.38 16 4653.26 32L4617.965 213Q4578.72 204 4537.72 204Q4465.72 204 4430.6625 232.5Q4395.605 261 4381.5650000000005 333L4364.99 418H4577.99L4540.9400000000005 608Z M5617.6900000000005 958Q5566.405 1221 5391.2525000000005 1370.5Q5216.1 1520 4958.1 1520Q4705.1 1520 4590.35 1370.0Q4475.6 1220 4526.69 958Q4577.585 697 4750.7375 547.5Q4923.89 398 5182.89 398Q5447.89 398 5559.2125 542.5Q5670.535 687 5617.6900000000005 958ZM5323.6900000000005 958Q5361.325 765 5315.29 678.0Q5269.255 591 5149.255 591Q4893.255 591 4821.69 958Q4786.395 1139 4830.467500000001 1233.5Q4874.54 1328 4992.54 1328Q5251.54 1328 5323.6900000000005 958Z M5713.0 1500 5874.46 672Q5891.815 583 5900.9175 523.5Q5910.02 464 5915.99 418H6183.99Q6183.48 436 6170.6375 527.5Q6157.795 619 6151.945 649H6155.945Q6219.175 535 6260.2425 488.5Q6301.3099999999995 442 6349.6975 419.5Q6398.085 397 6464.085 397Q6518.085 397 6548.16 412L6502.335 647Q6437.26 632 6385.26 632Q6280.26 632 6205.1849999999995 717.0Q6130.11 802 6097.545 969L5994.0 1500Z M7125.0 1500 7243.365 893Q7298.9400000000005 608 7134.9400000000005 608Q7049.9400000000005 608 6979.475 695.0Q6909.01 782 6882.1 920L6769.0 1500H6488.0L6651.8 660Q6668.765 573 6677.0875 517.5Q6685.41 462 6690.99 418H6958.99Q6958.285 437 6947.1975 519.5Q6936.11 602 6930.0650000000005 633H6934.0650000000005Q7010.245 509 7098.665 453.0Q7187.085 397 7295.085 397Q7543.085 397 7550.0650000000005 633H7556.0650000000005Q7635.635 507 7723.360000000001 452.0Q7811.085 397 7930.085 397Q8088.085 397 8150.1224999999995 504.5Q8212.16 612 8172.965 813L8039.0 1500H7760.0L7878.365 893Q7933.9400000000005 608 7769.9400000000005 608Q7687.9400000000005 608 7619.9375 687.5Q7551.9349999999995 767 7519.635 907L7404.0 1500Z M8283.0 1500 8342.475 1195H8631.475L8572.0 1500Z"/></svg></h1><p class="lead">No set path. Ride your own line.</p><div class="sportline"><span class="chip on">DOWNHILL MTB</span><span class="chip">CHOOSE YOUR SPORT</span></div><button class="primary" id="ride">Ride now <span>↗</span></button><button class="secondary" id="customizeRider">Equipment <span>↗</span></button><button class="secondary" data-extra="parks">MTB Parks <span>↗</span></button><button class="secondary" id="menuSettings">Settings <span>↗</span></button><div class="menu-links"><button id="menuMusic">RADIO</button><button data-extra="sessions">Sessions</button><button data-extra="replay">Replay</button><button data-extra="credits">Extras</button></div></main><div class="hero-tag"><b>01</b> / MTB<br><span>MTB • FREERIDE</span></div><div class="footer"><span>RIDE YOUR LINE<span id="renderer" hidden></span></span><div class="location"><strong>MTB</strong>ADVENTURE / INFINITE</div></div></div><div class="hud" id="hud" hidden><div class="hud-top"><div><div class="hud-logo"><svg class="ff-wordmark" viewBox="-12 0 8779 1550" role="img" aria-label="freeform." xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M658.94 608 485.0 1500H205.0L378.94 608H220.94L257.99 418H415.99L438.025 305Q466.69 158 558.535 87.0Q650.38 16 809.38 16Q888.38 16 984.26 32L948.965 213Q909.72 204 868.72 204Q796.72 204 761.6625 232.5Q726.605 261 712.565 333L695.99 418H908.99L871.94 608Z M815.0 1500 976.46 672Q993.815 583 1002.9175 523.5Q1012.02 464 1017.99 418H1285.99Q1285.48 436 1272.6375 527.5Q1259.795 619 1253.945 649H1257.945Q1321.175 535 1362.2424999999998 488.5Q1403.31 442 1451.6975 419.5Q1500.085 397 1566.085 397Q1620.085 397 1650.1599999999999 412L1604.335 647Q1539.26 632 1487.26 632Q1382.26 632 1307.185 717.0Q1232.1100000000001 802 1199.545 969L1096.0 1500Z M2029.1 1520Q1785.1 1520 1682.2775 1375.5Q1579.455 1231 1633.47 954Q1685.73 686 1846.81 542.0Q2007.8899999999999 398 2251.89 398Q2484.8900000000003 398 2577.7625000000003 552.5Q2670.635 707 2612.525 1005L2610.965 1013H1916.9650000000001Q1886.155 1171 1928.9575 1251.5Q1971.76 1332 2079.76 1332Q2228.76 1332 2292.915 1203L2553.4300000000003 1226Q2381.1 1520 2029.1 1520ZM2213.375 575Q2114.375 575 2047.42 644.0Q1980.4650000000001 713 1953.2849999999999 837H2373.285Q2390.83 706 2348.6025 640.5Q2306.375 575 2213.375 575Z M3146.1 1520Q2902.1 1520 2799.2775 1375.5Q2696.455 1231 2750.47 954Q2802.73 686 2963.81 542.0Q3124.89 398 3368.89 398Q3601.8900000000003 398 3694.7625000000003 552.5Q3787.635 707 3729.525 1005L3727.965 1013H3033.965Q3003.1549999999997 1171 3045.9575 1251.5Q3088.76 1332 3196.76 1332Q3345.76 1332 3409.915 1203L3670.4300000000003 1226Q3498.1 1520 3146.1 1520ZM3330.375 575Q3231.375 575 3164.42 644.0Q3097.465 713 3070.285 837H3490.285Q3507.83 706 3465.6025 640.5Q3423.375 575 3330.375 575Z M4327.9400000000005 608 4154.0 1500H3874.0L4047.94 608H3889.94L3926.99 418H4084.99L4107.025 305Q4135.69 158 4227.535 87.0Q4319.38 16 4478.38 16Q4557.38 16 4653.26 32L4617.965 213Q4578.72 204 4537.72 204Q4465.72 204 4430.6625 232.5Q4395.605 261 4381.5650000000005 333L4364.99 418H4577.99L4540.9400000000005 608Z M5617.6900000000005 958Q5566.405 1221 5391.2525000000005 1370.5Q5216.1 1520 4958.1 1520Q4705.1 1520 4590.35 1370.0Q4475.6 1220 4526.69 958Q4577.585 697 4750.7375 547.5Q4923.89 398 5182.89 398Q5447.89 398 5559.2125 542.5Q5670.535 687 5617.6900000000005 958ZM5323.6900000000005 958Q5361.325 765 5315.29 678.0Q5269.255 591 5149.255 591Q4893.255 591 4821.69 958Q4786.395 1139 4830.467500000001 1233.5Q4874.54 1328 4992.54 1328Q5251.54 1328 5323.6900000000005 958Z M5713.0 1500 5874.46 672Q5891.815 583 5900.9175 523.5Q5910.02 464 5915.99 418H6183.99Q6183.48 436 6170.6375 527.5Q6157.795 619 6151.945 649H6155.945Q6219.175 535 6260.2425 488.5Q6301.3099999999995 442 6349.6975 419.5Q6398.085 397 6464.085 397Q6518.085 397 6548.16 412L6502.335 647Q6437.26 632 6385.26 632Q6280.26 632 6205.1849999999995 717.0Q6130.11 802 6097.545 969L5994.0 1500Z M7125.0 1500 7243.365 893Q7298.9400000000005 608 7134.9400000000005 608Q7049.9400000000005 608 6979.475 695.0Q6909.01 782 6882.1 920L6769.0 1500H6488.0L6651.8 660Q6668.765 573 6677.0875 517.5Q6685.41 462 6690.99 418H6958.99Q6958.285 437 6947.1975 519.5Q6936.11 602 6930.0650000000005 633H6934.0650000000005Q7010.245 509 7098.665 453.0Q7187.085 397 7295.085 397Q7543.085 397 7550.0650000000005 633H7556.0650000000005Q7635.635 507 7723.360000000001 452.0Q7811.085 397 7930.085 397Q8088.085 397 8150.1224999999995 504.5Q8212.16 612 8172.965 813L8039.0 1500H7760.0L7878.365 893Q7933.9400000000005 608 7769.9400000000005 608Q7687.9400000000005 608 7619.9375 687.5Q7551.9349999999995 767 7519.635 907L7404.0 1500Z M8283.0 1500 8342.475 1195H8631.475L8572.0 1500Z"/></svg></div><div class="hud-sub" id="status">TIMBER VALLEY / FREERIDE</div><div class="stance-line"><b id="stance">REGULAR</b><span id="airReadout">FREERIDE</span></div></div></div><div id="scoreCard" class="session-score"><div class="stat-label">SESSION SCORE</div><div class="score" id="points">0</div><div id="bankGain" class="bank-gain"></div></div><div id="bankFly" aria-hidden="true"></div><div class="notice" id="notice" hidden><div id="chainNames" class="chain-names"></div><div class="chain-tally"><span id="chainPoints"></span> <b id="multiplier"></b></div><div id="chainDelta" class="chain-delta"></div><div id="chainStatus" class="chain-status"></div></div><div class="stats"><div><div id="speedArc" class="speed-arc"><div class="speed"><span id="speed">0</span><small>MPH</small></div><div class="speed-track"></div></div></div><div><div class="stat-label">TIME (S)</div><div class="score" id="timer">0.0</div></div></div><div class="route"><div class="route-meta"><span>TO FINISH</span><span id="distance">3,084 ft</span></div><div class="track"><div id="progress" class="fill"></div></div></div><div id="popHud" class="pop-hud" hidden><div class="pop-meta"><span id="popLabel">POP CHARGE</span><strong id="popPercent">0%</strong></div><div class="pop-track"><div id="popFill"></div></div></div></div><div class="touch" id="touch" hidden><div class="group left"><button data-key="left" aria-label="Steer left">←</button><button data-key="right" aria-label="Steer right">→</button></div><div class="group right"><button data-key="jump">POP</button><button data-key="trick">FLIP</button><button data-key="brake">BRAKE</button><button data-key="gas">GO</button><button data-key="poseUp">STYLE</button><button data-key="poseDown">SUPER</button><button data-key="pump">PUMP</button><button data-key="counter">LIFT</button></div></div><div class="overlay" id="pause" role="dialog" aria-modal="true" hidden><div class="panel"><div class="eyebrow">TIMBER VALLEY</div><h2>PAUSED</h2><button class="primary" id="resume">RESUME <span aria-hidden="true">↗</span></button><button class="secondary" id="restart">Restart run</button><button class="secondary" id="openReplay">Instant replay</button><button class="secondary" id="pauseCustomize">EQUIPMENT</button><button class="secondary" id="pauseMusic">RADIO</button><button class="secondary" id="pauseSettings">Settings</button><button class="secondary" id="back">Main menu</button></div></div><section id="finish" class="overlay finish-screen" role="dialog" aria-modal="true" hidden aria-label="Track results"><div class="finish-stats"><div class="finish-kicker">TIMBER VALLEY / COMPLETE</div><h2>SESSION<br>COMPLETE.</h2><div id="finishRecord" class="finish-record" hidden>PERSONAL BEST</div><div class="finish-score-label">FINAL SCORE</div><div id="finishScore" class="finish-score">0</div><div class="finish-best">PERSONAL BEST <strong id="finishBest">0</strong></div><div class="finish-metrics"><div><span>TIME</span><strong id="finishTime">0:00.0</strong></div><div><span>TOP SPEED</span><strong id="finishSpeed">0 MPH</strong></div><div><span>AIRTIME</span><strong id="finishAir">0 S</strong></div><div><span>TRICKS</span><strong id="finishTricks">0</strong></div><div><span>LONGEST JUMP</span><strong id="finishJump">0 FT</strong></div><div><span>CRASHES</span><strong id="finishCrashes">0</strong></div></div><div class="finish-chain"><span>BEST CHAIN</span><strong id="finishChain">—</strong><span id="finishChainScore"></span></div></div><nav class="finish-nav" aria-label="Results actions"><button class="primary" id="again">RIDE AGAIN <span aria-hidden="true">↗</span></button><button class="secondary" id="finishReplay">WATCH REPLAY</button><button class="secondary" id="finishCustomize">CUSTOMIZE RIDER</button><button class="secondary" id="finishmenu">RETURN TO MENU</button></nav></section><div class="overlay" id="settings" role="dialog" aria-modal="true" hidden style="z-index:6"><div class="panel"><div class="eyebrow">Preferences</div><h2>SETTINGS</h2><label>Graphics <select id="quality"><option value="0">Performance</option><option value="1">Medium</option><option value="2" selected>High</option><option value="3">Ultra</option></select></label><label>Lighting <select id="ffArtStyle"><option value="auto" selected>Auto / Day–Night Cycle</option><option value="neon">Cinematic Neon</option><option value="natural">Natural / Day–Night</option></select></label><label>Glow <select id="ffArtGlow"><option value="auto" selected>Auto</option><option value="off">Off</option><option value="low">Low</option><option value="high">High</option></select></label><label>Camera <select id="cam"><option value="0" selected>Close (default)</option><option value="1">Low Chase</option><option value="2">High Trail</option></select></label><label>Landing assist <input type="checkbox" id="assist" checked></label><details class="settings-help"><summary>CONTROLS</summary><div class="control-grid"><span>W / S</span><b>PEDAL / BRAKE</b><span>A / D</span><b>STEER / SPIN</b><span>SPACE</span><b>CHARGE POP</b><span>W / S · AIR</span><b>FLIP</b><span>Q / E</span><b>ROLL</b><span>ARROWS</span><b>STYLE</b><span>SHIFT / F</span><b>PUMP / LIFT</b><span>Z / V</span><b>TWEAK</b><span>I / K</span><b>WEIGHT SHIFT</b><span>L</span><b>REPLAY</b><span>ESC</span><b>PAUSE</b><span>R</span><b>RESPAWN</b></div><div class="control-grid"><span>LEFT STICK</span><b>STEER / ROTATE</b><span>RT / LT</span><b>PEDAL / BRAKE</b><span>A</span><b>CHARGE POP</b><span>RIGHT STICK</span><b>PUMP / TWEAK</b><span>LB + R STICK</span><b>STYLE</b><span>MENU</span><b>PAUSE</b></div></details><label>Speed blur <input type="checkbox" id="motionBlur" checked></label><label>Mute effects <input type="checkbox" id="mute"></label><label>Profiler <input type="checkbox" id="profilerToggle"></label><p class="quality-summary" id="qualitySummary">DYNAMIC RESOLUTION · CONTACT SHADOWS</p><span id="qualityName" hidden>High</span><button class="primary" id="settingsClose">Done ↗</button></div></div><div class="overlay" id="wardrobe" role="dialog" aria-modal="true" hidden><section class="wardrobe-panel" aria-label="Rider customization"><div class="wardrobe-heading"><div><div class="eyebrow">Equipment / MTB</div><h2>EQUIPMENT</h2></div><button class="primary" id="wardrobeClose">DONE</button></div><div class="wardrobe-body"><div class="wardrobe-preview"><canvas id="riderPreview" width="640" height="580" aria-label="Three-dimensional rider and bike preview"></canvas><label class="orbit-label" for="previewAngle">ROTATE <input id="previewAngle" type="range" min="0" max="360" value="42"></label></div><div class="wardrobe-options"><div class="eyebrow">RACE KIT</div><div class="gear-tabs" role="tablist" aria-label="Equipment categories"><button role="tab" id="tab-jersey" aria-controls="gear-jersey" data-gear-tab="jersey">Jerseys</button><button role="tab" id="tab-pants" aria-controls="gear-pants" data-gear-tab="pants">Pants</button><button role="tab" id="tab-helmet" aria-controls="gear-helmet" data-gear-tab="helmet">Helmet</button><button role="tab" id="tab-bike" aria-controls="gear-bike" data-gear-tab="bike">Bike</button></div><div id="gear-jersey" role="tabpanel" aria-labelledby="tab-jersey" data-gear-group="jersey"><label>Jersey<select id="jerseyChoice"><option value="alpine">Alpine / Blue</option><option value="forest">Forest / Moss</option><option value="ember">Ember / Rust</option><option value="mono">Mono / Slate</option><option value="violet">Violet / Purple</option></select></label><div class="swatches"><button data-field="jersey" data-swatch="alpine" style="--swatch:#275edb" aria-label="alpine">alpine</button><button data-field="jersey" data-swatch="forest" style="--swatch:#309544" aria-label="forest">forest</button><button data-field="jersey" data-swatch="ember" style="--swatch:#f45c2e" aria-label="ember">ember</button><button data-field="jersey" data-swatch="mono" style="--swatch:#555b66" aria-label="mono">mono</button><button data-field="jersey" data-swatch="violet" style="--swatch:#9b58dd" aria-label="violet">violet</button></div></div><div id="gear-pants" role="tabpanel" aria-labelledby="tab-pants" data-gear-group="pants"><label>Riding pants<select id="pantsChoice"><option value="graphite">Graphite</option><option value="sand">Sand</option><option value="navy">Navy</option><option value="olive">Olive</option></select></label><div class="swatches"><button data-field="pants" data-swatch="graphite" style="--swatch:#343b45" aria-label="graphite">graphite</button><button data-field="pants" data-swatch="sand" style="--swatch:#bb9864" aria-label="sand">sand</button><button data-field="pants" data-swatch="navy" style="--swatch:#24365d" aria-label="navy">navy</button><button data-field="pants" data-swatch="olive" style="--swatch:#697b37" aria-label="olive">olive</button></div></div><div id="gear-helmet" role="tabpanel" aria-labelledby="tab-helmet" data-gear-group="helmet"><label>Full-face helmet<select id="helmetChoice"><option value="carbon">Carbon / Black</option><option value="volt">Volt / Lime</option><option value="ember">Ember / Red</option><option value="ice">Ice / White</option></select></label><div class="swatches"><button data-field="helmet" data-swatch="carbon" style="--swatch:#242b34">Carbon</button><button data-field="helmet" data-swatch="volt" style="--swatch:#a8e52c">Volt</button><button data-field="helmet" data-swatch="ember" style="--swatch:#e64b28">Ember</button><button data-field="helmet" data-swatch="ice" style="--swatch:#d9e8ef">Ice</button></div><label>Visor<select id="visorChoice"><option value="carbon">Carbon</option><option value="ice">Ice</option><option value="sage">Sage</option><option value="ember">Ember</option><option value="glacier">Glacier</option></select></label><div class="swatches"><button data-field="visor" data-swatch="carbon" style="--swatch:#242b34" aria-label="Carbon">Carbon</button><button data-field="visor" data-swatch="ice" style="--swatch:#d9e8ef" aria-label="Ice">Ice</button><button data-field="visor" data-swatch="sage" style="--swatch:#8eae9b" aria-label="Sage">Sage</button><button data-field="visor" data-swatch="ember" style="--swatch:#e64b28" aria-label="Ember">Ember</button><button data-field="visor" data-swatch="glacier" style="--swatch:#78b3d1" aria-label="Glacier">Glacier</button></div><label>Goggle strap<select id="strapChoice"><option value="carbon">Carbon</option><option value="ice">Ice</option><option value="sage">Sage</option><option value="ember">Ember</option><option value="glacier">Glacier</option></select></label><div class="swatches"><button data-field="strap" data-swatch="carbon" style="--swatch:#242b34" aria-label="Carbon">Carbon</button><button data-field="strap" data-swatch="ice" style="--swatch:#d9e8ef" aria-label="Ice">Ice</button><button data-field="strap" data-swatch="sage" style="--swatch:#8eae9b" aria-label="Sage">Sage</button><button data-field="strap" data-swatch="ember" style="--swatch:#e64b28" aria-label="Ember">Ember</button><button data-field="strap" data-swatch="glacier" style="--swatch:#78b3d1" aria-label="Glacier">Glacier</button></div></div><div id="gear-bike" role="tabpanel" aria-labelledby="tab-bike" data-gear-group="bike"><label>BIKE MODEL<select id="bikeChoice"><option value="original">Original</option><option value="satinBlack">Satin black</option><option value="metallicSilver">Metallic silver</option><option value="racingRed">Racing red</option><option value="electricBlue">Electric blue</option><option value="forestGreen">Forest green</option><option value="burntOrange">Burnt orange</option><option value="boneWhite">Bone white</option><option value="brushedTitanium">Brushed titanium</option><option value="exposedCarbon">Exposed carbon</option><option value="iridescentPurple">Iridescent purple</option><option value="summitRace">Summit Race / HIGH-PIVOT DH</option><option value="riftFreeride">Rift FR / FREERIDE</option><option value="tideEnduro">Tide Enduro / ENDURO</option><option value="loamHardtail">Loam HT / HARDTAIL</option><option value="kickDirt">Kick DJ / DIRT JUMP</option><option value="specterDH">Specter DH / RACE DH</option><option value="graphite" hidden>GRAPHITE / LEGACY</option><option value="chalk" hidden>CHALK / LEGACY</option><option value="sage" hidden>SAGE / LEGACY</option><option value="glacier" hidden>GLACIER / LEGACY</option><option value="ember" hidden>EMBER / LEGACY</option><option value="violet" hidden>VIOLET / LEGACY</option></select></label><div class="swatches bike-swatches"><button data-field="bike" data-swatch="original" style="--swatch:#f97816" aria-label="Original">Original</button><button data-field="bike" data-swatch="satinBlack" style="--swatch:#202326" aria-label="Satin black">Satin black</button><button data-field="bike" data-swatch="metallicSilver" style="--swatch:#bfc8cf" aria-label="Metallic silver">Metallic silver</button><button data-field="bike" data-swatch="racingRed" style="--swatch:#d72b37" aria-label="Racing red">Racing red</button><button data-field="bike" data-swatch="electricBlue" style="--swatch:#1275df" aria-label="Electric blue">Electric blue</button><button data-field="bike" data-swatch="forestGreen" style="--swatch:#246b48" aria-label="Forest green">Forest green</button><button data-field="bike" data-swatch="burntOrange" style="--swatch:#bd5428" aria-label="Burnt orange">Burnt orange</button><button data-field="bike" data-swatch="boneWhite" style="--swatch:#e5dfcf" aria-label="Bone white">Bone white</button><button data-field="bike" data-swatch="brushedTitanium" style="--swatch:#90949b" aria-label="Brushed titanium">Brushed titanium</button><button data-field="bike" data-swatch="exposedCarbon" style="--swatch:#25292d" aria-label="Exposed carbon">Exposed carbon</button><button data-field="bike" data-swatch="iridescentPurple" style="--swatch:#6840a3" aria-label="Iridescent purple">Iridescent purple</button><button data-field="bike" data-swatch="summitRace" style="--swatch:#163b81" aria-label="Summit Race">Summit Race</button><button data-field="bike" data-swatch="riftFreeride" style="--swatch:#a93930" aria-label="Rift FR">Rift FR</button><button data-field="bike" data-swatch="tideEnduro" style="--swatch:#259b92" aria-label="Tide Enduro">Tide Enduro</button><button data-field="bike" data-swatch="loamHardtail" style="--swatch:#526341" aria-label="Loam HT">Loam HT</button><button data-field="bike" data-swatch="kickDirt" style="--swatch:#db94bd" aria-label="Kick DJ">Kick DJ</button><button data-field="bike" data-swatch="specterDH" style="--swatch:#473477" aria-label="Specter DH">Specter DH</button></div></div><p id="wardrobeStatus" aria-live="polite">READY TO RIDE</p><button class="secondary" id="wardrobeReset">RESET KIT</button></div></div></section></div><div id="replayPanel" hidden style="position:absolute;bottom:90px;left:50%;transform:translateX(-50%);width:min(580px,90vw);background:#101b19ef;border:1px solid #ffffff40;padding:16px;z-index:7"><div class="eyebrow">REPLAY / 60 S</div><div style="display:flex;align-items:center;gap:10px;margin:12px 0"><button class="small" id="replayPlay">Pause</button><input style="flex:1;min-width:0;accent-color:var(--lime)" id="replaySeek" aria-label="Replay position" type="range" min="0" max="1" step=".1"><span id="replayTime">0.0 s</span></div><div style="display:flex;justify-content:space-between;align-items:center"><label>Speed <select id="replayRate"><option value=".25">¼×</option><option value=".5" selected>½×</option><option value="1">1×</option></select></label><button class="small" id="replayClose">Exit replay</button></div></div><div class="overlay" id="extraPanel" role="dialog" aria-modal="true" hidden><section class="panel"><button id="extraClose" class="small">← Back</button><div data-page="parks" hidden><div class="eyebrow">DESTINATIONS / FREERIDE</div><h2>MTB PARKS</h2><p>Choose a destination and ride a line. All parks are open with unlimited lives.</p><div id="ffParkGrid" class="ff-park-grid"></div><div id="ffParkLines" hidden></div></div><div data-page="sessions" hidden><div class="eyebrow">Session</div><h2>FREERIDE</h2><p>ADVENTURE / INFINITE</p></div><div data-page="replay" hidden><div class="eyebrow">Replay</div><h2>Run it back.</h2><p>Press L during a ride or choose Instant replay from the pause or finish screen. The rolling buffer records your last 60 seconds.</p></div><div data-page="credits" hidden><div class="eyebrow">Project</div><h2 class="ff-credits-logo"><svg class="ff-wordmark" viewBox="-12 0 8779 1550" role="img" aria-label="freeform." xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M658.94 608 485.0 1500H205.0L378.94 608H220.94L257.99 418H415.99L438.025 305Q466.69 158 558.535 87.0Q650.38 16 809.38 16Q888.38 16 984.26 32L948.965 213Q909.72 204 868.72 204Q796.72 204 761.6625 232.5Q726.605 261 712.565 333L695.99 418H908.99L871.94 608Z M815.0 1500 976.46 672Q993.815 583 1002.9175 523.5Q1012.02 464 1017.99 418H1285.99Q1285.48 436 1272.6375 527.5Q1259.795 619 1253.945 649H1257.945Q1321.175 535 1362.2424999999998 488.5Q1403.31 442 1451.6975 419.5Q1500.085 397 1566.085 397Q1620.085 397 1650.1599999999999 412L1604.335 647Q1539.26 632 1487.26 632Q1382.26 632 1307.185 717.0Q1232.1100000000001 802 1199.545 969L1096.0 1500Z M2029.1 1520Q1785.1 1520 1682.2775 1375.5Q1579.455 1231 1633.47 954Q1685.73 686 1846.81 542.0Q2007.8899999999999 398 2251.89 398Q2484.8900000000003 398 2577.7625000000003 552.5Q2670.635 707 2612.525 1005L2610.965 1013H1916.9650000000001Q1886.155 1171 1928.9575 1251.5Q1971.76 1332 2079.76 1332Q2228.76 1332 2292.915 1203L2553.4300000000003 1226Q2381.1 1520 2029.1 1520ZM2213.375 575Q2114.375 575 2047.42 644.0Q1980.4650000000001 713 1953.2849999999999 837H2373.285Q2390.83 706 2348.6025 640.5Q2306.375 575 2213.375 575Z M3146.1 1520Q2902.1 1520 2799.2775 1375.5Q2696.455 1231 2750.47 954Q2802.73 686 2963.81 542.0Q3124.89 398 3368.89 398Q3601.8900000000003 398 3694.7625000000003 552.5Q3787.635 707 3729.525 1005L3727.965 1013H3033.965Q3003.1549999999997 1171 3045.9575 1251.5Q3088.76 1332 3196.76 1332Q3345.76 1332 3409.915 1203L3670.4300000000003 1226Q3498.1 1520 3146.1 1520ZM3330.375 575Q3231.375 575 3164.42 644.0Q3097.465 713 3070.285 837H3490.285Q3507.83 706 3465.6025 640.5Q3423.375 575 3330.375 575Z M4327.9400000000005 608 4154.0 1500H3874.0L4047.94 608H3889.94L3926.99 418H4084.99L4107.025 305Q4135.69 158 4227.535 87.0Q4319.38 16 4478.38 16Q4557.38 16 4653.26 32L4617.965 213Q4578.72 204 4537.72 204Q4465.72 204 4430.6625 232.5Q4395.605 261 4381.5650000000005 333L4364.99 418H4577.99L4540.9400000000005 608Z M5617.6900000000005 958Q5566.405 1221 5391.2525000000005 1370.5Q5216.1 1520 4958.1 1520Q4705.1 1520 4590.35 1370.0Q4475.6 1220 4526.69 958Q4577.585 697 4750.7375 547.5Q4923.89 398 5182.89 398Q5447.89 398 5559.2125 542.5Q5670.535 687 5617.6900000000005 958ZM5323.6900000000005 958Q5361.325 765 5315.29 678.0Q5269.255 591 5149.255 591Q4893.255 591 4821.69 958Q4786.395 1139 4830.467500000001 1233.5Q4874.54 1328 4992.54 1328Q5251.54 1328 5323.6900000000005 958Z M5713.0 1500 5874.46 672Q5891.815 583 5900.9175 523.5Q5910.02 464 5915.99 418H6183.99Q6183.48 436 6170.6375 527.5Q6157.795 619 6151.945 649H6155.945Q6219.175 535 6260.2425 488.5Q6301.3099999999995 442 6349.6975 419.5Q6398.085 397 6464.085 397Q6518.085 397 6548.16 412L6502.335 647Q6437.26 632 6385.26 632Q6280.26 632 6205.1849999999995 717.0Q6130.11 802 6097.545 969L5994.0 1500Z M7125.0 1500 7243.365 893Q7298.9400000000005 608 7134.9400000000005 608Q7049.9400000000005 608 6979.475 695.0Q6909.01 782 6882.1 920L6769.0 1500H6488.0L6651.8 660Q6668.765 573 6677.0875 517.5Q6685.41 462 6690.99 418H6958.99Q6958.285 437 6947.1975 519.5Q6936.11 602 6930.0650000000005 633H6934.0650000000005Q7010.245 509 7098.665 453.0Q7187.085 397 7295.085 397Q7543.085 397 7550.0650000000005 633H7556.0650000000005Q7635.635 507 7723.360000000001 452.0Q7811.085 397 7930.085 397Q8088.085 397 8150.1224999999995 504.5Q8212.16 612 8172.965 813L8039.0 1500H7760.0L7878.365 893Q7933.9400000000005 608 7769.9400000000005 608Q7687.9400000000005 608 7619.9375 687.5Q7551.9349999999995 767 7519.635 907L7404.0 1500Z M8283.0 1500 8342.475 1195H8631.475L8572.0 1500Z"/></svg></h2><p>ORIGINAL GRAVITY SPORTS / PRE-ALPHA</p></div></section></div><div class="overlay" id="musicPanel" role="dialog" aria-modal="true" aria-label="freeform. radio" hidden></div><div id="profiler" class="profiler" hidden></div><div id="loading" class="loading" role="status" aria-live="polite" aria-busy="true"><div class="loading-center"><div class="loading-logo"><svg class="ff-wordmark" viewBox="-12 0 8779 1550" role="img" aria-label="freeform." xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M658.94 608 485.0 1500H205.0L378.94 608H220.94L257.99 418H415.99L438.025 305Q466.69 158 558.535 87.0Q650.38 16 809.38 16Q888.38 16 984.26 32L948.965 213Q909.72 204 868.72 204Q796.72 204 761.6625 232.5Q726.605 261 712.565 333L695.99 418H908.99L871.94 608Z M815.0 1500 976.46 672Q993.815 583 1002.9175 523.5Q1012.02 464 1017.99 418H1285.99Q1285.48 436 1272.6375 527.5Q1259.795 619 1253.945 649H1257.945Q1321.175 535 1362.2424999999998 488.5Q1403.31 442 1451.6975 419.5Q1500.085 397 1566.085 397Q1620.085 397 1650.1599999999999 412L1604.335 647Q1539.26 632 1487.26 632Q1382.26 632 1307.185 717.0Q1232.1100000000001 802 1199.545 969L1096.0 1500Z M2029.1 1520Q1785.1 1520 1682.2775 1375.5Q1579.455 1231 1633.47 954Q1685.73 686 1846.81 542.0Q2007.8899999999999 398 2251.89 398Q2484.8900000000003 398 2577.7625000000003 552.5Q2670.635 707 2612.525 1005L2610.965 1013H1916.9650000000001Q1886.155 1171 1928.9575 1251.5Q1971.76 1332 2079.76 1332Q2228.76 1332 2292.915 1203L2553.4300000000003 1226Q2381.1 1520 2029.1 1520ZM2213.375 575Q2114.375 575 2047.42 644.0Q1980.4650000000001 713 1953.2849999999999 837H2373.285Q2390.83 706 2348.6025 640.5Q2306.375 575 2213.375 575Z M3146.1 1520Q2902.1 1520 2799.2775 1375.5Q2696.455 1231 2750.47 954Q2802.73 686 2963.81 542.0Q3124.89 398 3368.89 398Q3601.8900000000003 398 3694.7625000000003 552.5Q3787.635 707 3729.525 1005L3727.965 1013H3033.965Q3003.1549999999997 1171 3045.9575 1251.5Q3088.76 1332 3196.76 1332Q3345.76 1332 3409.915 1203L3670.4300000000003 1226Q3498.1 1520 3146.1 1520ZM3330.375 575Q3231.375 575 3164.42 644.0Q3097.465 713 3070.285 837H3490.285Q3507.83 706 3465.6025 640.5Q3423.375 575 3330.375 575Z M4327.9400000000005 608 4154.0 1500H3874.0L4047.94 608H3889.94L3926.99 418H4084.99L4107.025 305Q4135.69 158 4227.535 87.0Q4319.38 16 4478.38 16Q4557.38 16 4653.26 32L4617.965 213Q4578.72 204 4537.72 204Q4465.72 204 4430.6625 232.5Q4395.605 261 4381.5650000000005 333L4364.99 418H4577.99L4540.9400000000005 608Z M5617.6900000000005 958Q5566.405 1221 5391.2525000000005 1370.5Q5216.1 1520 4958.1 1520Q4705.1 1520 4590.35 1370.0Q4475.6 1220 4526.69 958Q4577.585 697 4750.7375 547.5Q4923.89 398 5182.89 398Q5447.89 398 5559.2125 542.5Q5670.535 687 5617.6900000000005 958ZM5323.6900000000005 958Q5361.325 765 5315.29 678.0Q5269.255 591 5149.255 591Q4893.255 591 4821.69 958Q4786.395 1139 4830.467500000001 1233.5Q4874.54 1328 4992.54 1328Q5251.54 1328 5323.6900000000005 958Z M5713.0 1500 5874.46 672Q5891.815 583 5900.9175 523.5Q5910.02 464 5915.99 418H6183.99Q6183.48 436 6170.6375 527.5Q6157.795 619 6151.945 649H6155.945Q6219.175 535 6260.2425 488.5Q6301.3099999999995 442 6349.6975 419.5Q6398.085 397 6464.085 397Q6518.085 397 6548.16 412L6502.335 647Q6437.26 632 6385.26 632Q6280.26 632 6205.1849999999995 717.0Q6130.11 802 6097.545 969L5994.0 1500Z M7125.0 1500 7243.365 893Q7298.9400000000005 608 7134.9400000000005 608Q7049.9400000000005 608 6979.475 695.0Q6909.01 782 6882.1 920L6769.0 1500H6488.0L6651.8 660Q6668.765 573 6677.0875 517.5Q6685.41 462 6690.99 418H6958.99Q6958.285 437 6947.1975 519.5Q6936.11 602 6930.0650000000005 633H6934.0650000000005Q7010.245 509 7098.665 453.0Q7187.085 397 7295.085 397Q7543.085 397 7550.0650000000005 633H7556.0650000000005Q7635.635 507 7723.360000000001 452.0Q7811.085 397 7930.085 397Q8088.085 397 8150.1224999999995 504.5Q8212.16 612 8172.965 813L8039.0 1500H7760.0L7878.365 893Q7933.9400000000005 608 7769.9400000000005 608Q7687.9400000000005 608 7619.9375 687.5Q7551.9349999999995 767 7519.635 907L7404.0 1500Z M8283.0 1500 8342.475 1195H8631.475L8572.0 1500Z"/></svg></div><div id="loadingLabel" class="loading-label">LOADING</div><span class="loading-indicator" aria-hidden="true"><i></i><i></i><i></i></span><button id="loadingRetry" class="small" hidden>RETRY</button></div></div><script id="ff108-boot-guard">
 /* Runs before network/render bundles. A failed bootstrap always leaves a
    useful, keyboard/controller-focusable action rather than a permanent spinner. */
@@ -1163,19 +1175,47 @@ body.ff-tv-mode #menu .ff-main-nav .ff-front-utility>button:is(.ff-controller-en
     let actions=document.getElementById('ff108LoadingActions');if(!actions){actions=document.createElement('div');actions.id='ff108LoadingActions';actions.className='ff108-loading-actions';const retry=document.getElementById('loadingRetry');if(retry)actions.append(retry);const safe=document.createElement('button');safe.id='ff108LoadingSafe';safe.className='small';safe.type='button';safe.textContent='START LITE MODE';safe.hidden=true;safe.onclick=boot.lite;actions.append(safe);center.append(actions);}
     return {box,detail,retry:document.getElementById('loadingRetry'),safe:document.getElementById('ff108LoadingSafe')};
   }
-  let padFrame=0,padIndex=-1,padHeld=true,navHeld=false;
-  function pollButtons(){
-    padFrame=0;if((window.freeform?.controller&&!boot.error)||document.getElementById('loading')?.hidden)return;
-    try{const pad=Array.from(navigator.getGamepads?.()||[]).find(p=>p?.connected!==false&&p?.mapping==='standard');if(pad){
-      if(pad.index!==padIndex){padIndex=pad.index;padHeld=true;navHeld=false;}
-      const a=!!pad.buttons[0]?.pressed,move=!!(pad.buttons[14]?.pressed||pad.buttons[15]?.pressed||Math.abs(pad.axes[0]||0)>.45),buttons=['loadingRetry','ff108LoadingSafe'].map(id=>document.getElementById(id)).filter(b=>b&&!b.hidden&&!b.disabled);
-      if(buttons.length){let current=buttons.indexOf(document.activeElement);if(current<0&&(move||a))buttons[current=0].focus({preventScroll:true});if(move&&!navHeld)buttons[(current+1)%buttons.length].focus({preventScroll:true});if(a&&!padHeld&&buttons.includes(document.activeElement))document.activeElement.click();}
+  // The recovery menu can be displayed before the game controller exists.
+  let padFrame=0,padIndex=-1,padHeld=false,navHeld=false,lastTime=0,bootPointer=null,x=0,y=0;
+  function clearPointer(){
+    if(bootPointer)bootPointer.hidden=true;
+    bootPointer=null;padIndex=-1;lastTime=0;
+  }
+  function pollButtons(now){
+    padFrame=0;
+    if((window.freeform?.controller&&!boot.error)||document.getElementById('loading')?.hidden){clearPointer();return;}
+    let pad;
+    try{pad=Array.from(navigator.getGamepads?.()||[]).find(p=>p?.connected!==false&&p?.mapping==='standard');}catch{}
+    const buttons=['loadingRetry','ff108LoadingSafe'].map(id=>document.getElementById(id)).filter(b=>b&&!b.hidden&&!b.disabled);
+    if(!pad||!buttons.length)clearPointer();
+    else{
+      const place=b=>{const rect=b.getBoundingClientRect();x=rect.left+rect.width/2;y=rect.top+rect.height/2;};
+      if(pad.index!==padIndex){
+        padIndex=pad.index;padHeld=false;navHeld=false;
+        bootPointer=document.getElementById('ffGamePointer')||document.createElement('div');
+        bootPointer.id='ffGamePointer';bootPointer.setAttribute('aria-hidden','true');
+        document.body.append(bootPointer);bootPointer.hidden=false;
+        place(buttons.includes(document.activeElement)?document.activeElement:buttons[0]);
+      }
+      const dt=Math.min(.05,(now-lastTime)/1000);lastTime=now;
+      const move=[12,13,14,15].some(i=>pad.buttons[i]?.pressed),a=!!pad.buttons[0]?.pressed;
+      if(move&&!navHeld){
+        const next=buttons[(buttons.indexOf(document.activeElement)+1)%buttons.length];
+        next.focus({preventScroll:true});place(next);
+      }
+      const speed=innerWidth*dt*.55;
+      if(Math.abs(pad.axes[0])>.2)x=Math.max(1,Math.min(innerWidth-2,x+pad.axes[0]*speed));
+      if(Math.abs(pad.axes[1])>.2)y=Math.max(1,Math.min(innerHeight-2,y+pad.axes[1]*speed));
+      bootPointer.style.transform='translate3d('+x+'px,'+y+'px,0)';
+      const target=document.elementFromPoint(x,y)?.closest('button');
+      bootPointer.classList.toggle('aimed',buttons.includes(target));
+      if(a&&!padHeld&&buttons.includes(target))target.click();
       padHeld=a;navHeld=move;
-    }}catch{}
-    if(typeof requestAnimationFrame==='function')padFrame=requestAnimationFrame(pollButtons);
+    }
+    padFrame=requestAnimationFrame(pollButtons);
   }
   boot.message=(title,detail,{busy=false,safe=false}={})=>{const ui=elements();if(!ui)return;ui.box.hidden=false;ui.box.classList.remove('is-ready');ui.box.classList.toggle('has-error',!busy);ui.box.setAttribute('aria-busy',String(busy));document.getElementById('loadingLabel').textContent=title;ui.detail.textContent=detail;ui.detail.hidden=!detail;ui.retry.hidden=false;ui.retry.textContent='RELOAD GAME';ui.retry.onclick=()=>location.reload();ui.safe.hidden=!safe||boot.software;if(!busy&&boot.xbox)(ui.safe.hidden?ui.retry:ui.safe).focus({preventScroll:true});if(!padFrame&&typeof requestAnimationFrame==='function')padFrame=requestAnimationFrame(pollButtons);};
-  boot.clear=()=>{clearTimeout(boot.timer);if(padFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(padFrame);padFrame=0;const ui=elements();if(ui){ui.detail.hidden=true;ui.safe.hidden=true;}};
+  boot.clear=()=>{clearPointer();clearTimeout(boot.timer);if(padFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(padFrame);padFrame=0;const ui=elements();if(ui){ui.detail.hidden=true;ui.safe.hidden=true;}};
   boot.fail=error=>{
     boot.guard(false);clearTimeout(boot.timer);
     boot.error=String(error?.message||error||'Unknown loading error');
@@ -38748,7 +38788,7 @@ function ffInstallController108(game,hooks={}){
   const $=id=>document.getElementById(id),xbox=FF108Boot.xbox,cleanups=[],owned=[],focusMemory=new WeakMap(),restores=new WeakMap();
   let settings=ff108PadSettings({},xbox),storage=null;try{storage=game.profiles.storage();settings=ff108PadSettings(JSON.parse(storage.getItem('freeform.controller.v1')||'null'),xbox);}catch{}
   if(globalThis.FF108Boot?.safeGraphics)settings.graphics='performance';
-  let destroyed=false,pad=null,padIndex=-1,previous=[],snapshot=null,neutral=true,focused=true,method='keyboard',root=null,focusNode=null,lastNav='',repeatAt=0,lastAdjust=0,lastMethodAt=0,lastUpdate=0,lastPrompt=0,lastDiagnostics=0,firstSeen=false,pendingOnboarding=false,bindingCapture=null,pulse={},lastPreview=0;
+  let destroyed=false,pad=null,padIndex=-1,previous=[],snapshot=null,neutral=true,focused=true,method='keyboard',root=null,focusNode=null,lastNav='',repeatAt=0,lastAdjust=0,lastUpdate=0,lastPrompt=0,lastDiagnostics=0,bindingCapture=null,pulse={},lastPreview=0;
   let frames=[],frameSum=0,ewma=16.67,lastAdapt=0,lowTime=0,headroomTime=0,targetFps=60,lastHaptic=0,hapticCount=0,disconnects=0,focusLosses=0,appliedGraphics=null,desktopGraphics=null,previousBike={air:false,crash:false,finished:false,countdown:null,phase:null},resetChordAt=0,resetChordFired=false,lastAudioAttempt=0;
   const listen=(node,type,fn,options)=>{node.addEventListener(type,fn,options);cleanups.push(()=>node.removeEventListener(type,fn,options));};
   const notify=text=>{hooks.toast?.(text);};
@@ -38774,11 +38814,103 @@ function ffInstallController108(game,hooks={}){
     el.scrollIntoView?.({block:'nearest',inline:'nearest',behavior:'instant'});if(root)focusMemory.set(root,el);return true;
   }
   function syncRoot(){
-    const next=activeRoot();if(next!==root){if(root&&root.contains(document.activeElement))focusMemory.set(root,document.activeElement);if(next&&root&&document.activeElement&&root.contains(document.activeElement))restores.set(next,document.activeElement);root=next;lastNav='';repeatAt=0;neutral=true;
+    const next=activeRoot();if(next!==root){if(root&&root.contains(document.activeElement))focusMemory.set(root,document.activeElement);if(next&&root&&document.activeElement&&root.contains(document.activeElement))restores.set(next,document.activeElement);root=next;lastNav='';repeatAt=0;if(!root)neutral=true;
       if(root&&method==='controller'){const active=document.activeElement,saved=focusMemory.get(root);focus(visible(active)&&root.contains(active)?active:visible(saved)?saved:candidates(root)[0]);}
     }
-    if(root&&method==='controller'&&(!root.contains(document.activeElement)||!visible(document.activeElement))){const saved=focusMemory.get(root);focus(visible(saved)?saved:candidates(root)[0]);}
+    if(root&&method==='controller'&&!freeAim&&(!root.contains(document.activeElement)||!visible(document.activeElement))){const saved=focusMemory.get(root);focus(visible(saved)?saved:candidates(root)[0]);}
     return root;
+  }
+  // The left stick is a free pointer. D-pad navigation can also place it on a
+  // control, which makes small fields and menus beyond the viewport reachable.
+  const pointer=$('ffGamePointer')||make('div','ff-game-pointer');
+  pointer.id='ffGamePointer';pointer.hidden=true;pointer.setAttribute('aria-hidden','true');
+  document.body.append(pointer);owned.push(pointer);
+  let triggerReady=false,px=0,py=0,pointerRoot=null,hover=null,freeAim=false,dragRange=null,snapTarget=null;
+  const hitSelector='button,a[href],input,select,textarea,summary,[role="button"],[role="tab"],[data-action],canvas[tabindex],[tabindex]:not([tabindex="-1"])';
+  function pointOver(node){
+    if(node===hover)return;
+    hover?.classList.remove('ff-pointer-over');hover=node;
+    hover?.classList.add('ff-pointer-over');
+    pointer.classList.toggle('aimed',!!hover);
+  }
+  function hidePointer(){
+    pointer.hidden=true;pointOver(null);pointerRoot=null;snapTarget=null;dragRange=null;freeAim=false;
+    document.body.classList.remove('ff-aiming');
+  }
+  function placePointer(){
+    px=Math.max(1,Math.min(innerWidth-2,px));py=Math.max(1,Math.min(innerHeight-2,py));
+    pointer.style.transform='translate3d('+Math.round(px)+'px,'+Math.round(py)+'px,0)';
+  }
+  function snapTo(node){
+    if(!node||!root?.contains(node)||!visible(node))return;
+    const box=node.getBoundingClientRect();
+    px=(Math.max(0,box.left)+Math.min(innerWidth,box.right))/2;
+    py=(Math.max(0,box.top)+Math.min(innerHeight,box.bottom))/2;
+    snapTarget=node;freeAim=false;placePointer();
+  }
+  function targetAtPointer(){
+    const hit=document.elementFromPoint(px,py);
+    if(!hit||!root?.contains(hit))return null;
+    const node=hit.closest(hitSelector)||hit.closest('label')?.control;
+    return node&&root.contains(node)&&!node.matches(':disabled,[aria-disabled="true"]')&&visible(node)?node:null;
+  }
+  function scrollAtPointer(amount,axis='y'){
+    let el=document.elementFromPoint(px,py);
+    if(!root.contains(el))el=root;
+    const vertical=axis==='y',prop=vertical?'scrollTop':'scrollLeft';
+    for(;el&&root.contains(el);el=el.parentElement){
+      const css=getComputedStyle(el);
+      if(!/auto|scroll|overlay/.test(vertical?css.overflowY:css.overflowX))continue;
+      const before=el[prop];el[prop]+=amount;
+      if(el[prop]!==before){freeAim=true;snapTarget=null;return;}
+    }
+  }
+  function movePointer(dt){
+    if(!root||!focused||document.hidden||method!=='controller'||!pad){if(!pointer.hidden)hidePointer();return;}
+    if(pointerRoot!==root){
+      hidePointer();triggerReady=false;pointerRoot=root;pointer.hidden=false;document.body.classList.add('ff-aiming');
+      px=innerWidth/2;py=innerHeight/2;
+      const active=document.activeElement;
+      snapTo(root.contains(active)&&active.matches(hitSelector)?active:candidates(root)[0]);
+    }
+    const [x,y]=ff108PadStick(snapshot.axes[0],snapshot.axes[1],Math.max(.18,settings.deadzone),settings.sensitivity);
+    const speed=Math.min(innerWidth,innerHeight*1.8)*dt*(.16+.69*Math.min(1,Math.hypot(x,y)));
+    if(x||y){
+      freeAim=true;snapTarget=null;
+      px+=x*speed;py+=y*speed;
+      placePointer();
+      if(!dragRange){
+        if((py<20&&y<0)||(py>innerHeight-20&&y>0))scrollAtPointer(y*dt*innerHeight);
+        if((px<20&&x<0)||(px>innerWidth-20&&x>0))scrollAtPointer(x*dt*innerWidth,'x');
+      }
+    }else if(!freeAim){
+      const active=document.activeElement;
+      if(root.contains(active)&&active!==root&&active.matches(hitSelector)&&visible(active))snapTo(active);
+      else if(!snapTarget||!root.contains(snapTarget)||!visible(snapTarget))snapTo(candidates(root)[0]);
+      else snapTo(snapTarget);
+    }
+    if(physicalValue(6)<.2&&physicalValue(7)<.2)triggerReady=true;
+    // Preserve map panning and dressing-room rotation on the right stick.
+    const scroll=ff108PadAxis(snapshot.axes[3],.25);
+    if(scroll&&!root.querySelector('.ff-resort-canvas'))scrollAtPointer(scroll*innerHeight*dt*1.24);
+    if(!held(0)||!root.contains(dragRange))dragRange=null;
+    placePointer();pointOver(dragRange||targetAtPointer());
+  }
+  function clickPointer(){
+    const el=dragRange||targetAtPointer();
+    if(!el)return;
+    if(el.matches('input[type="range"]')){
+      dragRange=el;
+      const box=el.getBoundingClientRect(),min=Number(el.min||0),max=Number(el.max||100);
+      const old=el.value;
+      el.value=String(min+(max-min)*ff108PadClamp((px-box.left)/Math.max(1,box.width)));
+      if(el.value!==old){el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}
+      return;
+    }
+    if(!press(0))return;
+    // Keep the hit target even when the game's own focus handlers move focus.
+    if(!el.matches('input,textarea'))el.focus({preventScroll:true});
+    activate(el);
   }
   function navigate(direction){
     if(!root)return false;const list=candidates(root);if(!list.length)return false;
@@ -38801,13 +38933,27 @@ function ffInstallController108(game,hooks={}){
     }return false;
   }
   function tabs(direction){
+    if(root===$('menu')){
+      const sports=['bike','ski','snowboard'];
+      if(!game.sports.switching){
+        const next=sports[(sports.indexOf(game.sports.sport)+direction+sports.length)%sports.length];
+        game.sports.selectSport(next);
+      }
+      return true;
+    }
+    if(root===$('ffOnboarding')){
+      const cards=[...root.querySelectorAll('[data-onboarding-sport]')].filter(visible);
+      if(cards.length){const i=cards.indexOf(hover||document.activeElement);const next=cards[(Math.max(i,0)+direction+cards.length)%cards.length];focus(next);snapTo(next);}
+      return true;
+    }
     if(!root)return false;const all=[...root.querySelectorAll('[role="tab"],.gear-tab,[data-snow-category],[data-profile-tab],[data-resort-mode],[data-tab]')].filter(visible);
     if(!all.length)return false;const active=all.findIndex(n=>n.getAttribute('aria-selected')==='true'||n.getAttribute('aria-pressed')==='true'||n.classList.contains('active')||n.contains(document.activeElement));
-    const next=all[(Math.max(0,active)+direction+all.length)%all.length];next.click();focus(next);return true;
+    const next=all[(Math.max(0,active)+direction+all.length)%all.length];next.click();focus(next);snapTo(next);return true;
   }
   function closeRoot(){
     if(!root)return false;
     if(root===textPanel){closeText(false);return true;}
+    if(root.id==='extraPanel'&&visible($('ffParkBack'))){$('ffParkBack').click();return true;}
     if(root===panel){closePanel();return true;}
     if(root===guide){closeGuide();return true;}
     if(root===diagnosticsPanel){diagnosticsPanel.hidden=true;syncRoot();return true;}
@@ -38818,7 +38964,7 @@ function ffInstallController108(game,hooks={}){
     const close=[...root.querySelectorAll('button')].filter(visible).find(n=>/close|back|cancel|done|return|resume/i.test([n.id,n.getAttribute('aria-label'),n.textContent].join(' '))&&!/invite|request|leave|delete|reset|restart/i.test(n.textContent));
     if(close){close.click();return true;}
     // Existing modal Escape handlers own any specialized save/cleanup behavior.
-    document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',code:'Escape',bubbles:true,cancelable:true}));return true;
+    root.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',code:'Escape',bubbles:true,cancelable:true}));return true;
   }
   function make(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
   function dialog(id,title){const el=make('section','ff-controller-overlay');el.id=id;el.hidden=true;el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby',id+'Title');const shell=make('div','ff-controller-shell'),header=make('header'),heading=make('h2','',title);heading.id=id+'Title';header.append(heading);shell.append(header);el.append(shell);document.body.append(el);owned.push(el);return el;}
@@ -38842,7 +38988,7 @@ function ffInstallController108(game,hooks={}){
   controls.invertY=make('input');controls.invertY.type='checkbox';controls.invertY.checked=settings.invertY;controls.invertY.onchange=()=>writeSetting('invertY',controls.invertY.checked);settingsBody.append(controlLabel('Invert aerial pitch',controls.invertY));
   const bindingDetails=make('details'),bindingSummary=make('summary','','GAMEPLAY BUTTONS');bindingDetails.append(bindingSummary,bindingStatus,bindingBody);shell.append(bindingDetails);
   const actionNames={jump:'Charge / release jump',bail:'Bail / recover',styleA:'Freestyle / swap',styleB:'Freestyle / spin swap',modifierA:'Grab bank / roll left',modifierB:'Grab bank / roll right',brake:'Brake / speed check',accelerate:'Pedal / tuck',reset:'Checkpoint reset',pause:'Pause'};
-  function renderBindings(){bindingBody.replaceChildren();for(const key of Object.keys(FF108_PAD_BINDINGS)){const el=button('',()=>{bindingCapture={key,ready:false,started:performance.now()};bindingStatus.textContent='Release all buttons, then press the new button for '+actionNames[key]+'. B cancels after 5 seconds.';});el.dataset.bind=key;el.append(make('span','',actionNames[key]),glyph(FF108_PAD_NAMES[settings.bindings[key]]));bindingBody.append(el);}bindingBody.append(button('RESTORE DEFAULT BUTTONS',()=>{settings.bindings={...FF108_PAD_BINDINGS};save();renderBindings();hintKey='';refreshPrompts();}));}
+  function renderBindings(){bindingBody.replaceChildren();for(const key of Object.keys(FF108_PAD_BINDINGS)){const el=button('',()=>{bindingCapture={key,ready:false,started:performance.now()};bindingStatus.textContent='Release all buttons, then press the new button for '+actionNames[key]+'. B cancels after 5 seconds.';});el.dataset.bind=key;el.append(make('span','',actionNames[key]),glyph(FF108_PAD_NAMES[settings.bindings[key]]));bindingBody.append(el);}bindingBody.append(button('RESTORE DEFAULT BUTTONS',()=>{settings.bindings={...FF108_PAD_BINDINGS};save();renderBindings();refreshPrompts();}));}
   renderBindings();const foot=make('footer','ff-controller-actions');foot.append(button('FULLSCREEN / TV',fullscreen),button('CONTROLLER GUIDE',()=>openGuide(false)),button('ENABLE AUDIO',()=>unlockAudio(true)),button('DIAGNOSTICS',openDiagnostics),button('DONE',closePanel));shell.append(foot);
   const guideShell=guide.firstElementChild,guideLead=make('p','ff-controller-lead','Controller connected. Every menu can be navigated with the sticks or D-pad.');guideShell.append(guideLead);
   const controllerDrawing=make('div','ff-controller-drawing');controllerDrawing.innerHTML='<svg viewBox="0 0 520 220" role="img" aria-label="Controller layout: left stick and D-pad on the left, A B X Y and right stick on the right, triggers above, View and Menu in the center"><path d="M110 48Q90 45 77 70L32 169Q20 210 53 210Q75 210 121 159L174 164Q260 181 346 164L399 159Q445 210 467 210Q500 210 488 169L443 70Q430 45 410 48L344 41Q260 27 176 41Z" fill="#263946" stroke="#95b6c4" stroke-width="2"/><g fill="#101d2a" stroke="#9db9c7" stroke-width="2"><circle cx="134" cy="94" r="29"/><circle cx="337" cy="143" r="26"/><path d="M174 120h18v19h19v18h-19v19h-18v-19h-19v-18h19z"/><rect x="224" y="76" width="24" height="21" rx="4"/><rect x="272" y="76" width="24" height="21" rx="4"/><rect x="105" y="13" width="82" height="21" rx="7"/><rect x="333" y="13" width="82" height="21" rx="7"/></g><g font-family="system-ui,sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#e5eef1"><text x="134" y="99">LS</text><text x="337" y="148">RS</text><text x="236" y="91">▣</text><text x="284" y="91">≡</text><text x="146" y="28">LT / LB</text><text x="374" y="28">RT / RB</text></g><g stroke-width="2" fill="#142231"><circle cx="393" cy="110" r="14" stroke="#b5e68d"/><circle cx="420" cy="84" r="14" stroke="#f4a29c"/><circle cx="366" cy="84" r="14" stroke="#8ecafa"/><circle cx="393" cy="58" r="14" stroke="#efd68f"/></g><g font-family="system-ui,sans-serif" font-size="13" font-weight="700" text-anchor="middle"><text x="393" y="115" fill="#b5e68d">A</text><text x="420" y="89" fill="#f4a29c">B</text><text x="366" y="89" fill="#8ecafa">X</text><text x="393" y="63" fill="#efd68f">Y</text></g></svg>';guideShell.append(controllerDrawing);
@@ -38850,7 +38996,7 @@ function ffInstallController108(game,hooks={}){
   const guideSport=make('div','ff-controller-sport-guide'),guideTip=make('p','ff-controller-note');guideShell.append(guideSport,guideTip);
   const guideButtons=make('footer','ff-controller-actions');guideButtons.append(button('FULLSCREEN / TV',fullscreen),button('CONTROLLER SETTINGS',()=>{closeGuide();openPanel();}),button('LET’S RIDE',closeGuide));guideShell.append(guideButtons);
   const diagnosticText=make('pre','ff-controller-diagnostics');diagnosticsPanel.firstElementChild.append(diagnosticText,button('REFRESH',()=>renderDiagnostics()),button('CLOSE',()=>{diagnosticsPanel.hidden=true;syncRoot();}));
-  const hint=make('div','ff-controller-hint');hint.id='ffControllerHint';hint.hidden=true;hint.setAttribute('aria-hidden','true');document.body.append(hint);owned.push(hint);
+
   const textShell=textPanel.firstElementChild,textValue=make('output','ff-controller-text-value'),keyboard=make('div','ff-controller-keyboard'),textHelp=make('p','ff-controller-note','D-pad to move · A to type · X delete · Y shift · Menu done · B cancel');textShell.append(textValue,keyboard,textHelp);
   let textState=null,keyboardPage='letters',shift=false;
   const textActions=make('footer','ff-controller-actions');textActions.append(button('SPACE',()=>typeText(' ')),button('DELETE',()=>eraseText()),button('SHIFT',()=>{shift=!shift;renderKeyboard();}),button('123 / SYMBOLS',()=>{keyboardPage=keyboardPage==='letters'?'symbols':'letters';renderKeyboard();}),button('BROWSER KEYBOARD',()=>nativeKeyboard()),button('CANCEL',()=>closeText(false)),button('DONE',()=>closeText(true)));textShell.append(textActions);
@@ -38870,20 +39016,20 @@ function ffInstallController108(game,hooks={}){
   function openPanel(){panelOpener=document.activeElement;hooks.clearInputs?.();if(game.modes.diagnostics().active)hooks.setPaused?.(true);panel.hidden=false;syncRoot();focus(candidates(panel)[0]);neutral=true;}
   function closePanel(){bindingCapture=null;panel.hidden=true;syncRoot();if(visible(panelOpener))focus(panelOpener);neutral=true;}
   function openGuide(first=false){guideOpener=document.activeElement;guideFirst=first;guide.hidden=false;updateGuide();syncRoot();focus(candidates(guide)[0]);neutral=true;if(game.modes.diagnostics().active)hooks.setPaused?.(true);}
-  function closeGuide(){guide.hidden=true;settings.onboarded=true;save();pendingOnboarding=false;syncRoot();if(visible(guideOpener))focus(guideOpener);neutral=true;}
+  function closeGuide(){guide.hidden=true;settings.onboarded=true;save();syncRoot();if(visible(guideOpener))focus(guideOpener);neutral=true;}
   function openDiagnostics(){diagnosticsPanel.hidden=false;renderDiagnostics();syncRoot();focus(candidates(diagnosticsPanel)[0]);neutral=true;}
   function guideRow(buttons,label){const row=make('div','ff-controller-guide-row'),icons=make('span','ff-controller-guide-buttons');for(const b of buttons)icons.append(glyph(b));row.append(icons,make('span','',label));return row;}
   const buttonName=action=>FF108_PAD_NAMES[settings.bindings[action]];
   function updateGuide(){
-    guideLead.textContent=(pad?'Controller connected. ':'Press a controller button to connect. ')+'Use the left stick or D-pad to navigate; A selects and B goes back.';
+    guideLead.textContent=(pad?'Controller connected. ':'Press a controller button to connect. ')+'Move the cursor with the left stick. Press A to select or B to go back. LB and RB switch sports. Use the right stick to scroll.';
     guideLayout.replaceChildren(guideRow(['LS','D-PAD'],'Navigate / steer / aerial rotation'),guideRow(['RS'],'Rotate previews / body position / grabs'),guideRow([buttonName('accelerate'),buttonName('brake')],'Accelerate and brake / adjust sliders'),guideRow([buttonName('jump')],'Hold to charge jump; release to take off'),guideRow([buttonName('modifierA'),buttonName('modifierB')],'Grab banks / aerial roll; LB / RB menu tabs'),guideRow([buttonName('styleA'),buttonName('styleB')],'Freestyle variations and rail swaps'),guideRow([buttonName('bail'),buttonName('reset')],'Bail or recover / reset to checkpoint'),guideRow([buttonName('pause')],'Pause or resume'));
     const snow=game.sports?.sport!=='bike',lb=buttonName('modifierA'),rb=buttonName('modifierB'),x=buttonName('styleA'),y=buttonName('styleB'),a=buttonName('jump');guideSport.replaceChildren();
     guideSport.append(make('h3','',snow?'SNOW FREESTYLE':'BIKE FREESTYLE'),make('p','',snow?`Right stick selects a grab. Hold ${lb} for bank 2, ${rb} for bank 3, or both for bank 4. Release the right stick to use ${lb} / ${rb} for aerial rolls.`:`Right stick: up no-hander, down superman, diagonals tabletop / can-can, sides nac-nac. ${x} + right stick up: barspin; ${x} + sides: whip; ${y} + down: tailwhip.`),make('p','',snow?`On rails: ${x} 90°, ${y} 180°, ${lb} + ${x} 270°, ${rb} + ${y} 360°. Aim with the right stick; hold it forward/back for nose/tail presses. ${a} + right stick sideways hops toward the next rail.`:`${buttonName('accelerate')} pedals, ${buttonName('brake')} brakes. Right stick shifts weight and tweaks. ${x} pumps and ${y} counter-pumps while grounded.`));
     guideTip.textContent=xbox?'On Xbox Edge, use the browser’s “Use game controls” option if the controller moves the cursor. Hold Menu to return to browsing controls. If View is reserved by Edge, hold both stick buttons for a checkpoint reset. TV mode adds safe margins. Start with Performance graphics; actual console performance varies.':'Fullscreen depends on browser permission. If unavailable, TV mode fills the browser viewport. Choose Performance for demanding devices; desktop graphics stay unchanged until you select a preset.';
   }
   function setMethod(value,now=performance.now()){
-    if(value===method)return;method=value;lastMethodAt=now;document.body.dataset.inputMethod=value;document.body.classList.toggle('ff-controller-active',value==='controller');
-    if(value!=='controller'){focusNode?.classList.remove('ff-pad-focused');hint.hidden=true;}else{syncRoot();if(root)focus(candidates(root).includes(document.activeElement)?document.activeElement:candidates(root)[0]);}refreshPrompts();
+    if(value===method)return;method=value;document.body.dataset.inputMethod=value;document.body.classList.toggle('ff-controller-active',value==='controller');
+    if(value!=='controller'){hidePointer();focusNode?.classList.remove('ff-pad-focused');}else{syncRoot();if(root)focus(candidates(root).includes(document.activeElement)?document.activeElement:candidates(root)[0]);}refreshPrompts();
   }
   const keyLabels={'W':'LS ↑ / RT','A':'LS ←','S':'LS ↓ / LT','D':'LS →','WASD':'LS','W/A/S/D':'LS','SPACE':'A','SPACEBAR':'A','R':'VIEW','HOLD R':'VIEW','ESC':'MENU','ESCAPE':'MENU','Q':'LB','E':'RB','SHIFT':'Y','X':'X','Z':'RS ←','V':'RS →','I':'RS ↑','K':'RS ↓','↑':'RS ↑','↓':'RS ↓','←':'RS ←','→':'RS →','ARROWS':'RS','O':'MENU → ONLINE','M':'MENU → MARKER','C':'RS CLICK','L':'MENU → REPLAY'};
   function refreshPrompts(){
@@ -38898,15 +39044,6 @@ function ffInstallController108(game,hooks={}){
     }
     const freeHint=$('ffContestFreeHint');if(freeHint)freeHint.textContent=method==='controller'?'HOLD X · LS MOVE · RS LOOK · LB/RB HEIGHT · RT FAST':'WASD MOVE · Q/E HEIGHT · ARROW KEYS LOOK · SHIFT FAST';
     updateGuide();
-  }
-  function hintLabel(button,label){const row=make('span');row.append(glyph(button),make('span','',label));return row;}
-  let hintKey='';function refreshHint(){
-    hint.hidden=method!=='controller'||!pad||document.hidden||(!root&&!settings.tv&&!xbox);const d=game.modes.diagnostics(),snow=game.sports?.sport!=='bike',key=[root?.id||'ride',snow,!!game.bike.crash,!!game.bike.snowPose?.grind?.active].join(':');
-    if(hint.hidden||key===hintKey)return;hintKey=key;hint.replaceChildren();
-    if(root?.id==='ffContestWatch'){hint.append(hintLabel('A','SELECT'),hintLabel('B / MENU','PAUSE'),hintLabel('X + LS / RS','FREE CAMERA'),hintLabel('LB / RB','CAMERA HEIGHT'));}
-    else if(root){hint.append(hintLabel('A','SELECT'),hintLabel('B','BACK'),hintLabel('LB / RB','TABS'),hintLabel('LT / RT','ADJUST'),hintLabel('RS','PREVIEW / MAP'));}
-    else if(game.bike.crash){hint.append(hintLabel(buttonName('reset'),'CHECKPOINT / SKIP RECOVERY'));}
-    else{hint.append(hintLabel(buttonName('jump'),'POP'),hintLabel('RS',snow?'GRABS / PRESS':'STYLE'),hintLabel(buttonName('styleA')+' / '+buttonName('styleB'),snow?'RAIL SWAP':'FREESTYLE'),hintLabel(buttonName('pause'),'PAUSE'));}
   }
   function unlockAudio(explain=false){
     const now=performance.now();if(!explain&&now-lastAudioAttempt<1200)return;lastAudioAttempt=now;
@@ -38945,7 +39082,7 @@ function ffInstallController108(game,hooks={}){
   function action(name){return press(settings.bindings[name]);}
   function held(index){return !!snapshot?.buttons?.[index]?.pressed;}
   function physicalValue(index){return Number(snapshot?.buttons?.[index]?.value)||Number(held(index));}
-  function activate(){const el=document.activeElement;if(!root||!root.contains(el)||!visible(el))return;
+  function activate(el=document.activeElement){if(!root||!root.contains(el)||!visible(el))return;
     if(el.matches('input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]),textarea'))openText(el);
     else if(el.tagName==='SELECT')adjust(el,1);
     else if(el.matches('input[type="range"]'))adjust(el,1);
@@ -38954,9 +39091,9 @@ function ffInstallController108(game,hooks={}){
   }
   function mapNavigation(dt){
     if(!root)return false;const focusedNode=document.activeElement,map=focusedNode?._ffControllerMap||root.querySelector('.ff-resort-canvas')?._ffControllerMap;
-    if(!map)return false;const left=ff108PadStick(snapshot.axes[0],snapshot.axes[1],settings.deadzone),right=ff108PadStick(snapshot.axes[2],snapshot.axes[3],settings.deadzone),canvasFocus=!!focusedNode?._ffControllerMap;
-    const x=canvasFocus?left[0]:right[0],y=canvasFocus?left[1]:right[1];if(x||y)map.pan?.(x*dt*90,y*dt*90);
-    if(!focusedNode?.matches('input,select')){const zoom=physicalValue(7)-physicalValue(6);if(Math.abs(zoom)>.1)map.zoom?.(zoom*dt*.8);}
+    if(!map)return false;const right=ff108PadStick(snapshot.axes[2],snapshot.axes[3],settings.deadzone),canvasFocus=!!focusedNode?._ffControllerMap;
+    const x=right[0],y=right[1];if(x||y)map.pan?.(x*dt*90,y*dt*90);
+    if(triggerReady&&!focusedNode?.matches('input,select')){const zoom=physicalValue(7)-physicalValue(6);if(Math.abs(zoom)>.1)map.zoom?.(zoom*dt*.8);}
     return canvasFocus;
   }
   function rotatePreview(dt){
@@ -38967,24 +39104,29 @@ function ffInstallController108(game,hooks={}){
     game.animations?.inspect?.(2);root.dataset.ffInspectUntil=String(lastPreview+1800);
   }
   function menuInput(now,dt){
-    const canvasFocus=mapNavigation(dt),el=document.activeElement;
+    const el=hover||(freeAim?null:document.activeElement);mapNavigation(dt);
     if(['ffContestWatch','ffContestIntro'].includes(root.id)&&press(9)){hooks.setPaused?.(!game.modes.diagnostics().paused);neutral=true;return;}
     if(root.id==='ffContestWatch'&&held(2)&&game.contest?.diagnostics?.spectateMode==='free'){const left=ff108PadStick(snapshot.axes[0],snapshot.axes[1],settings.deadzone,settings.sensitivity),right=ff108PadStick(snapshot.axes[2],snapshot.axes[3],settings.deadzone,settings.sensitivity);game.contest.controllerInput?.({forward:-left[1],side:left[0],yaw:right[0],pitch:right[1],lift:Number(held(5))-Number(held(4)),fast:physicalValue(7)},dt);return;}
     if(bindingCapture){
       if(now-bindingCapture.started>12000){bindingCapture=null;bindingStatus.textContent='Rebinding cancelled.';return;}
       if(!bindingCapture.ready){if(neutralPad(snapshot))bindingCapture.ready=true;return;}
-      const index=(snapshot.buttons||[]).findIndex((b,i)=>i<=9&&b.pressed&&!previous[i]);if(index===1&&now-bindingCapture.started>5000){bindingCapture=null;bindingStatus.textContent='Rebinding cancelled.';return;}if(index>=0){const key=bindingCapture.key,old=settings.bindings[key],other=Object.keys(settings.bindings).find(k=>k!==key&&settings.bindings[k]===index);settings.bindings[key]=index;if(other)settings.bindings[other]=old;bindingCapture=null;save();renderBindings();bindingStatus.textContent='Binding saved. Menu controls are unchanged.';hintKey='';refreshPrompts();neutral=true;}return;
+      const index=(snapshot.buttons||[]).findIndex((b,i)=>i<=9&&b.pressed&&!previous[i]);if(index===1&&now-bindingCapture.started>5000){bindingCapture=null;bindingStatus.textContent='Rebinding cancelled.';return;}if(index>=0){const key=bindingCapture.key,old=settings.bindings[key],other=Object.keys(settings.bindings).find(k=>k!==key&&settings.bindings[k]===index);settings.bindings[key]=index;if(other)settings.bindings[other]=old;bindingCapture=null;save();renderBindings();bindingStatus.textContent='Binding saved. Menu controls are unchanged.';refreshPrompts();neutral=true;}return;
     }
     if(root===textPanel){if(press(2))eraseText();if(press(3)){shift=!shift;renderKeyboard();}if(press(9)){closeText(true);return;}if(press(4)||press(5)){keyboardPage=keyboardPage==='letters'?'symbols':'letters';renderKeyboard();}}
     if(press(1)){closeRoot();return;}
-    if(press(0)){activate();return;}
-    if(root!==textPanel&&(press(4)||press(5)))tabs(press(5)?1:-1);
-    const axes=snapshot.axes||[],x=ff108PadAxis(axes[0],.3),y=ff108PadAxis(axes[1],.3);
-    if(canvasFocus&&(press(14)||press(15)))el._ffControllerMap.cycle?.(press(14)?-1:1);
-    const dx=canvasFocus?0:held(14)?-1:held(15)?1:Math.abs(x)>.55?Math.sign(x):0,dy=held(12)?-1:held(13)?1:!canvasFocus&&Math.abs(y)>.55?Math.sign(y):0;
-    let dir=Math.abs(y)>=Math.abs(x)&&dy?(dy<0?'up':'down'):dx?(dx<0?'left':'right'):dy?(dy<0?'up':'down'):'';
-    if(dir){if(dir!==lastNav||now>=repeatAt){if(!((dir==='left'||dir==='right')&&adjust(el,dir==='left'?-1:1)))navigate(dir);repeatAt=now+(dir===lastNav?120:330);lastNav=dir;}}else{lastNav='';repeatAt=0;}
-    const adjustDirection=physicalValue(7)>.25?1:physicalValue(6)>.25?-1:0;if(adjustDirection&&now>=lastAdjust){if(adjust(el,adjustDirection,true))lastAdjust=now+100;}
+    if(press(0)||dragRange){clickPointer();return;}
+    if(root!==textPanel&&(press(4)||press(5))){tabs(press(5)?1:-1);return;}
+    const dir=held(14)?'left':held(15)?'right':held(12)?'up':held(13)?'down':'';
+    if(dir){
+      if(dir!==lastNav||now>=repeatAt){
+        if(!((dir==='left'||dir==='right')&&adjust(el,dir==='left'?-1:1))){
+          if(el&&el!==document.activeElement)focus(el);
+          navigate(dir);snapTo(document.activeElement);pointOver(targetAtPointer());
+        }
+        repeatAt=now+(dir===lastNav?130:345);lastNav=dir;
+      }
+    }else{lastNav='';repeatAt=0;}
+    const adjustDirection=physicalValue(7)>.25?1:physicalValue(6)>.25?-1:0;if(triggerReady&&adjustDirection&&now>=lastAdjust){if(adjust(el,adjustDirection,true))lastAdjust=now+100;}
     rotatePreview(dt);
     if(press(9)&&root.id==='pause')$('resume')?.click();
   }
@@ -39044,25 +39186,32 @@ function ffInstallController108(game,hooks={}){
   function update(now,dt=1/60){
     if(destroyed)return;frameStats(now);dt=ff108PadClamp(dt,0,.05);
     const newPad=readPad();
-    if(!newPad){if(pad){disconnects++;resetInput(true);notify('CONTROLLER DISCONNECTED / Reconnect, then release all controls.');}pad=null;padIndex=-1;snapshot=null;hint.hidden=true;return;}
-    if(newPad.index!==padIndex||newPad.id!==pad?.id){pad=newPad;padIndex=pad.index;resetInput(false);firstSeen=true;pendingOnboarding=!settings.onboarded;status.textContent='Connected · '+String(pad.id||'Gamepad').slice(0,95);}
+    if(!newPad){if(pad){disconnects++;resetInput(true);notify('CONTROLLER DISCONNECTED / Reconnect, then release all controls.');}pad=null;padIndex=-1;snapshot=null;hidePointer();document.body.classList.remove('ff-has-pad');return;}
+    if(newPad.index!==padIndex||newPad.id!==pad?.id){pad=newPad;padIndex=pad.index;resetInput(false);document.body.classList.add('ff-has-pad');if(xbox)setMethod('controller',now);status.textContent='Connected · '+String(pad.id||'Gamepad').slice(0,95);}
     pad=newPad;
     // Snapshot once per rendered frame. Fixed physics steps share the state;
     // one-shot rail transitions are consumed exactly once by mapInput().
     snapshot={axes:Array.from(pad.axes||[]),buttons:Array.from(pad.buttons||[],b=>({pressed:!!b?.pressed,value:Number(b?.value)||0}))};
-    if(!focused||document.hidden){previous=snapshot.buttons.map(b=>b.pressed);return;}
-    const activity=!neutralPad(snapshot);if(activity&&now-lastMethodAt>180)setMethod('controller',now);if(activity&&snapshot.buttons.some((b,i)=>b.pressed&&!previous[i]))unlockAudio();
+    if(!focused||document.hidden){hidePointer();previous=snapshot.buttons.map(b=>b.pressed);return;}
+    const activity=!neutralPad(snapshot);if(activity)setMethod('controller',now);if(activity&&snapshot.buttons.some((b,i)=>b.pressed&&!previous[i]))unlockAudio();
     const currentRoot=syncRoot();
     const contestStatus=game.contest?.state;for(const [id,on]of [['ffControllerContestParty',game.contest?.active],['ffControllerContestEnd',game.contest?.active&&contestStatus?.local?.canRide]]){const node=$(id);if(node)node.hidden=!on;}
-    if(pendingOnboarding&&!game.onboarding?.blocking&&settings.onboarded===false&&method==='controller'&&currentRoot?.id==='menu'){openGuide(true);pendingOnboarding=false;}
-    if(neutral){if(neutralPad(snapshot)){neutral=false;previous=snapshot.buttons.map(b=>b.pressed);}refreshHint();return;}
+    // Menu actions already have button-edge detection. A held left stick or
+    // trigger must not eat the next click. Keep the release guard for riding.
+    if(root&&method==='controller')neutral=false;
+    movePointer(dt);
+    if(neutral){
+      // A throttle or steering input may stay held across pause/resume.
+      if(!snapshot.buttons.some((button,i)=>button.pressed&&i!==6&&i!==7))neutral=false;
+      previous=snapshot.buttons.map(b=>b.pressed);return;
+    }
     if(method==='controller'){
       if(root)menuInput(now,dt);else gameplayInput();
       haptics();
     }
     previous=snapshot?.buttons?.map(b=>b.pressed)||[];
     const accent=game.sports?.sport==='ski'?'#66cfff':game.sports?.sport==='snowboard'?'#b89aff':'#c5ed7a';document.body.style.setProperty('--ff-pad-accent',accent);
-    refreshHint();if(now-lastPrompt>850){lastPrompt=now;refreshPrompts();}
+    if(now-lastPrompt>850){lastPrompt=now;refreshPrompts();}
     if(!diagnosticsPanel.hidden&&now-lastDiagnostics>750){lastDiagnostics=now;renderDiagnostics();}
   }
   function mapInput(input,bike){
@@ -39075,7 +39224,7 @@ function ffInstallController108(game,hooks={}){
   const guideEntry=button('CONTROLLER GUIDE',()=>openGuide(false),'ff-front-tool ff-controller-entry');if(toolParent){toolParent.append(guideEntry);owned.push(guideEntry);}
   listen(window,'gamepadconnected',()=>{neutral=true;});listen(window,'gamepaddisconnected',e=>{if(e.gamepad?.index===padIndex){disconnects++;pad=null;padIndex=-1;resetInput(true);notify('CONTROLLER DISCONNECTED / Gameplay paused.');}});
   listen(window,'blur',()=>{focused=false;focusLosses++;resetInput(true);});listen(window,'focus',()=>{focused=true;lastUpdate=0;neutral=true;});listen(document,'visibilitychange',()=>{if(document.hidden){focused=false;focusLosses++;resetInput(true);}else{focused=true;lastUpdate=0;neutral=true;}});
-  listen(document,'pointerdown',e=>{if(e.isTrusted){setMethod('keyboard');lastMethodAt=performance.now();unlockAudio();}},true);
+  listen(document,'pointerdown',e=>{if(e.isTrusted){setMethod('keyboard');unlockAudio();}},true);
   listen(document,'keydown',e=>{if(e.isTrusted){setMethod('keyboard');unlockAudio();}if(e.key==='Escape'&&(visible(panel)||visible(guide)||visible(diagnosticsPanel)||visible(textPanel))){e.preventDefault();e.stopImmediatePropagation();syncRoot();closeRoot();}},true);
   listen(document,'focusin',e=>{if(method==='controller'&&root?.contains(e.target)){focusNode?.classList.remove('ff-pad-focused');focusNode=e.target;focusNode.classList.add('ff-pad-focused');focusMemory.set(root,focusNode);}});
   listen(document,'contextmenu',e=>{if(method==='controller'&&e.target?.closest?.('#world,#menu,.ff-controller-overlay'))e.preventDefault();});
@@ -39083,10 +39232,10 @@ function ffInstallController108(game,hooks={}){
   listen(document,'keydown',e=>{if(method==='controller'&&!e.target.matches('input,textarea,select')&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();},true);
   const api={enabled:true,update,mapInput,open:openPanel,guide:()=>openGuide(false),fullscreen,diagnostics,pulse:pulseHaptic,refreshPrompts,navigate,activate,back:closeRoot,
     get adaptive(){return !!FF108_CONSOLE_PRESETS[settings.graphics]&&settings.dynamicResolution;},get managesResolution(){return !!FF108_CONSOLE_PRESETS[settings.graphics];},get activeInput(){return method;},get settings(){return {...settings,bindings:{...settings.bindings}};},get qualityBudget(){return FF108_CONSOLE_PRESETS[settings.graphics]||null;},get inspecting(){return performance.now()-lastPreview<1800;},
-    setSettings(value){settings=ff108PadSettings({...settings,...value},xbox);for(const[key,node]of Object.entries(controls)){if(node.type==='checkbox')node.checked=!!settings[key];else node.value=String(settings[key]);}save();applySettings();renderBindings();hintKey='';refreshPrompts();return api.settings;},
-    dispose(){if(destroyed)return;destroyed=true;resetInput();for(const clean of cleanups)clean();for(const node of owned)node.remove();document.body.classList.remove('ff-controller-active','ff-tv-mode');focusNode?.classList.remove('ff-pad-focused');game.renderer.ffConsolePolicy=null;}
+    setSettings(value){settings=ff108PadSettings({...settings,...value},xbox);for(const[key,node]of Object.entries(controls)){if(node.type==='checkbox')node.checked=!!settings[key];else node.value=String(settings[key]);}save();applySettings();renderBindings();refreshPrompts();return api.settings;},
+    dispose(){if(destroyed)return;destroyed=true;hidePointer();document.body.classList.remove('ff-has-pad','ff-console');resetInput();for(const clean of cleanups)clean();for(const node of owned)node.remove();document.body.classList.remove('ff-controller-active','ff-tv-mode');focusNode?.classList.remove('ff-pad-focused');game.renderer.ffConsolePolicy=null;}
   };
-  game.controller=api;applySettings();updateGuide();const destroy=game.destroy.bind(game);game.destroy=()=>{api.dispose();destroy();};return api;
+  game.controller=api;document.body.classList.toggle('ff-console',xbox);applySettings();updateGuide();const destroy=game.destroy.bind(game);game.destroy=()=>{api.dispose();destroy();};return api;
 }
 /* FF108_CONTROLLER_END */
 
