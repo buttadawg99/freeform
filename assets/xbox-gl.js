@@ -42,11 +42,11 @@ const fragment=[
  '}'
 ].join('\n');
 class ConsoleRenderer {
- constructor(T,{canvas,alpha}){
+ constructor(T,{canvas,alpha,context}){
   this.compat=true;
   this.domElement=canvas;
   this.main=canvas.id==='world';
-  this.gl=canvas.getContext('webgl',{alpha:!!alpha,antialias:false,stencil:false});
+  this.gl=context||canvas.getContext('webgl',{alpha:!!alpha,antialias:false,stencil:false});
   if(!this.gl)throw Error('X1 • WebGL 1 context unavailable');
   this.scale=1;
   this.clearColor=new T.Color(0);
@@ -69,7 +69,7 @@ class ConsoleRenderer {
  resetState(){
   const gl=this.gl;
   this.resources.clear();
-  this.uint=gl.getExtension('OES_element_index_uint');
+  this.uint=FF108Boot.api==='webgl2'||gl.getExtension('OES_element_index_uint');
   const program=this.program=gl.createProgram();
   for(const [type,source] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){
    const shader=gl.createShader(type);
@@ -226,8 +226,12 @@ class ConsoleRenderer {
    for(const g of geo.groups)group(node.material[g.materialIndex],Math.max(start,g.start),Math.min(end,g.start+g.count));
   }else group(node.material,start,end);
  }
- dispose(){
+ releaseScene(){
   for(const [key,rec] of this.resources)this.release(key,rec);
+  this.gl.flush();
+ }
+ dispose(){
+  this.releaseScene();
   this.gl.deleteTexture(this.white);this.gl.deleteProgram(this.program);
  }
 }
