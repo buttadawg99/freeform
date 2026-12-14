@@ -39328,7 +39328,7 @@ function ffInstallMultiplayer(game, hooks = {}) {
   const version = 'freeform-1.0.0';
   const maps = game.modes.parks.map(park => ({
     id: park.id, name: park.name, group: park.sport === 'winter' ? 'winter' : 'bike',
-    seed: 'authored-' + park.id, revision: park.overdrive ? 'freeform-overdrive-1.4.0' : park.blackout ? 'freeform-blackout-1.3.2' : version
+    seed: park.expert3 ? 'authored-vertigo-ridge-v1' : 'authored-' + park.id, revision: park.expert3 ? 'freeform-vertigo-1.6.0' : park.overdrive ? 'freeform-overdrive-1.4.0' : park.blackout ? 'freeform-blackout-1.3.2' : version
   })).sort((a, b) => a.id.localeCompare(b.id));
   const prefKey = 'freeform.multiplayer.preferences.v1';
   let prefs = {};
@@ -40248,7 +40248,7 @@ function ffInstallContestUI(game,hooks={}) {
   const parks=game.modes.parks.filter(p=>p.sport==='winter'&&!p.overdrive);
   const courses=parks.map((p,index)=>{
     const main=p.routes.find(r=>r.id===p.snow.mainRoute)||p.routes[0],start=main.points[0],jumps=p.snow.jumpProgression?.length?p.snow.jumpProgression:main.jumps||[],rails=(p.snow.features||[]).filter(f=>/rail|box/i.test(f.type||f.kind||''));
-    return {id:p.id,mapId:p.id,name:p.name,group:'winter',revision:p.blackout?'freeform-blackout-1.3.2':'freeform-1.0.0',courseVersion:Network.COURSE_VERSION,scoringVersion:Network.SCORING_VERSION,validation:Network.buildCourseValidation(p,p.blackout?points=>ffParkSamples(points,12):typeof ffParkSamples==='function'?ffParkSamples:undefined),seed:'authored-'+p.id,start:{x:start[0],y:start[2],z:start[1],yaw:0},finish:{...p.snow.finish,y:main.points.at(-1)[2]},spawnId:p.snow.mainSpawn,
+    return {id:p.id,mapId:p.id,name:p.name,group:'winter',revision:p.expert3?'freeform-vertigo-1.6.0':p.blackout?'freeform-blackout-1.3.2':'freeform-1.0.0',courseVersion:Network.COURSE_VERSION,scoringVersion:Network.SCORING_VERSION,validation:Network.buildCourseValidation(p,p.blackout?points=>ffParkSamples(points,12):typeof ffParkSamples==='function'?ffParkSamples:undefined),seed:p.expert3?'authored-vertigo-ridge-v1':'authored-'+p.id,start:{x:start[0],y:start[2],z:start[1],yaw:0},finish:{...p.snow.finish,y:main.points.at(-1)[2]},spawnId:p.snow.mainSpawn,
       length:p.snow.length,difficulty:ffWinterDifficulty(p).label,technicality:(p.snow.technicality||1)+' / 5',drop:p.snow.drop,jumpSize:jumps.length?Math.max(...jumps.map(j=>Number(j.height||j.h||j[1])||0)):0,jumpDifficulty:(p.snow.jumpDifficulty||1)+' / 5',railCount:rails.length,railDensity:rails.length/(p.snow.length/1000),estimatedSeconds:Math.round(p.snow.length/(p.blackout?13:index===0?15:index===6?24:20)),description:main.desc||p.desc||''};
   });
   const controller=new Network.ContestController({transport,courses});
@@ -40969,7 +40969,7 @@ function ffPartyCompatible(group,sport){return group==='bike'?sport==='bike':gro
 function ffInstallPartyLobby(game,hooks={}){
   if(!game.social||!game.multiplayer)return null;
   const ui=game.socialUI,$=id=>document.getElementById(id),tab=crypto.randomUUID(),menu=$('menu');
-  const maps=game.modes.parks.map(p=>({id:p.id,name:p.name,group:p.sport==='winter'?'winter':'bike',spawns:p.spawns||[],revision:p.expert3?'freeform-vertigo-1.6.0':p.overdrive?'freeform-overdrive-1.4.0':p.blackout?'freeform-blackout-1.3.2':'freeform-1.0.0',seed:'authored-'+p.id})).sort((a,b)=>a.id.localeCompare(b.id));
+  const maps=game.modes.parks.map(p=>({id:p.id,name:p.name,group:p.sport==='winter'?'winter':'bike',spawns:p.spawns||[],revision:p.expert3?'freeform-vertigo-1.6.0':p.overdrive?'freeform-overdrive-1.4.0':p.blackout?'freeform-blackout-1.3.2':'freeform-1.0.0',seed:p.expert3?'authored-vertigo-ridge-v1':'authored-'+p.id})).sort((a,b)=>a.id.localeCompare(b.id));
   const labels={bike:'MTB',ski:'SKI',snowboard:'SNOWBOARD'},isLeader=()=>party?.leader===account,mine=()=>party?.members?.find(m=>m.accountId===account);
   let disposed=false,account=null,party=null,legacy=null,client=null,stage=null,stageKey='',busy=false,polling=false,lastPoll=0,pollTask=null,seenId=null,activeId=null,attemptId=null,joinGeneration=0,joinBusy=false,clockOwned=false,notice='',onlineError='',soloOnce=false;
   let backendQueue=Promise.resolve(),identityGeneration=0,failedLaunch=null,stageUnavailable=false;
